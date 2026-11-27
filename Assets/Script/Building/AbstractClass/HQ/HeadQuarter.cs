@@ -34,11 +34,20 @@ public class HeadQuarter : ABuildClass
     {
 
     }
+
+    private void OnDestroy()
+    {
+        
+    }
     #endregion MONO
     #region ASBTRACT
     protected override void BuildDestroyed()
     {
+        Debug.Log("Destroyed : " + this.name);
         ObjectiveManager.Instance.HQDestroyed(buildFaction);
+
+        Destroy(gameObject);
+
     }
     #endregion ABSTRACT
 

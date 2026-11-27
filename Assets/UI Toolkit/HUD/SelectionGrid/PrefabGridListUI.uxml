@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/USS/UI_Grid.uss?fileID=7433441132597879392&amp;guid=e4658a1ecee0d614884c2436b8ee2995&amp;type=3#UI_Grid"/>
-    <ui:VisualElement name="BackGround" style="flex-grow: 0; left: 0; bottom: 0; position: absolute; top: 0; right: 0; background-color: rgb(238, 226, 226);">
-        <ui:ScrollView name="BuildGrid" class="slot-grid" style="position: absolute; align-items: auto;"/>
+    <ui:VisualElement name="BackGround" style="flex-grow: 0; left: 0; bottom: 0; position: absolute; top: 0; right: 0; background-color: rgb(2, 2, 2); aspect-ratio: 1.777778; background-image: url(&quot;project://database/Assets/Asset/Icon/A%20lot%20of%20useful%20icons_03/png/icon_white/02.png?fileID=2800000&amp;guid=21d1eaf8a496eb044b27b764f40aa385&amp;type=3#02&quot;); -unity-background-image-tint-color: rgb(28, 148, 221); padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;">
+        <ui:ScrollView name="BuildGrid" class="slot-grid" style="position: absolute; align-items: auto; background-image: url(&quot;project://database/Assets/Asset/Icon/A%20lot%20of%20useful%20icons_03/png/icon_white/60.png?fileID=2800000&amp;guid=b1914234e55f76a47a75299d1c083b2f&amp;type=3#60&quot;); aspect-ratio: 1.777778; height: auto; width: auto;"/>
     </ui:VisualElement>
 </ui:UXML>

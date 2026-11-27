@@ -37,8 +37,10 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
     #region METHODES
 
     #region MONO
-    void Start()
+    protected override void Start()
     {
+        base.Start();
+
         PlayerInteraction.Instance.OnConfirmPlacement += BuildCanceled;
     }
     #endregion MONO

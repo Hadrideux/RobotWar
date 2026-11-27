@@ -16,6 +16,7 @@ public class IADebugTool : EditorWindow
 
     // --- Bâtiment à "frapper" ---
     private ABuildClass targetBuilding = null;
+    private ABuildClass QGIA = null;
 
     [MenuItem("Tools/IA Debug")]
     public static void OpenWindow()
@@ -34,14 +35,6 @@ public class IADebugTool : EditorWindow
         scrollPos = GUILayout.BeginScrollView(scrollPos);
         GUILayout.Label("IA Debug Tool", EditorStyles.largeLabel);
 
-        // ② Hors Play Mode, les singletons n'existent pas → on s'arrête là
-        if (!Application.isPlaying)
-        {
-            EditorGUILayout.HelpBox("Lance le Play Mode pour utiliser cet outil.", MessageType.Info);
-            GUILayout.EndScrollView();
-            return;
-        }
-
         DrawIAStatus();
         DrawNetworkLoad();
         DrawReinforcement();
@@ -49,6 +42,14 @@ public class IADebugTool : EditorWindow
         DrawAttack();
         DrawDefense();
         DrawTime();
+
+        // ② Hors Play Mode, les singletons n'existent pas → on s'arrête là
+        if (!Application.isPlaying)
+        {
+            EditorGUILayout.HelpBox("Lance le Play Mode pour utiliser cet outil.", MessageType.Info);
+            GUILayout.EndScrollView();
+            return;
+        }
 
         GUILayout.EndScrollView();
     }
@@ -58,6 +59,12 @@ public class IADebugTool : EditorWindow
     {
         DrawSeparator();
         GUILayout.Label("État de l'IA", EditorStyles.boldLabel);
+
+        QGIA = (ABuildClass)EditorGUILayout.ObjectField("QG Joueur", QGIA, typeof(ABuildClass), true);
+        if (GUILayout.Button("Détruire le QG"))
+        {
+            QGIA.ForceDestroy();
+        }
 
         IAManager ia = IAManager.Instance;
         EditorGUILayout.LabelField("État", ia.CurrentState.ToString());

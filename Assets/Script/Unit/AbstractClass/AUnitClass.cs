@@ -104,7 +104,7 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
 
     void OnDestroy()
     {
-        UnitManager.Instance.UnitDestroyed(this);
+        
     }
     #endregion MONO
     #region INTERFACE
@@ -168,6 +168,7 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
 
     public void UnitKilled()
     {
+        UnitManager.Instance.UnitDestroyed(this);
         Destroy(gameObject);
     }
 

@@ -127,7 +127,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     #endregion EVENT
 
     #region MONO
-    void Update()
+    protected override void Update()
     {
         PlayerInput();
         OrderInput();

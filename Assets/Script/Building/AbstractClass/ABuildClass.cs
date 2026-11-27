@@ -115,7 +115,10 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
         }
     }
 
-
+    public void ForceDestroy()
+    {
+        BuildDestroyed();
+    }
 
     #endregion METHODE
 

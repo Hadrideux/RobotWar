@@ -12,6 +12,7 @@ public class MainMenueUIController : MonoBehaviour
     #endregion ATTRIBTUS
 
     #region METHODES
+    
     private void Start()
     {
         GameManager.Instance.OnGameStateChanged += GameStateAction;

@@ -3,6 +3,7 @@ using UnityEngine;
 public class UnitDragComponent : MonoBehaviour
 {
     [SerializeField] private PlayerInteraction playerInteraction = null;
+    [SerializeField] private Canvas canvas = null;
     [SerializeField] private SelectableManager selectionManager = null;
 
     [SerializeField] private RectTransform boxVisual = null;
@@ -66,7 +67,7 @@ public class UnitDragComponent : MonoBehaviour
         boxVisual.position = boxCenter;
 
         Vector2 boxSize = new Vector2(Mathf.Abs(boxStart.x - boxEnd.x), Mathf.Abs(boxStart.y - boxEnd.y));
-        boxVisual.sizeDelta = boxSize;
+        boxVisual.sizeDelta = boxSize / canvas.scaleFactor;
 
     }
     public void DrawSelection(Vector2 mousePosition)

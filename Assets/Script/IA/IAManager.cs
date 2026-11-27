@@ -112,8 +112,9 @@ public class IAManager : Singleton<IAManager>
     #region METHODES
     #region MONO
     // Use this for initialization
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         UpdateState(EIAState.IDLE);
         HandleAttackThreshold();
 
@@ -122,7 +123,7 @@ public class IAManager : Singleton<IAManager>
     }
 
     // Update is called once per frame
-    void Update()
+    protected override void Update()
     {
         UpdateState(currentState);
 
@@ -141,7 +142,7 @@ public class IAManager : Singleton<IAManager>
         
     }
 
-    void OnDestroy()
+    protected override void OnDestroy()
     {
         UnitManager.Instance.OnUnitProduced -= AddUnit;
         BuildManager.Instance.OnBuildingAttacked -= BaseUnderAttacked;

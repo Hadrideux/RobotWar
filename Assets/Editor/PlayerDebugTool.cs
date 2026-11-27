@@ -16,6 +16,7 @@ public class PlayerDebugTool : EditorWindow
 
     // --- Bâtiment à "frapper" ---
     private ABuildClass targetBuilding = null;
+    private ABuildClass QGPlayer = null;
 
     [MenuItem("Tools/Player Debug Tool")]
     public static void OpenWindow()
@@ -34,6 +35,12 @@ public class PlayerDebugTool : EditorWindow
         scrollPos = GUILayout.BeginScrollView(scrollPos);
         GUILayout.Label("Player Debug Tool", EditorStyles.largeLabel);
 
+        DrawPlayerStatus();
+        DrawNetworkLoad();
+        DrawSpawnSquad();
+        DrawDefense();
+        DrawHandleArmy();
+
         //Hors Play Mode, les singletons n'existent pas → on s'arrête là
         if (!Application.isPlaying)
         {
@@ -42,11 +49,6 @@ public class PlayerDebugTool : EditorWindow
             return;
         }
 
-        DrawPlayerStatus();
-        DrawNetworkLoad();
-        DrawSpawnSquad();
-        DrawDefense();
-        DrawHandleArmy();
 
         GUILayout.EndScrollView();
     }
@@ -59,6 +61,12 @@ public class PlayerDebugTool : EditorWindow
 
         PlayerInteraction playerInteraction = PlayerInteraction.Instance;
         EditorGUILayout.LabelField("État", playerInteraction.EPlayerState.ToString());
+
+        QGPlayer = (ABuildClass)EditorGUILayout.ObjectField("QG Joueur", QGPlayer, typeof(ABuildClass), true);
+        if(GUILayout.Button("Détruire le QG"))
+        {
+            QGPlayer.ForceDestroy();
+        }
 
         DrawSeparator();
         RequisitionManager requisitionManager = RequisitionManager.Instance;

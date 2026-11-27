@@ -64,14 +64,16 @@ public class SelectableManager : Singleton<SelectableManager>
     #region METHODE
     #region MONO
     //Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void Start()
     {
+        base.Start();
+
         playerInteraction = PlayerInteraction.Instance;
 
         playerInteraction.OnGameObjectSelected += ClickSelect;
         playerInteraction.OnCancelAction += DeselectAll;
     }
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
         playerInteraction.OnGameObjectSelected -= ClickSelect;
         playerInteraction.OnCancelAction -= DeselectAll;
