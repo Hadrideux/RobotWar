@@ -1,29 +1,61 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class GridSelectionUI : MonoBehaviour
 {
+    private struct SlotEntry
+    {
+        public Sprite Icon;
+        public string Label;
+        public Action OnClick;
+
+        public SlotEntry(Sprite icon, string label, Action onClick)
+        {
+            Icon = icon;
+            Label = label;
+            OnClick = onClick;
+        }
+    }
+
     #region ATTRBITUS
     [Header("Manager")] 
     [SerializeField] private SelectableManager selectableManager = null;
     [SerializeField] private BuildingUIController buildingUIController = null;
     [Space(5)]
+    [SerializeField] private ABuildClass[] prefabArray = null;
+    [Space(5)]
     [Header("HUD")]
     [SerializeField] private UIDocument HUDInterface = null;
     [SerializeField] private VisualTreeAsset buildSlot = null;
-    private ScrollView buildGrid = null;
+    private VisualElement buildGrid = null;
+    private VisualElement pageNav = null;
+    private Label pageIndex = null;
+    private Button previousButton = null;
+    private Button nextButton = null;
+    
     [Space(5)]
-    [SerializeField] private ABuildClass[] prefabArray = null;
+    private const int SlotsPerPage = 9;
+    private readonly List<SlotEntry> entries = new List<SlotEntry>();
+    private int currentPage = 0;
+    private int PageCount => Mathf.Max(1, Mathf.CeilToInt(entries.Count / (float)SlotsPerPage));
     #endregion ATTRBITUS
 
     #region METHODES
     #region MONO
     private void Start()
     {
-        buildGrid = HUDInterface.rootVisualElement.Q<ScrollView>("BuildGrid");
-
         selectableManager = SelectableManager.Instance;
+
+        buildGrid = HUDInterface.rootVisualElement.Q("PrefabGrid");
+        pageNav = HUDInterface.rootVisualElement.Q("PageNav");
+        pageIndex = HUDInterface.rootVisualElement.Q<Label>("PageIndex");
+        previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
+        nextButton = HUDInterface.rootVisualElement.Q<Button>("NextPage");
+
+        previousButton.clicked += ShowPreviousPage;
+        nextButton.clicked += ShowNextPage;
 
         selectableManager.OnBuildingSelected += OnBuildingSelected;
         selectableManager.OnSelectionCleared += ShowBuildings;
@@ -38,6 +70,9 @@ public class GridSelectionUI : MonoBehaviour
         selectableManager.OnSelectionCleared -= ShowBuildings;
         selectableManager.OnUnitSelected -= ShowBuildings;
 
+        previousButton.clicked -= ShowPreviousPage;
+        nextButton.clicked -= ShowNextPage;
+
     }
     private void OnApplicationQuit()
     {
@@ -45,37 +80,75 @@ public class GridSelectionUI : MonoBehaviour
         selectableManager.OnSelectionCleared -= ShowBuildings;
         selectableManager.OnUnitSelected -= ShowBuildings;
 
+        previousButton.clicked -= ShowPreviousPage;
+        nextButton.clicked -= ShowNextPage;
     }
     #endregion MONO
     #endregion METHODES
-
+    
     private void OnBuildingSelected(ABuildClass build)
     {
-        if (build is Assembly factory) ShowUnits(factory);
-        else ShowBuildings();
+        if (build is Assembly factory) 
+            ShowUnits(factory);
+        else 
+            ShowBuildings();
     }
 
     private void ShowBuildings()
     {
-        buildGrid.Clear();
+        entries.Clear();
         foreach (ABuildClass prefab in prefabArray)
-            AddSlot(prefab.BuildData.BuildingIcon, prefab.BuildData.BuildName, () => BuildSelected(prefab));
+            entries.Add(new SlotEntry(prefab.BuildData.BuildingIcon, prefab.BuildData.BuildName, () => BuildSelected(prefab)));
+        ShowPage(0);
     }
 
     private void ShowUnits(Assembly factory)
     {
-        buildGrid.Clear();
+        entries.Clear();
         foreach (AUnitClass unit in factory.UnitProductibleList)
-            AddSlot(unit.UnitData.UnitIcon, unit.UnitData.UnitName, () => buildingUIController.AssemblyProductionSelect(unit));
+           entries.Add(new SlotEntry(unit.UnitData.UnitIcon, unit.UnitData.UnitName, () => buildingUIController.AssemblyProductionSelect(unit)));
+        ShowPage(0);
     }
 
-    private void AddSlot(Sprite icon, string label, Action onClick)
+    private void ShowPage(int page)
+    {
+        currentPage = Mathf.Clamp(page, 0, PageCount - 1);
+        buildGrid.Clear();
+
+        int start = currentPage * SlotsPerPage;
+        for (int i = 0; i < SlotsPerPage; i++)
+        {
+            int index = start + i;
+            if (index < entries.Count) 
+                AddSlot(entries[index]);
+            else 
+                AddEmptySlot();
+        }
+
+        previousButton.SetEnabled(currentPage > 0);
+        nextButton.SetEnabled(currentPage < PageCount - 1);
+        pageIndex.text = $"{currentPage + 1}/{PageCount}";
+
+        // Pas de navigation s'il n'y a qu'une page
+        pageNav.style.display = PageCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+    private void ShowPreviousPage() => ShowPage(currentPage - 1);
+    private void ShowNextPage() => ShowPage(currentPage + 1);
+
+    private void AddSlot(SlotEntry entry)
     {
         VisualElement slot = buildSlot.Instantiate();
-        slot.Q<Image>("PrefabIcon").sprite = icon;
-        slot.Q<Label>("PrefabName").text = label;
-        slot.Q<Button>("PrefabButton").clicked += onClick;
+        slot.Q<Image>("PrefabIcon").sprite = entry.Icon;
+        slot.Q<Label>("PrefabName").text = entry.Label;
+        slot.Q<Button>("PrefabButton").clicked += entry.OnClick;
         buildGrid.Add(slot);
+    }
+    private void AddEmptySlot()
+    {
+        VisualElement empty = new VisualElement();
+        empty.AddToClassList("slot");
+        empty.AddToClassList("slot--empty");
+        buildGrid.Add(empty);
     }
 
     private void BuildSelected(ABuildClass prefab)
