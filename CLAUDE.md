@@ -9,7 +9,7 @@ Projet Notion : RobotWar
 Prototype de RTS solo sous **Unity 6.4**, développé pour démontrer des compétences plutôt que sortir un produit.
 
 - Systèmes cœur : catégories d'unités ; double ressource **Réquisition** + **Modules IA** (capacité du réseau) ; bâtiments de production ; bonus/malus probabilistes liés à la charge réseau ; cinq types de dégâts ; points de capture ; entropie et surcadençage du réseau.
-- Scripts dans `Assets/Script/`, un dossier par système (Building, IA, Network, Requisition, Unit, UI…). Plugin Odin Inspector.
+- Scripts dans `Assets/Script/`, un dossier par système (Building, IA, Network, Requisition, Unit, Game…). Plugin Odin Inspector.
 - Vocabulaire : « renfort » plutôt que « vague ».
 
 ## Conventions du projet
@@ -19,7 +19,9 @@ Prototype de RTS solo sous **Unity 6.4**, développé pour démontrer des compé
 - **Une donnée = un seul propriétaire.** `IAManager` décide et possède ses données, les contrôleurs exécutent.
 - Données par camp : classe C# `[Serializable]` (`NetworkData`, `RequisitionData`) tenue par un singleton unique et lue par `GetXxxData(faction)`, pas deux managers Joueur / IA dupliqués.
 - `ReceiveOrder()` recrée un état à chaque appel : **jamais d'ordre à chaque frame**.
-- Stats vs State : `UnitData` (SO) / `AUnitClass` (runtime). `UnitDestroyed()` ne fait que `Destroy(gameObject)` ; le cleanup va dans `OnDestroy()`.
+- Stats vs State : `UnitData` (SO) / `AUnitClass` (runtime). `AUnitClass.UnitKilled()` retire l'unité de `UnitManager` (`UnitDestroyed`) puis fait `Destroy(gameObject)` ; tout autre `Destroy` d'une unité doit passer par lui. `OnDestroy()` ne garde que le nettoyage (désabonnements).
+- Destruction d'un bâtiment : chaque bâtiment décide dans son **`BuildDestroyed()`** (qui finit par `Destroy(gameObject)`) ; `ABuildClass.ForceDestroy()` l'appelle pour le debug. Jamais de logique de jeu (défaite, victoire) dans `OnDestroy()`.
+- Singletons (`Singleton<T>`) : `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy` sont `virtual` → l'enfant écrit `protected override` et appelle `base.X()`.
 - Scènes de test : `IATestScene` (aussi Build, Effect, Network, Unit). Outil éditeur `Tools/IA Debug`.
 
 ## Autres sources
