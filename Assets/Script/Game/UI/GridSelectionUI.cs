@@ -48,20 +48,29 @@ public class GridSelectionUI : MonoBehaviour
     {
         selectableManager = SelectableManager.Instance;
 
-        buildGrid = HUDInterface.rootVisualElement.Q("PrefabGrid");
-        pageNav = HUDInterface.rootVisualElement.Q("PageNav");
-        pageIndex = HUDInterface.rootVisualElement.Q<Label>("PageIndex");
-        previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
-        nextButton = HUDInterface.rootVisualElement.Q<Button>("NextPage");
-
-        previousButton.clicked += ShowPreviousPage;
-        nextButton.clicked += ShowNextPage;
-
         selectableManager.OnBuildingSelected += OnBuildingSelected;
         selectableManager.OnSelectionCleared += ShowBuildings;
         selectableManager.OnUnitSelected += ShowBuildings;
 
-        ShowBuildings();
+    }
+    private void OnEnable()
+    {
+        buildGrid = HUDInterface.rootVisualElement.Q("PrefabGrid");
+        //pageNav = HUDInterface.rootVisualElement.Q("PageNav");
+        //pageIndex = HUDInterface.rootVisualElement.Q<Label>("PageIndex");
+        //previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
+        //nextButton = HUDInterface.rootVisualElement.Q<Button>("NextPage");
+
+        //previousButton.clicked += ShowPreviousPage;
+        //nextButton.clicked += ShowNextPage;
+
+        //ShowBuildings();
+    }
+
+    private void OnDisable()
+    {
+        //previousButton.clicked -= ShowPreviousPage;
+        //nextButton.clicked -= ShowNextPage;
     }
 
     private void OnDestroy()
@@ -69,19 +78,12 @@ public class GridSelectionUI : MonoBehaviour
         selectableManager.OnBuildingSelected -= OnBuildingSelected;
         selectableManager.OnSelectionCleared -= ShowBuildings;
         selectableManager.OnUnitSelected -= ShowBuildings;
-
-        previousButton.clicked -= ShowPreviousPage;
-        nextButton.clicked -= ShowNextPage;
-
     }
     private void OnApplicationQuit()
     {
         selectableManager.OnBuildingSelected -= OnBuildingSelected;
         selectableManager.OnSelectionCleared -= ShowBuildings;
         selectableManager.OnUnitSelected -= ShowBuildings;
-
-        previousButton.clicked -= ShowPreviousPage;
-        nextButton.clicked -= ShowNextPage;
     }
     #endregion MONO
     #endregion METHODES

@@ -15,10 +15,10 @@ public class ObjectiveManager : Singleton<ObjectiveManager>
         switch (faction)
         {
             case EFactionType.ALLY:
-                GameManager.Instance.HandleGameState(EGameState.DEFEAT);
+                GameManager.Instance.OnGameState(EGameState.DEFEAT);
                 break;
             case EFactionType.IA:
-                GameManager.Instance.HandleGameState(EGameState.VICTORY);
+                GameManager.Instance.OnGameState(EGameState.VICTORY);
                 break;
             default:
                 break;

@@ -127,10 +127,31 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     #endregion EVENT
 
     #region MONO
+    protected override void Start()
+    {
+        base.Start();
+
+        GameManager.Instance.OnGameStateChange += HandleAvailableActionGameState;
+    }
     protected override void Update()
     {
-        PlayerInput();
-        OrderInput();
+        if(GameManager.Instance.CurrentGameState == EGameState.PLAY)
+        {
+           PlayerInput();
+           OrderInput(); 
+        }        
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+
+        GameManager.Instance.OnGameStateChange -= HandleAvailableActionGameState;
+    }
+
+    void OnApplicationQuit()
+    {
+        GameManager.Instance.OnGameStateChange -= HandleAvailableActionGameState;
     }
     #endregion MONO
 
@@ -271,6 +292,25 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
             onCancelAction();
         }
 
+    }
+
+    private void HandleAvailableActionGameState(EGameState state)
+    { 
+        switch(state)
+        {
+            case EGameState.PAUSE:
+                if (onDragReleased != null)
+                {
+                    isStartInWorld = false;
+                    onDragReleased();
+                }
+                BuilderSystemManager.Instance.BuildCanceled();
+                CancelPlayerAction();
+                break;
+
+            default:
+                break;
+        }
     }
     #endregion METHODE
 }

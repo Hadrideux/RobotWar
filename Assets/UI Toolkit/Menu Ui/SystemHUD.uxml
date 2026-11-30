@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="GameResultMenuUi" src="project://database/Assets/UI%20Toolkit/Menu%20Ui/GameResultMenuHUD.uxml?fileID=9197481963319205126&amp;guid=37181f2e337bb8a45a56094f3ebdcf68&amp;type=3#GameResultMenuHUD"/>
+    <ui:Template name="MainMenuUI" src="project://database/Assets/UI%20Toolkit/Menu%20Ui/MainMenuUI.uxml?fileID=9197481963319205126&amp;guid=2eb22c81f06d6df4f95cf0d1bc205077&amp;type=3#MainMenuUI"/>
+    <ui:Template name="PauseMenu" src="project://database/Assets/UI%20Toolkit/Menu%20Ui/PauseMenu.uxml?fileID=9197481963319205126&amp;guid=85eea9bbfa3f2304796a2921b09ef929&amp;type=3#PauseMenu"/>
+    <ui:Instance template="MainMenuUI" name="MainMenuPanel" style="position: absolute; top: 0; left: 0; bottom: 0; right: 0;"/>
+    <ui:Instance template="GameResultMenuUi" name="GameResultPanel" style="position: absolute; right: 0; top: 0; left: 0; bottom: 0;"/>
+    <ui:Instance template="PauseMenu" name="PauseMenuPanel" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"/>
+</ui:UXML>
