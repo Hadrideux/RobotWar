@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6232916682931088885}
   - component: {fileID: 228252518883032320}
   - component: {fileID: 5471424452030018049}
+  - component: {fileID: 6303116074932785650}
   m_Layer: 0
   m_Name: RTSCharacter
   m_TagString: Untagged
@@ -138,13 +139,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2605bb5578e3d354ca3b740663d07366, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  speedMovement: 200
-  speedRotation: 100
-  zoomSpeed: 20
+  speedMovement: 100
+  speedRotation: 150
+  zoomSpeed: 100
   maxHeight: 15
   minHeight: 5
   rotationTarget: {x: 0, y: 0, z: 0}
-  speedAlpha: 0.5
+  speedAlpha: 0.75
 --- !u!114 &5471424452030018049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,3 +165,78 @@ MonoBehaviour:
   orderMask:
     serializedVersion: 2
     m_Bits: 704
+  isStartInWorld: 0
+--- !u!114 &6303116074932785650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5088122458605404496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 05db506b5d1c45d428fedb5caf1ca165, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
+    m_ActionName: 'Player/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 835d26d1-f37a-4a70-80de-aff1ed250ac3
+    m_ActionName: 'GameAction/MultipleAction[/Keyboard/shift]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 28c4ea3c-34e6-4347-8e04-a21e5ce3f6a9
+    m_ActionName: 'GameAction/Pause[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 17ee7fa3-9761-4324-b008-d71ee4d97b63
+    m_ActionName: 'GameAction/CancleAction[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 519c428d-3bbb-464c-b97e-8121235368d6
+    m_ActionName: 'Camera/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: e1d49ed8-ead5-4b93-a00c-4e2cbb0f5f0f
+    m_ActionName: 'Camera/Zoom[/Mouse/position/x,/Mouse/position/y]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 50cc426b-a5a7-4543-bc4e-e2fe37740230
+    m_ActionName: 'Camera/Look[/Mouse/delta]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6d3fe9dc-9b79-438b-8b91-019878b8f7ad
+    m_ActionName: 'GameState/Pause[/Keyboard/escape]'
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: Keyboard&Mouse
+  m_DefaultActionMap: 
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 1136822381767658475}

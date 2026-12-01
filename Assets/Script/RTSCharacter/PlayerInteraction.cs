@@ -1,10 +1,13 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class PlayerInteraction : Singleton<PlayerInteraction>
 {
     #region ATTRIBUTS
+
+    //private InputAction  = null;
     [Header("Etat")]
     [SerializeField] private EPlayerState currentState = EPlayerState.NONE;
     [Space(5)]
@@ -132,6 +135,8 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
         base.Start();
 
         GameManager.Instance.OnGameStateChange += HandleAvailableActionGameState;
+
+
     }
     protected override void Update()
     {

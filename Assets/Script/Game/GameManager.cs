@@ -7,6 +7,7 @@ public class GameManager : Singleton<GameManager>
     #region ATTRIBUTS
     [Header("GameData")]
     [SerializeField] private EGameState currentGameState = EGameState.NONE;
+
     #endregion ATTRIBUTS
     #region PROPERTIES
 
@@ -37,6 +38,7 @@ public class GameManager : Singleton<GameManager>
         base.Start();
 
         OnGameState(EGameState.INMENU);
+        Time.timeScale = 1f;
     }
 
     #endregion MONO
