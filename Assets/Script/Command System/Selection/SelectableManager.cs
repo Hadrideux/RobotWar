@@ -75,6 +75,8 @@ public class SelectableManager : Singleton<SelectableManager>
     }
     protected override void OnDestroy()
     {
+        base.OnDestroy();
+
         playerInteraction.OnGameObjectSelected -= ClickSelect;
         playerInteraction.OnCancelAction -= DeselectAll;
     }

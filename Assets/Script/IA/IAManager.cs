@@ -6,6 +6,9 @@ using UnityEngine;
 public class IAManager : Singleton<IAManager>
 {
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private UnitManager unitManager = null;
+    [SerializeField] private BuildManager buildManager = null;
     [SerializeField] private EIAState currentState = EIAState.NONE;
 
     [SerializeField] private List<AUnitClass> defenseUnits = new List<AUnitClass>();
@@ -118,8 +121,11 @@ public class IAManager : Singleton<IAManager>
         UpdateState(EIAState.IDLE);
         HandleAttackThreshold();
 
-        UnitManager.Instance.OnUnitProduced += AddUnit;
-        BuildManager.Instance.OnBuildingAttacked += BaseUnderAttacked;
+        unitManager = UnitManager.Instance;
+        buildManager = BuildManager.Instance;
+
+        unitManager.OnUnitProduced += AddUnit;
+        buildManager.OnBuildingAttacked += BaseUnderAttacked;
     }
 
     // Update is called once per frame
@@ -144,13 +150,15 @@ public class IAManager : Singleton<IAManager>
 
     protected override void OnDestroy()
     {
-        UnitManager.Instance.OnUnitProduced -= AddUnit;
-        BuildManager.Instance.OnBuildingAttacked -= BaseUnderAttacked;
+        base.OnDestroy();
+
+        unitManager.OnUnitProduced -= AddUnit;
+        buildManager.OnBuildingAttacked -= BaseUnderAttacked;
     }
     private void OnApplicationQuit()
     {
-        UnitManager.Instance.OnUnitProduced -= AddUnit;
-        BuildManager.Instance.OnBuildingAttacked -= BaseUnderAttacked;
+        unitManager.OnUnitProduced -= AddUnit;
+        buildManager.OnBuildingAttacked -= BaseUnderAttacked;
     }
     #endregion MONO
 

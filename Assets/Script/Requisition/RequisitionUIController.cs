@@ -17,10 +17,10 @@ public class RequisitionUIController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        HUDInterface.rootVisualElement.Q<Label>("RequisitionQuantity").text = RequisitionManager.Instance.GetRequisitionData(EFactionType.ALLY).RequisitionStock.ToString();
-
         requisitionManageur = RequisitionManager.Instance;
+
         requisitionManageur.GetRequisitionData(EFactionType.ALLY).OnUpdateRequisition += UpdateRequisitionLoad;
+        HUDInterface.rootVisualElement.Q<Label>("RequisitionQuantity").text = requisitionManageur.GetRequisitionData(EFactionType.ALLY).RequisitionStock.ToString();
     }
 
     // Update is called once per frame

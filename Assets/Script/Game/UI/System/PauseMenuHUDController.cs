@@ -42,7 +42,6 @@ public class PauseMenuHUDController : MonoBehaviour
     #endregion MONO
     private void GameStateAction(EGameState state)
     {
-        Debug.Log(state.ToString());
         switch (state)
         {
             case EGameState.PLAY:

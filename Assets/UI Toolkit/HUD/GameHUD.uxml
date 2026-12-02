@@ -2,7 +2,7 @@
     <ui:Template name="BuildingControlUI" src="project://database/Assets/UI%20Toolkit/HUD/Building%20UI/BuildingControlUI.uxml?fileID=9197481963319205126&amp;guid=85f0c0208effbbd4db068cf483650930&amp;type=3#BuildingControlUI"/>
     <ui:Template name="PrefabGridListUI" src="project://database/Assets/UI%20Toolkit/HUD/SelectionGrid/PrefabGridListUI.uxml?fileID=9197481963319205126&amp;guid=f6bf71b081e32aa4cbc0eab28fe3bc20&amp;type=3#PrefabGridListUI"/>
     <ui:Template name="RessourceUI" src="project://database/Assets/UI%20Toolkit/HUD/Ressource/RessourceUI.uxml?fileID=9197481963319205126&amp;guid=ee2c2fb63ac3dec4299a24877c46e39d&amp;type=3#RessourceUI"/>
-    <ui:Instance template="PrefabGridListUI" name="PrefabGridList" style="bottom: 0; width: auto; height: auto; align-self: flex-start; left: 0; position: absolute; aspect-ratio: 1.777778;"/>
+    <ui:Instance template="PrefabGridListUI" name="PrefabGridList" style="bottom: 0; align-self: flex-start; left: auto; position: absolute; align-items: stretch; aspect-ratio: auto; flex-direction: column; width: 325px;"/>
     <ui:Instance template="BuildingControlUI" name="BuildingControlUI" style="width: auto; height: auto; right: auto; position: absolute; top: 25%; left: auto; bottom: auto; align-self: center; aspect-ratio: 1.777778;"/>
     <ui:Instance template="RessourceUI" name="RessourceUI" style="width: auto; height: auto; align-self: flex-start; aspect-ratio: 1.777778;"/>
 </ui:UXML>

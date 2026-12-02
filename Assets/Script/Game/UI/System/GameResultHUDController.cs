@@ -5,6 +5,8 @@ public class GameResultHUDController : MonoBehaviour
 {
     #region ATTRIBUTS
     [SerializeField] private UIDocument systemHUD = null;
+
+    [SerializeField] private GameManager gameManager = null;
     private VisualElement gameResultPanel = null;
     #endregion ATTRIBUTS
 
@@ -12,8 +14,10 @@ public class GameResultHUDController : MonoBehaviour
     #region MONO
     void Start()
     {
-        GameManager.Instance.OnGameStateChange += GameStateAction;
-        GameStateAction(GameManager.Instance.CurrentGameState);
+        gameManager = GameManager.Instance;
+
+        gameManager.OnGameStateChange += GameStateAction;
+        GameStateAction(gameManager.CurrentGameState);
     }
     void OnEnable()
     {
@@ -32,11 +36,11 @@ public class GameResultHUDController : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
     }
     private void OnApplicationQuit()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
     }
     
     #endregion MONO
@@ -64,20 +68,20 @@ public class GameResultHUDController : MonoBehaviour
 
         if (gameResultPanel.style.display != DisplayStyle.None)
         {
-            gameResultPanel.Q<Label>("GameResult").text = GameManager.Instance.CurrentGameState.ToString();
+            gameResultPanel.Q<Label>("GameResult").text = gameManager.CurrentGameState.ToString();
         }
     }
 
     private void OnRestartclicked()
     {
         Debug.Log("Start");
-        GameManager.Instance.OnGameState(EGameState.PLAY);
+        gameManager.OnGameState(EGameState.PLAY);
     }
 
     private void OnQuitClicked()
     {
         Debug.Log("Quit");
-        GameManager.Instance.OnGameState(EGameState.QUIT);
+        gameManager.OnGameState(EGameState.QUIT);
     }
     #endregion METHDOS
 

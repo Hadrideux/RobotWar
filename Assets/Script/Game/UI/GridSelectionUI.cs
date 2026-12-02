@@ -29,15 +29,15 @@ public class GridSelectionUI : MonoBehaviour
     [Header("HUD")]
     [SerializeField] private UIDocument HUDInterface = null;
     [SerializeField] private VisualTreeAsset buildSlot = null;
-    private VisualElement buildGrid = null;
+    private VisualElement gridCell = null;
     private VisualElement pageNav = null;
     private Label pageIndex = null;
     private Button previousButton = null;
     private Button nextButton = null;
     
     [Space(5)]
-    private const int SlotsPerPage = 9;
-    private readonly List<SlotEntry> entries = new List<SlotEntry>();
+    [SerializeField] private int SlotsPerPage = 9;
+    private List<SlotEntry> entries = new List<SlotEntry>();
     private int currentPage = 0;
     private int PageCount => Mathf.Max(1, Mathf.CeilToInt(entries.Count / (float)SlotsPerPage));
     #endregion ATTRBITUS
@@ -55,7 +55,7 @@ public class GridSelectionUI : MonoBehaviour
     }
     private void OnEnable()
     {
-        buildGrid = HUDInterface.rootVisualElement.Q("PrefabGrid");
+        gridCell = HUDInterface.rootVisualElement.Q("GridContainer");
         //pageNav = HUDInterface.rootVisualElement.Q("PageNav");
         //pageIndex = HUDInterface.rootVisualElement.Q<Label>("PageIndex");
         //previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
@@ -64,7 +64,7 @@ public class GridSelectionUI : MonoBehaviour
         //previousButton.clicked += ShowPreviousPage;
         //nextButton.clicked += ShowNextPage;
 
-        //ShowBuildings();
+        ShowBuildings();
     }
 
     private void OnDisable()
@@ -115,7 +115,7 @@ public class GridSelectionUI : MonoBehaviour
     private void ShowPage(int page)
     {
         currentPage = Mathf.Clamp(page, 0, PageCount - 1);
-        buildGrid.Clear();
+        gridCell.Clear();
 
         int start = currentPage * SlotsPerPage;
         for (int i = 0; i < SlotsPerPage; i++)
@@ -126,13 +126,14 @@ public class GridSelectionUI : MonoBehaviour
             else 
                 AddEmptySlot();
         }
-
+/*
         previousButton.SetEnabled(currentPage > 0);
         nextButton.SetEnabled(currentPage < PageCount - 1);
         pageIndex.text = $"{currentPage + 1}/{PageCount}";
 
         // Pas de navigation s'il n'y a qu'une page
         pageNav.style.display = PageCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+        */
     }
     private void ShowPreviousPage() => ShowPage(currentPage - 1);
     private void ShowNextPage() => ShowPage(currentPage + 1);
@@ -143,14 +144,14 @@ public class GridSelectionUI : MonoBehaviour
         slot.Q<Image>("PrefabIcon").sprite = entry.Icon;
         slot.Q<Label>("PrefabName").text = entry.Label;
         slot.Q<Button>("PrefabButton").clicked += entry.OnClick;
-        buildGrid.Add(slot);
+        gridCell.Add(slot);
     }
     private void AddEmptySlot()
     {
         VisualElement empty = new VisualElement();
         empty.AddToClassList("slot");
         empty.AddToClassList("slot--empty");
-        buildGrid.Add(empty);
+        gridCell.Add(empty);
     }
 
     private void BuildSelected(ABuildClass prefab)

@@ -1,12 +1,14 @@
 .slot-grid {
     flex-direction: row;
     flex-wrap: wrap;
-    width: 312px;   /* 3 × (96 de case + 2 × 4 de marge) */
+    width: 312px;
     height: 312px;
 }
 
 .slot--empty {
-    opacity: 0.3;   /* case vide visible mais discrète, ou 0 pour l'invisible */
+    opacity: 0.3;
+    background-color: rgb(40, 40, 40);
+    opacity: 0.3;
 }
 
 .slot {

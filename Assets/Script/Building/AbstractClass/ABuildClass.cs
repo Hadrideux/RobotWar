@@ -59,7 +59,7 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     #region MONO
 
     // Start is called before the first frame update
-    protected void Start()
+    protected virtual void Start()
     {
         requisitionFaction = RequisitionManager.Instance.GetRequisitionData(buildFaction);
 

@@ -103,6 +103,9 @@ GameObject:
   - component: {fileID: 1138079374594126567}
   - component: {fileID: 5946877078602879579}
   - component: {fileID: 7017607514082920913}
+  - component: {fileID: 7853914075954373481}
+  - component: {fileID: 2542090512418611461}
+  - component: {fileID: 2473650571436276510}
   m_Layer: 8
   m_Name: Space Lift
   m_TagString: Untagged
@@ -178,7 +181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARequisition
   requisitionFaction:
     requisitionStock: 0
-  placeableComponent: {fileID: 0}
+  placeableComponent: {fileID: 7853914075954373481}
   selectionObject: {fileID: 3597321721566692933}
   buildData: {fileID: 11400000, guid: 553d52072f33f2b40b5a5e0898e85c9a, type: 2}
   currentDurability: 0
@@ -188,7 +191,7 @@ MonoBehaviour:
   buildType: 3
   buildFaction: 1
   productionTime: 2
-  currentProductionTime: 0
+  currentProductionTime: 10
   requisitionRate: 5
   captureDistance: 30
   captureDuration: 0
@@ -197,6 +200,59 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &7853914075954373481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728682781132363172}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 504cfa8a0626c0e478cb34dc2aa083a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableObjectComponent
+  isPlaced: 1
+  size: {x: 0, y: 0, z: 0}
+  objectVertices: []
+  boxCollider: {fileID: 2473650571436276510}
+  builderSystemController: {fileID: 0}
+  dragComponent: {fileID: 2542090512418611461}
+--- !u!114 &2542090512418611461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728682781132363172}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f9361eebedc61b489bca7cdc1c3259e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectDragComponent
+  playerInteraction: {fileID: 0}
+  builderSystemController: {fileID: 0}
+--- !u!65 &2473650571436276510
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728682781132363172}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &6336003184415771632
 PrefabInstance:
   m_ObjectHideFlags: 0
