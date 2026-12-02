@@ -7,7 +7,18 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 {
     #region ATTRIBUTS
 
-    //private InputAction  = null;
+    private InputAction rightInteract = null;
+    private InputAction leftInteract = null;
+    private InputAction shiftedAction = null;
+    private InputAction stopAction = null;
+
+    private InputAction cancelAction = null;
+
+    [Header("Manager")]
+    [SerializeField] private GameManager gameManager = null;
+    [SerializeField] private BuilderSystemManager builderSystemManager = null;
+
+    [Space(5)]
     [Header("Etat")]
     [SerializeField] private EPlayerState currentState = EPlayerState.NONE;
     [Space(5)]
@@ -130,33 +141,53 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     #endregion EVENT
 
     #region MONO
+
+    protected override void OnEnable()
+    {
+        //InputSystem.actions.FindActionMap("GameAction").Disable();
+    }
     protected override void Start()
     {
         base.Start();
 
-        GameManager.Instance.OnGameStateChange += HandleAvailableActionGameState;
+        gameManager = GameManager.Instance;
+        gameManager.OnGameStateChange += HandleAvailableActionGameState;
 
+        builderSystemManager = BuilderSystemManager.Instance;
 
+        rightInteract = InputSystem.actions.FindAction("GameAction/RightInteract");
+        leftInteract = InputSystem.actions.FindAction("GameAction/LeftInteract");
+        shiftedAction = InputSystem.actions.FindAction("GameAction/ShiftedAction");
+        stopAction = InputSystem.actions.FindAction("GameAction/StopAction");
+
+        cancelAction = InputSystem.actions.FindAction("GameState/CancelAction");
     }
     protected override void Update()
     {
-        if(GameManager.Instance.CurrentGameState == EGameState.PLAY)
+        switch(GameManager.Instance.CurrentGameState)
         {
-           PlayerInput();
-           OrderInput(); 
-        }        
+            case EGameState.PLAY:
+                InputSystem.actions.FindActionMap("GameAction").Enable();
+                PlayerInput();
+                OrderInput();
+                break;
+
+            default:
+                InputSystem.actions.FindActionMap("GameAction").Disable();
+                break;
+        }
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
 
-        GameManager.Instance.OnGameStateChange -= HandleAvailableActionGameState;
+        gameManager.OnGameStateChange -= HandleAvailableActionGameState;
     }
 
     void OnApplicationQuit()
     {
-        GameManager.Instance.OnGameStateChange -= HandleAvailableActionGameState;
+        gameManager.OnGameStateChange -= HandleAvailableActionGameState;
     }
     #endregion MONO
 
@@ -180,10 +211,41 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
             return new RaycastHit();
         }
     }
+    private void HandlePlayerState(EPlayerState state)
+    {
+        switch (state)
+        {
+            case EPlayerState.COMMAND:
+                isStartInWorld = true;
 
+                InputSystem.actions.FindActionMap("GameAction").Enable();
+
+                if (onDragStarted != null)
+                {
+                    onDragStarted(Input.mousePosition);
+                }
+
+                SelectionInput();
+                break;
+            case EPlayerState.CONSTURCTION:
+                isStartInWorld = false;
+
+                currentState = EPlayerState.COMMAND;
+
+                InputSystem.actions.FindActionMap("GameAction").Disable();
+
+                if (onConfirmPlacement != null)
+                {
+                    onConfirmPlacement();
+                }
+                break;
+            default:
+                break;
+        }
+    }
     private void PlayerInput()
-    {       
-        if (Input.GetMouseButtonDown(0))
+    {
+        if (leftInteract.WasPressedThisFrame())
         {
             if (EventSystem.current.IsPointerOverGameObject())
             {
@@ -191,39 +253,16 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
                 return;
             }
 
-            switch (currentState)
-            {
-                case EPlayerState.COMMAND:
-                    isStartInWorld = true;
-
-                    if (onDragStarted != null)
-                    {
-                        onDragStarted(Input.mousePosition);
-                    }
-
-                    SelectionInput();
-                    break;
-                case EPlayerState.CONSTURCTION:
-                    currentState = EPlayerState.COMMAND;
-                    isStartInWorld = false;
-
-                    if (onConfirmPlacement != null)
-                    {
-                        onConfirmPlacement();
-                    }
-                    break;
-                default:
-                    break;
-            }
+            HandlePlayerState(currentState);
         }
-        else if (Input.GetMouseButton(0) && currentState == EPlayerState.COMMAND && isStartInWorld)
+        else if (leftInteract.IsPressed() && currentState == EPlayerState.COMMAND && isStartInWorld)
         {
             if (onDragUpdate != null)
             {
                 onDragUpdate(Input.mousePosition);
             }
         }
-        else if (Input.GetMouseButtonUp(0) && currentState == EPlayerState.COMMAND && isStartInWorld)
+        else if (leftInteract.WasReleasedThisFrame() && currentState == EPlayerState.COMMAND && isStartInWorld)
         {
             if (onDragReleased != null)
             {
@@ -231,7 +270,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
             }
         }
 
-        if (Input.GetMouseButtonDown(2))
+        if (cancelAction.WasPressedThisFrame())
         {
             CancelPlayerAction();
         }
@@ -239,7 +278,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 
     private void OrderInput()
     {
-        if (Input.GetMouseButtonDown(1) && currentState == EPlayerState.COMMAND)
+        if (rightInteract.WasPressedThisFrame() && currentState == EPlayerState.COMMAND)
         {
             if (EventSystem.current.IsPointerOverGameObject())
             {
@@ -254,7 +293,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.W))
+        if (stopAction.WasPressedThisFrame())
         {
             if (onExecuteOrder != null)
             {
@@ -269,7 +308,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 
         if (hit.collider != null)
         {
-            if (Input.GetKey(KeyCode.LeftShift))
+            if (shiftedAction.IsPressed())  
             {
                 //Shift clicked
                 if (onGameObjectSelected != null)
@@ -309,7 +348,9 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
                     isStartInWorld = false;
                     onDragReleased();
                 }
-                BuilderSystemManager.Instance.BuildCanceled();
+
+                builderSystemManager.BuildCanceled();
+
                 CancelPlayerAction();
                 break;
 
