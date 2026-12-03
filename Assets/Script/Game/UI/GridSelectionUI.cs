@@ -44,6 +44,19 @@ public class GridSelectionUI : MonoBehaviour
 
     #region METHODES
     #region MONO
+    private void OnEnable()
+    {
+        gridCell = HUDInterface.rootVisualElement.Q("GridContainer");
+        pageNav = HUDInterface.rootVisualElement.Q("PageNav");
+        pageIndex = HUDInterface.rootVisualElement.Q<Label>("PageIndex");
+        previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
+        nextButton = HUDInterface.rootVisualElement.Q<Button>("NextPage");
+
+        //previousButton.clicked += ShowPreviousPage;
+        //nextButton.clicked += ShowNextPage;
+
+        ShowBuildings();
+    }
     private void Start()
     {
         selectableManager = SelectableManager.Instance;
@@ -52,19 +65,6 @@ public class GridSelectionUI : MonoBehaviour
         selectableManager.OnSelectionCleared += ShowBuildings;
         selectableManager.OnUnitSelected += ShowBuildings;
 
-    }
-    private void OnEnable()
-    {
-        gridCell = HUDInterface.rootVisualElement.Q("GridContainer");
-        //pageNav = HUDInterface.rootVisualElement.Q("PageNav");
-        //pageIndex = HUDInterface.rootVisualElement.Q<Label>("PageIndex");
-        //previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
-        //nextButton = HUDInterface.rootVisualElement.Q<Button>("NextPage");
-
-        //previousButton.clicked += ShowPreviousPage;
-        //nextButton.clicked += ShowNextPage;
-
-        ShowBuildings();
     }
 
     private void OnDisable()

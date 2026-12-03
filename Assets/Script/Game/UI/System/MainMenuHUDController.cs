@@ -5,6 +5,8 @@ using UnityEngine.UIElements;
 public class MainMenuHUDController : MonoBehaviour
 {
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private GameManager gameManager = null;
     [SerializeField] private UIDocument systemHUD = null;
     private VisualElement mainMenuPanel = null;
     #endregion ATTRIBUTS
@@ -13,8 +15,10 @@ public class MainMenuHUDController : MonoBehaviour
     #region MONO
     void Start()
     {
-        GameManager.Instance.OnGameStateChange += GameStateAction;
-        GameStateAction(GameManager.Instance.CurrentGameState);
+        gameManager = GameManager.Instance;
+
+        gameManager.OnGameStateChange += GameStateAction;
+        GameStateAction(gameManager.CurrentGameState);
     }
     void OnEnable()
     {
@@ -25,7 +29,7 @@ public class MainMenuHUDController : MonoBehaviour
     }
     void OnDisable()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
 
         mainMenuPanel.Q<Button>("PlayGame").clicked -= OnStartclicked;
         mainMenuPanel.Q<Button>("QuitGame").clicked -= OnQuitClicked;
@@ -33,11 +37,11 @@ public class MainMenuHUDController : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
     }
     private void OnApplicationQuit()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
     }
     
     #endregion MONO
@@ -66,12 +70,12 @@ public class MainMenuHUDController : MonoBehaviour
 
     private void OnStartclicked()
     {
-        GameManager.Instance.OnGameState(EGameState.PLAY);
+        gameManager.OnGameState(EGameState.PLAY);
     }
 
     private void OnQuitClicked()
     {
-        GameManager.Instance.OnGameState(EGameState.QUIT);
+        gameManager.OnGameState(EGameState.QUIT);
     }
     #endregion METHDOS
 

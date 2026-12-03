@@ -3,7 +3,6 @@
 public class Warehouse : ABuildClass
 {
     [Header("Manager")]
-    [SerializeField] private RequisitionManager requisitionManger = null;
     [SerializeField] private PlayerInteraction playerInteraction = null;
 
     [Header("Linked Tower")]
@@ -16,8 +15,10 @@ public class Warehouse : ABuildClass
     #region METHODE
     #region MONO
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
+
         playerInteraction = PlayerInteraction.Instance;
 
         playerInteraction.OnConfirmPlacement += FindAndRegisterTower;

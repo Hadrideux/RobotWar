@@ -45,10 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae52323c09fdbae4e987387505cad317, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  MainMenu: {fileID: 0}
-  pauseMenu: {fileID: 0}
-  gameResultMenu: {fileID: 0}
-  currentGameState: 0
+  currentGameState: 1
 --- !u!114 &1255807703489868641
 MonoBehaviour:
   m_ObjectHideFlags: 0

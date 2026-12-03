@@ -6,12 +6,10 @@ using UnityEngine.InputSystem;
 public class PlayerInteraction : Singleton<PlayerInteraction>
 {
     #region ATTRIBUTS
-
     private InputAction rightInteract = null;
     private InputAction leftInteract = null;
     private InputAction shiftedAction = null;
     private InputAction stopAction = null;
-
     private InputAction cancelAction = null;
 
     [Header("Manager")]
@@ -141,11 +139,6 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     #endregion EVENT
 
     #region MONO
-
-    protected override void OnEnable()
-    {
-        //InputSystem.actions.FindActionMap("GameAction").Disable();
-    }
     protected override void Start()
     {
         base.Start();
@@ -155,25 +148,20 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 
         builderSystemManager = BuilderSystemManager.Instance;
 
-        rightInteract = InputSystem.actions.FindAction("GameAction/RightInteract");
-        leftInteract = InputSystem.actions.FindAction("GameAction/LeftInteract");
-        shiftedAction = InputSystem.actions.FindAction("GameAction/ShiftedAction");
-        stopAction = InputSystem.actions.FindAction("GameAction/StopAction");
+        rightInteract = gameManager.GameActionMap.FindAction("RightInteract");
+        leftInteract = gameManager.GameActionMap.FindAction("LeftInteract");
+        shiftedAction = gameManager.GameActionMap.FindAction("ShiftedAction");
+        stopAction = gameManager.GameActionMap.FindAction("StopAction");
 
         cancelAction = InputSystem.actions.FindAction("GameState/CancelAction");
     }
     protected override void Update()
     {
-        switch(GameManager.Instance.CurrentGameState)
+        switch(gameManager.CurrentGameState)
         {
             case EGameState.PLAY:
-                InputSystem.actions.FindActionMap("GameAction").Enable();
                 PlayerInput();
                 OrderInput();
-                break;
-
-            default:
-                InputSystem.actions.FindActionMap("GameAction").Disable();
                 break;
         }
     }
@@ -218,8 +206,6 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
             case EPlayerState.COMMAND:
                 isStartInWorld = true;
 
-                InputSystem.actions.FindActionMap("GameAction").Enable();
-
                 if (onDragStarted != null)
                 {
                     onDragStarted(Input.mousePosition);
@@ -231,8 +217,6 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
                 isStartInWorld = false;
 
                 currentState = EPlayerState.COMMAND;
-
-                InputSystem.actions.FindActionMap("GameAction").Disable();
 
                 if (onConfirmPlacement != null)
                 {

@@ -4,6 +4,8 @@ public class IAAttackController : MonoBehaviour
 {
 
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private IAManager iaMAnager = null;
     [SerializeField] private OrderData order = null;
     #endregion  ATTRIBUTS
 
@@ -11,26 +13,27 @@ public class IAAttackController : MonoBehaviour
     #region MONO
     void Start()
     {
+        iaMAnager = IAManager.Instance;
 
-        IAManager.Instance.OnAttack += LaunchAttack;
-        IAManager.Instance.OnUnitJoinAttack += TransmitOrder;
+        iaMAnager.OnAttack += LaunchAttack;
+        iaMAnager.OnUnitJoinAttack += TransmitOrder;
     }
 
     void OnDestroy()
     {
-        IAManager.Instance.OnAttack -= LaunchAttack;
-        IAManager.Instance.OnUnitJoinAttack -= TransmitOrder;
+        iaMAnager.OnAttack -= LaunchAttack;
+        iaMAnager.OnUnitJoinAttack -= TransmitOrder;
     }
     private void OnApplicationQuit()
     {
-        IAManager.Instance.OnAttack -= LaunchAttack;
-        IAManager.Instance.OnUnitJoinAttack -= TransmitOrder;
+        iaMAnager.OnAttack -= LaunchAttack;
+        iaMAnager.OnUnitJoinAttack -= TransmitOrder;
     }
     #endregion MONO
     public void LaunchAttack()
     {
-        order = new OrderData(EOrderType.ATTACK, IAManager.Instance.PlayerHQ);
-        foreach (AUnitClass unit in IAManager.Instance.AttackUnits)
+        order = new OrderData(EOrderType.ATTACK, iaMAnager.PlayerHQ);
+        foreach (AUnitClass unit in iaMAnager.AttackUnits)
         {
             TransmitOrder(unit);
         }

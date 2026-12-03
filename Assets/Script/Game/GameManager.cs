@@ -1,16 +1,22 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : Singleton<GameManager>
 {
 
     #region ATTRIBUTS
+    private InputActionMap gameActionMap = null;
+    private InputActionMap cameraActionMap = null;
+
     [Header("GameData")]
     [SerializeField] private EGameState currentGameState = EGameState.NONE;
 
+
     #endregion ATTRIBUTS
     #region PROPERTIES
-
+    public InputActionMap GameActionMap => gameActionMap;
+    public InputActionMap CameraActionMap => cameraActionMap;
     public EGameState CurrentGameState => currentGameState;
     #endregion PROPERTIES
 
@@ -37,8 +43,8 @@ public class GameManager : Singleton<GameManager>
     {
         base.Start();
 
-        OnGameState(EGameState.INMENU);
-        Time.timeScale = 1f;
+        gameActionMap = InputSystem.actions.FindActionMap("GameAction");
+        cameraActionMap = InputSystem.actions.FindActionMap("CameraAction");
     }
 
     #endregion MONO

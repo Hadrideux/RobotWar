@@ -7,6 +7,9 @@ public class CameraController : MonoBehaviour
     private InputAction zoomCamera = null;
     private InputAction lookAt = null;
 
+    [Header("GameManager")]
+    [SerializeField] private GameManager gameManager = null;
+
     [Space(5)]
     [Header("Camera Stat")]
     [SerializeField] private float speedMovement = 100f;
@@ -19,14 +22,16 @@ public class CameraController : MonoBehaviour
 
     private void Start()
     {
-        moveCamera = InputSystem.actions.FindAction("Camera/Move");
-        zoomCamera = InputSystem.actions.FindAction("Camera/Zoom");
-        lookAt = InputSystem.actions.FindAction("Camera/Look");
+        gameManager = GameManager.Instance;
+
+        moveCamera = gameManager.CameraActionMap.FindAction("Move");
+        zoomCamera = gameManager.CameraActionMap.FindAction("Zoom");
+        lookAt = gameManager.CameraActionMap.FindAction("Look");
     }
     // Update is called once per frame
     void Update()
     {
-        if(GameManager.Instance.CurrentGameState == EGameState.PLAY)
+        if(gameManager.CurrentGameState == EGameState.PLAY)
         {
             CameraMovement(moveCamera.ReadValue<Vector2>());
             LookAt(lookAt.ReadValue<float>());
