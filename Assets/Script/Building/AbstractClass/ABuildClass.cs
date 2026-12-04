@@ -42,6 +42,7 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     public EBuildType BuildType => buildType;
 
     public BuildData BuildData => buildData;
+    public PlaceableObjectComponent PlaceableComponent => placeableComponent;
     public float CurrentDurability => currentDurability;
 
     public EFactionType FactionObject

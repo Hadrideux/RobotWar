@@ -10,11 +10,14 @@ public class BuildData : ScriptableObject
     [SerializeField] private string buildName = "";
     [SerializeField] private Sprite buildIcon = null;
     [SerializeField] private EBuildType buildType = EBuildType.NONE;
+    [SerializeField] private GameObject ghostPrefab = null;
 
+    [Space(5)]
     [Header("Build spec info")]
     [SerializeField] private int maxDurability = 100;
     [SerializeField] private int armor = 0;
 
+    [Space(5)]
     [Header("Build production info")]
     [SerializeField] private float buildingTime = 0;
     [SerializeField] private int buildCost = 0;
@@ -33,6 +36,11 @@ public class BuildData : ScriptableObject
     {
         get => buildType;
         set => buildType = value;
+    }
+    public GameObject GhostPrefab
+    {
+        get => ghostPrefab;
+        set => ghostPrefab = value;
     }
 
     public int MaxDurability

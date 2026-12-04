@@ -22,9 +22,7 @@ public class Warehouse : ABuildClass
         playerInteraction = PlayerInteraction.Instance;
 
         playerInteraction.OnConfirmPlacement += FindAndRegisterTower;
-
-        if(placeableComponent.IsPlaced)
-            FindAndRegisterTower();
+        FindAndRegisterTower();
 
     }
 

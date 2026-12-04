@@ -4,15 +4,29 @@ using UnityEngine;
 public class BuilderSystemManager : Singleton<BuilderSystemManager>
 {
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private PlayerInteraction playerInteraction = null;
 
+    [Space(5)]
     [Header("Production")]
     [SerializeField] private ABuildClass selectedBuild = null;
-
-
 
     #endregion ATTRIBUTS
 
     #region PROPERTIES
+    public ABuildClass SelectedBuild
+    {
+        get => selectedBuild;
+        set
+        {
+            selectedBuild = value;
+
+            if (onBuildSelected != null)
+            {
+                onBuildSelected(value);
+            }
+        }
+    }
     #endregion PROPERTIES
 
     #region EVENT
@@ -41,22 +55,13 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
     {
         base.Start();
 
-        PlayerInteraction.Instance.OnConfirmPlacement += BuildCanceled;
+        playerInteraction = PlayerInteraction.Instance;
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
     }
     #endregion MONO
-    public void SelectedBuild(ABuildClass prefab)
-    {
-        selectedBuild = prefab;
-
-        if (onBuildSelected != null)
-        {
-            onBuildSelected(prefab);
-        }
-    }
-
-    public void BuildCanceled()
-    {
-        selectedBuild = null;
-    }
     #endregion METHODES
 }

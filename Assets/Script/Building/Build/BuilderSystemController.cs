@@ -1,4 +1,6 @@
+using UnityEditor;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public class BuilderSystemController : MonoBehaviour
 {
@@ -8,18 +10,19 @@ public class BuilderSystemController : MonoBehaviour
     [SerializeField] private PlayerInteraction playerInteraction = null;
     [SerializeField] private BuilderSystemManager builderManager = null;
 
-    [Header("Grid")]
-    [SerializeField] private Grid buildGrid = null;
-    [SerializeField] private PlaceableObjectComponent objectToPlace = null;
+    [Header("Prafeb Build")]
+    [SerializeField] private GameObject ghostObjecttToPlace = null;
+    [SerializeField] private ABuildClass objectToPlace = null;
 
     [Space(5)]
     [Header("Mask interaction")]
     [SerializeField] private LayerMask placementmask = new LayerMask();
+    [SerializeField] private LayerMask obstacleMask = new LayerMask();
     #endregion ATTRIBUTS
 
     #region PROPERTIES
     public LayerMask PlacementMask => placementmask;
-    public PlaceableObjectComponent ObjectToPlace => objectToPlace;
+    public GameObject GhostObjecttToPlace => ghostObjecttToPlace;
     #endregion PROPERTIES
 
     #region METHODES
@@ -48,42 +51,61 @@ public class BuilderSystemController : MonoBehaviour
         playerInteraction.OnCancelAction -= CancelBuilding;
     }
 
-    
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        // Check that it is being run in Play Mode, so it doesn't try to draw this in Editor mode
+        if (Application.isPlaying && objectToPlace != null)
+        {
+            // Draw a sphere where the OverlapBox is (positioned where your GameObject is as well as a size)
+            BoxCollider prefabColldier = objectToPlace.PlaceableComponent.BoxCollider;
+            Gizmos.DrawWireCube(ghostObjecttToPlace.transform.TransformPoint(prefabColldier.center), prefabColldier.size / 2 - Vector3.one * 0.05f);
+        }
+    }
     #endregion
     public void InitializeWithObject(ABuildClass prefab)
     {
+        if (ghostObjecttToPlace != null)
+        {
+            Destroy(ghostObjecttToPlace);
+            ghostObjecttToPlace = null;
+        }
+
         RaycastHit hit = playerInteraction.GetMouseWorlPosition(placementmask);
 
         if (hit.collider == null)
             return;
 
-        ABuildClass obj = Instantiate(prefab, hit.point, Quaternion.identity);
-        obj.ObjectFaction = EFactionType.ALLY;
-
-        objectToPlace = obj.GetComponent<PlaceableObjectComponent>();
+        ghostObjecttToPlace = Instantiate(prefab.BuildData.GhostPrefab, hit.point, Quaternion.identity);
+        objectToPlace = prefab;
     }
-    private bool CanBePlaced(PlaceableObjectComponent placeableObject)
+    private bool CanBePlaced(GameObject placeableObject)
     {
+        Transform pos = placeableObject.transform;
+        BoxCollider prefabColldier = objectToPlace.PlaceableComponent.BoxCollider;
 
-        return true;
+        return !Physics.CheckBox(pos.TransformPoint(prefabColldier.center), prefabColldier.size / 2 - Vector3.one * 0.05f, pos.rotation, obstacleMask, QueryTriggerInteraction.Ignore);
     }
 
     public void PlaceBuilding()
     {
         
-        if (objectToPlace == null)
+        if (ghostObjecttToPlace == null)
         {
             return;
         }
 
-        if (CanBePlaced(objectToPlace))
+        if (CanBePlaced(ghostObjecttToPlace))
         {
-            objectToPlace.Place();
+            ABuildClass obj = Instantiate(objectToPlace, ghostObjecttToPlace.transform.position, ghostObjecttToPlace.transform.rotation);
+            obj.ObjectFaction = EFactionType.ALLY;
+
             objectToPlace = null;
-        }
-        else
-        {
-            Destroy(objectToPlace.gameObject);
+
+            Destroy(ghostObjecttToPlace.gameObject);
+            ghostObjecttToPlace = null;
+
+            playerInteraction.ChangePlayerState(EPlayerState.COMMAND);
         }
     }
 
@@ -91,7 +113,10 @@ public class BuilderSystemController : MonoBehaviour
     {
         if(objectToPlace != null)
         {
-            Destroy(objectToPlace.gameObject);
+            objectToPlace = null;
+
+            Destroy(ghostObjecttToPlace);
+            ghostObjecttToPlace = null;
         }
     }
     #endregion

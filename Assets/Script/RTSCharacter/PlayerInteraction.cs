@@ -217,8 +217,6 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
             case EPlayerState.CONSTURCTION:
                 isStartInWorld = false;
 
-                currentState = EPlayerState.COMMAND;
-
                 if (onConfirmPlacement != null)
                 {
                     onConfirmPlacement();
@@ -334,7 +332,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
                     onDragReleased();
                 }
 
-                builderSystemManager.BuildCanceled();
+                builderSystemManager.SelectedBuild = null;
 
                 CancelPlayerAction();
                 break;

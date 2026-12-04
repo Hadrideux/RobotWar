@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6807507692671135553}
+  - component: {fileID: 4088277968449945436}
   - component: {fileID: 8792235516908846968}
   - component: {fileID: 3425873992319125026}
   m_Layer: 0
@@ -33,6 +34,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!156049354 &4088277968449945436
+Grid:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295375304387216441}
+  m_Enabled: 1
+  m_CellSize: {x: 1, y: 1, z: 1}
+  m_CellGap: {x: 0, y: 0, z: 0}
+  m_CellLayout: 0
+  m_CellSwizzle: 0
 --- !u!114 &8792235516908846968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47,14 +60,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingSystem
   playerInteraction: {fileID: 0}
   builderManager: {fileID: 0}
-  buildGrid: {fileID: 0}
-  gridLayout: {fileID: 0}
-  buildTileMap: {fileID: 0}
-  buildTileBase: {fileID: 11400000, guid: ee28e51a408aecc44a57452c022f2015, type: 2}
+  buildGrid: {fileID: 4088277968449945436}
   objectToPlace: {fileID: 0}
   placementmask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &3425873992319125026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,4 +81,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDragComponent
   playerInteraction: {fileID: 0}
-  builderSystemController: {fileID: 0}
+  builderSystemController: {fileID: 8792235516908846968}

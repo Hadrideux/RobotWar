@@ -4,7 +4,11 @@ using UnityEngine.Serialization;
 public class ModuleIA : ABuildClass
 {
     #region ATTRIBUTS
-    [FormerlySerializedAs("augmentLoad")]
+    [Header("Manager")]
+    [SerializeField] private NetworkManager networkManager = null;
+
+    [Space(5)]
+    [Header("augmentLoad")]
     [SerializeField] private int bonusMaxLoad = 0;
     #endregion ATTRIBUTS
 
@@ -15,6 +19,10 @@ public class ModuleIA : ABuildClass
     protected override void Start()
     {
         base.Start();
+
+        networkManager = NetworkManager.Instance;
+
+        AddLoadBonus();
     }
 
     #endregion MONO
@@ -29,7 +37,7 @@ public class ModuleIA : ABuildClass
 
     public void AddLoadBonus()
     {
-        NetworkManager.Instance.GetNetworkData(FactionObject).MaxLoad += bonusMaxLoad;
+        networkManager.GetNetworkData(FactionObject).MaxLoad += bonusMaxLoad;
     }
     #endregion METHODES
 }

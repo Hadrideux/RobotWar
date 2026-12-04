@@ -17,7 +17,7 @@ public class ObjectDragComponent : MonoBehaviour
 
     void Update()
     {
-        if (builderSystemController.ObjectToPlace == null)
+        if (builderSystemController.GhostObjecttToPlace == null)
             return;
 
         RaycastHit hit = playerInteraction.GetMouseWorlPosition(builderSystemController.PlacementMask);
@@ -25,7 +25,7 @@ public class ObjectDragComponent : MonoBehaviour
         if (hit.collider == null)
             return;
 
-        builderSystemController.ObjectToPlace.transform.position = hit.point;
+        builderSystemController.GhostObjecttToPlace.transform.position = hit.point;
     }
     #endregion MONO
     #endregion METHODS

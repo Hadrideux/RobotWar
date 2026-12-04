@@ -30,7 +30,7 @@ public class Assembly : ABuildClass
 
     void Update()
     {
-        if (placeableComponent.IsPlaced && isProductionEnabled)
+        if (isProductionEnabled)
         {
             if(isProductionStart == false)
             {

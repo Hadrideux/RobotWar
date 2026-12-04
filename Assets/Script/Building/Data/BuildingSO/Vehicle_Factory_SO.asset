@@ -15,6 +15,7 @@ MonoBehaviour:
   buildName: Vehicle Factory
   buildIcon: {fileID: 1467771301, guid: c11ee8f21771b6741927e3515229e7ee, type: 3}
   buildType: 2
+  ghostPrefab: {fileID: 919132149155446097, guid: ff1af613f8782fd49bb90a591069a33d, type: 3}
   maxDurability: 100
   armor: 15
   buildingTime: 0

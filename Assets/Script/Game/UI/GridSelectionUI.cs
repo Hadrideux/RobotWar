@@ -22,6 +22,10 @@ public class GridSelectionUI : MonoBehaviour
     #region ATTRBITUS
     [Header("Manager")] 
     [SerializeField] private SelectableManager selectableManager = null;
+    [SerializeField] private PlayerInteraction playerInteraction = null;
+    [SerializeField] private BuilderSystemManager builderSystemManager = null;
+
+    [Space(5)]
     [SerializeField] private BuildingUIController buildingUIController = null;
     [Space(5)]
     [SerializeField] private ABuildClass[] prefabArray = null;
@@ -60,6 +64,8 @@ public class GridSelectionUI : MonoBehaviour
     private void Start()
     {
         selectableManager = SelectableManager.Instance;
+        playerInteraction = PlayerInteraction.Instance;
+        builderSystemManager = BuilderSystemManager.Instance;
 
         selectableManager.OnBuildingSelected += OnBuildingSelected;
         selectableManager.OnSelectionCleared += ShowBuildings;
@@ -156,7 +162,7 @@ public class GridSelectionUI : MonoBehaviour
 
     private void BuildSelected(ABuildClass prefab)
     {
-        PlayerInteraction.Instance.ChangePlayerState(EPlayerState.CONSTURCTION);
-        BuilderSystemManager.Instance.SelectedBuild(prefab);
+        playerInteraction.ChangePlayerState(EPlayerState.CONSTURCTION);
+        builderSystemManager.SelectedBuild = prefab;
     }
 }
