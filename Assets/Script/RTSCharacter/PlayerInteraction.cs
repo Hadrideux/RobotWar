@@ -21,7 +21,8 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     [SerializeField] private EPlayerState currentState = EPlayerState.NONE;
     [Space(5)]
     [Header("Mask interaction")]
-    [SerializeField] private LayerMask interactionMask = new LayerMask();
+    [SerializeField] private LayerMask selectionMask = new LayerMask();
+    
     [SerializeField] private LayerMask orderMask = new LayerMask();
 
     [SerializeField] private bool isStartInWorld = false;
@@ -29,12 +30,10 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     #endregion ATTRIBUTS
 
     #region PROPERTIES
-    public LayerMask GroundMask => orderMask;
     public EPlayerState EPlayerState => currentState;
     #endregion PROPERTIES
 
     #region EVENT
-
     private event Action onConfirmPlacement = null;
     public event Action OnConfirmPlacement
     {
@@ -138,22 +137,25 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 
     #endregion EVENT
 
+    #region METHODS
     #region MONO
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
-
         gameManager = GameManager.Instance;
         gameManager.OnGameStateChange += HandleAvailableActionGameState;
 
         builderSystemManager = BuilderSystemManager.Instance;
 
+        cancelAction = InputSystem.actions.FindAction("GameState/CancelAction");
+    }
+    protected override void Start()
+    {
+        base.Start();
+
         rightInteract = gameManager.GameActionMap.FindAction("RightInteract");
         leftInteract = gameManager.GameActionMap.FindAction("LeftInteract");
         shiftedAction = gameManager.GameActionMap.FindAction("ShiftedAction");
-        stopAction = gameManager.GameActionMap.FindAction("StopAction");
-
-        cancelAction = InputSystem.actions.FindAction("GameState/CancelAction");
+        stopAction = gameManager.GameActionMap.FindAction("StopAction");        
     }
     protected override void Update()
     {
@@ -179,7 +181,6 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     }
     #endregion MONO
 
-    #region METHODE
 
     public void ChangePlayerState(EPlayerState newState)
     {
@@ -288,7 +289,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 
     private void SelectionInput()
     {
-        RaycastHit hit = GetMouseWorlPosition(interactionMask);
+        RaycastHit hit = GetMouseWorlPosition(selectionMask);
 
         if (hit.collider != null)
         {
@@ -342,7 +343,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
                 break;
         }
     }
-    #endregion METHODE
+    #endregion METHODS
 }
 
 public enum EPlayerState

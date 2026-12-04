@@ -15,8 +15,7 @@ GameObject:
   - component: {fileID: 6367674298669894081}
   - component: {fileID: 7610851604268560764}
   - component: {fileID: 7701447213203341683}
-  - component: {fileID: 2814226601384696290}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HeadQuarter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -152,10 +151,10 @@ MonoBehaviour:
   buildData: {fileID: 11400000, guid: 551856e3b868e6c47b54caa0bf2ad147, type: 2}
   currentDurability: 0
   currentArmor: 0
-  isInvulnerable: 0
-  isTargetable: 0
+  isInvulnerable: 1
+  isTargetable: 1
   buildType: 1
-  buildFaction: 1
+  buildFaction: 2
 --- !u!114 &7701447213203341683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,21 +172,7 @@ MonoBehaviour:
   objectVertices: []
   boxCollider: {fileID: 6367674298669894081}
   builderSystemController: {fileID: 0}
-  dragComponent: {fileID: 2814226601384696290}
---- !u!114 &2814226601384696290
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 890800422485861574}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f9361eebedc61b489bca7cdc1c3259e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectDragComponent
-  playerInteraction: {fileID: 0}
-  builderSystemController: {fileID: 0}
+  buildPleaced: {fileID: 0}
 --- !u!1 &3260037675789912567
 GameObject:
   m_ObjectHideFlags: 0
@@ -198,7 +183,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8035848334287913968}
   - component: {fileID: 4075120221234433047}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: SelectionIndication
   m_TagString: Untagged
   m_Icon: {fileID: 0}

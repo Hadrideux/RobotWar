@@ -2,16 +2,14 @@ using UnityEngine;
 
 public class ObjectDragComponent : MonoBehaviour
 {
+    #region ATTRIBUTS
     [SerializeField] private PlayerInteraction playerInteraction = null;
 
     [SerializeField] private BuilderSystemController builderSystemController = null;
+    #endregion ATTRIBUTS
 
-    public BuilderSystemController BuilderSystemController
-    {
-        get => builderSystemController;
-        set => builderSystemController = value;
-    }
-
+    #region METHODS
+    #region MONO
     void Start()
     {
         playerInteraction = PlayerInteraction.Instance;
@@ -19,7 +17,17 @@ public class ObjectDragComponent : MonoBehaviour
 
     void Update()
     {
-        Vector3 pos = playerInteraction.GetMouseWorlPosition(playerInteraction.GroundMask).point;
-        transform.position = BuilderSystemController.SnapCoordinateToGrid(pos);
+        if (builderSystemController.ObjectToPlace == null)
+            return;
+
+        RaycastHit hit = playerInteraction.GetMouseWorlPosition(builderSystemController.PlacementMask);
+
+        if (hit.collider == null)
+            return;
+
+        builderSystemController.ObjectToPlace.transform.position = hit.point;
     }
+    #endregion MONO
+    #endregion METHODS
+
 }

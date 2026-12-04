@@ -15,9 +15,6 @@ public class ModuleIA : ABuildClass
     protected override void Start()
     {
         base.Start();
-
-        NetworkManager.Instance.GetNetworkData(FactionObject).MaxLoad += bonusMaxLoad;
-
     }
 
     #endregion MONO
@@ -29,5 +26,10 @@ public class ModuleIA : ABuildClass
         Destroy(gameObject);
     }
     #endregion ABSTRACT
+
+    public void AddLoadBonus()
+    {
+        NetworkManager.Instance.GetNetworkData(FactionObject).MaxLoad += bonusMaxLoad;
+    }
     #endregion METHODES
 }

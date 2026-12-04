@@ -257,7 +257,6 @@ GameObject:
   - component: {fileID: 8437998878262996547}
   - component: {fileID: 5065092751962126212}
   - component: {fileID: 207475432930593336}
-  - component: {fileID: 4867319565068541108}
   m_Layer: 7
   m_Name: VehicleFactory
   m_TagString: Untagged
@@ -318,8 +317,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4.5, y: 5, z: 5}
-  m_Center: {x: 0, y: 2, z: -0.25}
+  m_Size: {x: 5, y: 2.5, z: 5}
+  m_Center: {x: 0, y: 1.25, z: 0}
 --- !u!114 &5065092751962126212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,21 +367,7 @@ MonoBehaviour:
   objectVertices: []
   boxCollider: {fileID: 8437998878262996547}
   builderSystemController: {fileID: 0}
-  dragComponent: {fileID: 4867319565068541108}
---- !u!114 &4867319565068541108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8545901610595469786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f9361eebedc61b489bca7cdc1c3259e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectDragComponent
-  playerInteraction: {fileID: 0}
-  builderSystemController: {fileID: 0}
+  buildPleaced: {fileID: 0}
 --- !u!1001 &4967827591380396075
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -433,11 +418,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ff1af613f8782fd49bb90a591069a33d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ff1af613f8782fd49bb90a591069a33d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.35
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ff1af613f8782fd49bb90a591069a33d, type: 3}
       propertyPath: m_LocalRotation.w

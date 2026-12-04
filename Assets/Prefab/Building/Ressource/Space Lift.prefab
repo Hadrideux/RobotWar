@@ -104,7 +104,6 @@ GameObject:
   - component: {fileID: 5946877078602879579}
   - component: {fileID: 7017607514082920913}
   - component: {fileID: 7853914075954373481}
-  - component: {fileID: 2542090512418611461}
   - component: {fileID: 2473650571436276510}
   m_Layer: 8
   m_Name: Space Lift
@@ -217,21 +216,7 @@ MonoBehaviour:
   objectVertices: []
   boxCollider: {fileID: 2473650571436276510}
   builderSystemController: {fileID: 0}
-  dragComponent: {fileID: 2542090512418611461}
---- !u!114 &2542090512418611461
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6728682781132363172}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f9361eebedc61b489bca7cdc1c3259e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectDragComponent
-  playerInteraction: {fileID: 0}
-  builderSystemController: {fileID: 0}
+  buildPleaced: {fileID: 0}
 --- !u!65 &2473650571436276510
 BoxCollider:
   m_ObjectHideFlags: 0

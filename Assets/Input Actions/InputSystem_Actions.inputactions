@@ -91,7 +91,7 @@
             ]
         },
         {
-            "name": "Camera",
+            "name": "CameraAction",
             "id": "35746982-2c51-4dfd-9c10-7f014dc04167",
             "actions": [
                 {

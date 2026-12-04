@@ -30,6 +30,8 @@ public class CommandSystemController : MonoBehaviour
 
     private void ExecuteOrder(RaycastHit hit)
     {
+        Debug.Log(hit.collider.name);
+
         if (selectionManager.SelectableObj.Count <= 0)
             return;
 

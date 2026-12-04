@@ -37,14 +37,16 @@ public class GameManager : Singleton<GameManager>
     }
 
     #endregion EVENTS
-    #region METHODES
+    #region METHODS
     #region MONO
+    protected override void Awake()
+    {
+        gameActionMap = InputSystem.actions.FindActionMap("GameAction");
+        cameraActionMap = InputSystem.actions.FindActionMap("CameraAction");
+    }
     protected override void Start()
     {
         base.Start();
-
-        gameActionMap = InputSystem.actions.FindActionMap("GameAction");
-        cameraActionMap = InputSystem.actions.FindActionMap("CameraAction");
     }
 
     #endregion MONO
@@ -54,30 +56,38 @@ public class GameManager : Singleton<GameManager>
         switch(state)
         {
             case EGameState.INMENU:
+                gameActionMap.Disable();
+                cameraActionMap.Disable();
+
                 Time.timeScale = 0;
                 break;
 
             case EGameState.PLAY:
+                gameActionMap.Enable();
+                cameraActionMap.Enable();
+
                 Time.timeScale = 1;
                 break;
 
             case EGameState.PAUSE:
+                gameActionMap.Disable();                
+
                 Time.timeScale = 0;
                 break;
              
-            case EGameState.RESTART:
-                Time.timeScale = 1;
-                break;
-
             case EGameState.QUIT:
                 Application.Quit();
                 break;
 
             case EGameState.VICTORY:
+                gameActionMap.Disable();
+
                 Time.timeScale = 0;
                 break;
 
             case EGameState.DEFEAT:
+                gameActionMap.Disable();
+
                 Time.timeScale = 0;
                 break;
             
@@ -97,7 +107,7 @@ public class GameManager : Singleton<GameManager>
 
         HandleGameState(state);
     }
-    #endregion METHODES
+    #endregion METHODS
 }
 
 public enum EGameState
@@ -106,7 +116,6 @@ public enum EGameState
     INMENU,
     PLAY,
     PAUSE,
-    RESTART,
     QUIT,
     VICTORY,
     DEFEAT,

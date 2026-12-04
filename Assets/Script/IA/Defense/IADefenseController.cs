@@ -3,6 +3,8 @@ using UnityEngine;
 public class IADefenseController : MonoBehaviour
 {
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private IAManager iaManager = null;
     [SerializeField] private OrderData order = null;
     #endregion  ATTRIBUTS
 
@@ -11,9 +13,10 @@ public class IADefenseController : MonoBehaviour
     // Use this for initialization
     void Start()
     {
+        iaManager = IAManager.Instance;
 
-        IAManager.Instance.OnDefend += LaunchDefense;
-        IAManager.Instance.OnUnitJoinDefense += TransmitOrder;
+        iaManager.OnDefend += LaunchDefense;
+        iaManager.OnUnitJoinDefense += TransmitOrder;
     }
 
     // Update is called once per frame
@@ -23,13 +26,13 @@ public class IADefenseController : MonoBehaviour
 
     void OnDestroy()
     {
-        IAManager.Instance.OnDefend -= LaunchDefense;
-        IAManager.Instance.OnUnitJoinDefense -= TransmitOrder;
+        iaManager.OnDefend -= LaunchDefense;
+        iaManager.OnUnitJoinDefense -= TransmitOrder;
     }
     private void OnApplicationQuit()
     {
-        IAManager.Instance.OnDefend -= LaunchDefense;
-        IAManager.Instance.OnUnitJoinDefense -= TransmitOrder;
+        iaManager.OnDefend -= LaunchDefense;
+        iaManager.OnUnitJoinDefense -= TransmitOrder;
     }
     #endregion MONO
 
@@ -37,7 +40,7 @@ public class IADefenseController : MonoBehaviour
     {
         order = new OrderData(EOrderType.MOVETO, buildAttacked.transform.position);
 
-        foreach (AUnitClass unit in IAManager.Instance.DefenseUnits)
+        foreach (AUnitClass unit in iaManager.DefenseUnits)
         {
             TransmitOrder(unit);
         }

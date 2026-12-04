@@ -4,6 +4,10 @@ using UnityEngine.UIElements;
 public class PauseMenuHUDController : MonoBehaviour
 {
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private GameManager gameManager = null;
+
+    [Space(5)]
     [SerializeField] private UIDocument systemHUD = null;
     private VisualElement pauseMenuPanel = null;
     #endregion ATTRIBUTS
@@ -12,8 +16,9 @@ public class PauseMenuHUDController : MonoBehaviour
     #region MONO
     void Start()
     {
-        GameManager.Instance.OnGameStateChange += GameStateAction;
-        GameStateAction(GameManager.Instance.CurrentGameState);
+        gameManager = GameManager.Instance;
+        gameManager.OnGameStateChange += GameStateAction;
+        GameStateAction(gameManager.CurrentGameState);
     }
     void OnEnable()
     {
@@ -32,11 +37,11 @@ public class PauseMenuHUDController : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
     }
     private void OnApplicationQuit()
     {
-        GameManager.Instance.OnGameStateChange -= GameStateAction;
+        gameManager.OnGameStateChange -= GameStateAction;
     }
    
     #endregion MONO
@@ -66,13 +71,13 @@ public class PauseMenuHUDController : MonoBehaviour
     private void OnStartclicked()
     {
         Debug.Log("Start");
-        GameManager.Instance.OnGameState(EGameState.PLAY);
+        gameManager.OnGameState(EGameState.PLAY);
     }
 
     private void OnQuitClicked()
     {
         Debug.Log("Quit");
-        GameManager.Instance.OnGameState(EGameState.QUIT);
+        gameManager.OnGameState(EGameState.QUIT);
     }
 
     #endregion METHODS

@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
+    #region ATTRIBUTS
     private InputAction moveCamera = null;
     private InputAction zoomCamera = null;
     private InputAction lookAt = null;
@@ -19,10 +20,16 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float maxHeight = 15f;
     [SerializeField] private float minHeight = 5f;
 
+    #endregion ATTRIBUTS
 
-    private void Start()
+    #region METHODS
+    #region MONO
+    void Awake()
     {
         gameManager = GameManager.Instance;
+    }
+    void Start()
+    {
 
         moveCamera = gameManager.CameraActionMap.FindAction("Move");
         zoomCamera = gameManager.CameraActionMap.FindAction("Zoom");
@@ -31,13 +38,14 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(gameManager.CurrentGameState == EGameState.PLAY)
+        if (gameManager.CurrentGameState == EGameState.PLAY)
         {
             CameraMovement(moveCamera.ReadValue<Vector2>());
             LookAt(lookAt.ReadValue<float>());
             ZoomCamera(zoomCamera.ReadValue<float>());
         }
     }
+    #endregion MONO
     private void CameraMovement(Vector2 move)
     {
         transform.Translate(new Vector3(move.x, 0, move.y) * speedMovement * Time.deltaTime);
@@ -52,10 +60,14 @@ public class CameraController : MonoBehaviour
     {
         Vector3 movementCamera = transform.position;
 
-        movementCamera.y +=  zoom * zoomSpeed;
+        movementCamera.y += zoom * zoomSpeed;
 
         Vector3 yAxisCamera = movementCamera;
         yAxisCamera.y = Mathf.Clamp(yAxisCamera.y, minHeight, maxHeight);
         transform.position = yAxisCamera;
     }
+    #endregion METHODS
+
+
+
 }

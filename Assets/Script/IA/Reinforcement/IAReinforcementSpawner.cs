@@ -4,16 +4,21 @@ using UnityEngine;
 public class IAReinforcementSpawner : MonoBehaviour
 {
     #region ATTRIBUTS
-
+    [Header("Manager")]
     [SerializeField] private IAManager IAManager = null;
+    [SerializeField] private GameManager gameManager = null;
+
+    [Space(5)]
     [Header("Reinforcement")]
     [SerializeField] private ReinforcementData[] reinforcementDatas = null;
     [SerializeField] private int currentReinforcementIndex = 0;
 
+    [Space(5)]
     [Header("Reinforcement Spawn")]
     [SerializeField] private Transform spawnPoint = null;
     [SerializeField] protected Transform unitContainer = null;
 
+    [Space(5)]
     [Header("Reinforcement Timer")]
     [SerializeField] private AnimationCurve reinforcementDurationCurve = null;
     [Space(5)]
@@ -33,15 +38,26 @@ public class IAReinforcementSpawner : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-        reinforcementDuration = defaultReinforcementTimer;
         IAManager = IAManager.Instance;
+        gameManager = GameManager.Instance;
 
+        reinforcementDuration = defaultReinforcementTimer;
     }
 
     // Update is called once per frame
     void Update()
     {
-        ReinforcementCooldown();
+        switch(gameManager.CurrentGameState)
+        {
+            case EGameState.PLAY:
+                ReinforcementCooldown();
+
+                break;
+
+            default:
+                break;
+
+        }
     }
     #endregion
 

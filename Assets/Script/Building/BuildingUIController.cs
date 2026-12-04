@@ -4,9 +4,11 @@ using UnityEngine.UIElements;
 public class BuildingUIController : MonoBehaviour
 {
     #region ATTRIBUTS
+    private VisualElement buildControlUI = null;
 
     [Header("Manager")]
     [SerializeField] private SelectableManager selectableManager = null;
+
     [Space(5)]
     [Header("HUD")]
     [SerializeField] private UIDocument HUDInterface = null;
@@ -18,11 +20,12 @@ public class BuildingUIController : MonoBehaviour
     {
         selectableManager = SelectableManager.Instance;
 
-        CloseBuildingUI();
-
         selectableManager.OnBuildingSelected += OpenBuildingUI;
         selectableManager.OnSelectionCleared += CloseBuildingUI;
         selectableManager.OnUnitSelected += CloseBuildingUI;
+
+        buildControlUI = HUDInterface.rootVisualElement.Q("BuildingControlUI");
+        CloseBuildingUI();
     }
 
     private void OnDestroy()
@@ -44,7 +47,7 @@ public class BuildingUIController : MonoBehaviour
         switch (build.BuildType)
         {
             case EBuildType.ASSEMBLY:
-                HUDInterface.rootVisualElement.Q("BuildingControlUI").style.display = DisplayStyle.Flex;
+                buildControlUI.style.display = DisplayStyle.Flex;
                 DisplayFactoryUI(build);
                 break;
             case EBuildType.SUPPLY:
@@ -58,7 +61,7 @@ public class BuildingUIController : MonoBehaviour
     }
     private void CloseBuildingUI()
     {
-        HUDInterface.rootVisualElement.Q("BuildingControlUI").style.display = DisplayStyle.None;
+        buildControlUI.style.display = DisplayStyle.None;
     }
 
     public void AssemblyProductionSelect(AUnitClass unit)
@@ -77,18 +80,24 @@ public class BuildingUIController : MonoBehaviour
 
     private void DisplayFactoryUI(ABuildClass build)
     {
-        Assembly assembly = build as Assembly;
-        VisualElement root = HUDInterface.rootVisualElement.Q<VisualElement>("ControlPanel");
 
-        root.Q<Label>("BuildName").text = assembly.BuildData.BuildName;
-        root.Q<Label>("BuildDurability").text = "Durability" + assembly.CurrentDurability.ToString();
-        root.Q<Label>("BuildArmor").text = "Armor" + assembly.BuildData.Armor.ToString();
+        Assembly assembly = build as Assembly;
+
+        buildControlUI.Q<Label>("BuildName").text = assembly.BuildData.BuildName;
+        buildControlUI.Q<Label>("BuildDurability").text = $"Durability : {assembly.CurrentDurability}";
+        buildControlUI.Q<Label>("BuildArmor").text = $"Armor : {assembly.BuildData.Armor}";
 
         if (assembly.UnitAssembled != null)
         {
-            root.Q<Image>("UnitProduct").sprite =assembly.UnitAssembled.UnitData.UnitIcon;
-            root.Q<Label>("ProductTime").text = "Duration" + assembly.UnitAssembled.UnitData.ProductionTime.ToString();
-            root.Q<Label>("ProductCost").text = "Cost" + assembly.UnitAssembled.UnitData.RequisitionCost.ToString();
+            buildControlUI.Q<Image>("UnitProduct").sprite = assembly.UnitAssembled.UnitData.UnitIcon;
+            buildControlUI.Q<Label>("ProductTime").text = $"Duration : {assembly.UnitAssembled.UnitData.ProductionTime.ToString()}";
+            buildControlUI.Q<Label>("ProductCost").text = $"Cost : { assembly.UnitAssembled.UnitData.RequisitionCost.ToString()}";
+        }
+        else
+        {
+            buildControlUI.Q<Image>("UnitProduct").sprite = null;
+            buildControlUI.Q<Label>("ProductTime").text = "Duration :";
+            buildControlUI.Q<Label>("ProductCost").text = "Cost :";
         }
         //root.Q<ProgressBar>("TimeRemaining");
     }
