@@ -77,11 +77,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
   isPlaced: 0
-  size: {x: 0, y: 0, z: 0}
-  objectVertices: []
   boxCollider: {fileID: 529731593927299422}
   builderSystemController: {fileID: 0}
-  buildPleaced: {fileID: 0}
 --- !u!1 &5863152853060025203
 GameObject:
   m_ObjectHideFlags: 0
