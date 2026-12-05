@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Warehouse_SO
   m_EditorClassIdentifier: Assembly-CSharp::BuildData
   buildName: Warehouse
+  buildIcon: {fileID: 0}
   buildType: 3
+  ghostPrefab: {fileID: 7868255976237905013, guid: 409024c1a8d87b74bab30ea6f536149d, type: 3}
   maxDurability: 100
   armor: 5
   buildingTime: 0
-  buildingCost: 0
+  buildCost: 0

@@ -4,10 +4,6 @@ using UnityEngine;
 public class BuilderSystemManager : Singleton<BuilderSystemManager>
 {
     #region ATTRIBUTS
-    [Header("Manager")]
-    [SerializeField] private PlayerInteraction playerInteraction = null;
-
-    [Space(5)]
     [Header("Production")]
     [SerializeField] private ABuildClass selectedBuild = null;
 
@@ -54,8 +50,6 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
     protected override void Start()
     {
         base.Start();
-
-        playerInteraction = PlayerInteraction.Instance;
     }
 
     protected override void OnDestroy()
