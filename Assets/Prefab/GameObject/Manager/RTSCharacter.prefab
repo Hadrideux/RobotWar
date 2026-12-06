@@ -161,11 +161,8 @@ MonoBehaviour:
   currentState: 2
   selectionMask:
     serializedVersion: 2
-    m_Bits: 192
-  placementmask:
-    serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 3456
   orderMask:
     serializedVersion: 2
-    m_Bits: 704
+    m_Bits: 2496
   isStartInWorld: 0

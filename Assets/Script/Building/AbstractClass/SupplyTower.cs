@@ -14,6 +14,8 @@ public class SupplyTower : ABuildClass
     [SerializeField] private float captureMultiplier = 0;
     [SerializeField] private LayerMask layerMask = 0;
 
+    [SerializeField] private SphereCollider colliderZone = null;
+
 
     #region METHODE
     #region MONO
@@ -23,9 +25,15 @@ public class SupplyTower : ABuildClass
         // Check that it is being run in Play Mode, so it doesn't try to draw this in Editor mode
         if (Application.isPlaying)
             // Draw a sphere where the OverlapBox is (positioned where your GameObject is as well as a size)
-            Gizmos.DrawWireSphere(transform.position, captureDistance);
+            Gizmos.DrawWireSphere(transform.position, colliderZone.radius);
     }
 
+    protected override void Start()
+    {
+        base.Start();
+
+        colliderZone.radius = buildData.BuildZoneRadius;
+    }
     // Update is called once per frame
     void Update()
     {
@@ -97,7 +105,7 @@ public class SupplyTower : ABuildClass
             */
         }
 
-        if(IaUnit > playerUnit)
+        if (IaUnit > playerUnit)
         {
             captureMultiplier = Mathf.Clamp(IaUnit / playerUnit, 0, Mathf.Infinity);
         }
@@ -130,7 +138,7 @@ public class SupplyTower : ABuildClass
             }
             */
             requisitionFaction = RequisitionManager.Instance.GetRequisitionData(FactionObject);
-            
+
             currentCaptureProgression = 0;
         }
         else

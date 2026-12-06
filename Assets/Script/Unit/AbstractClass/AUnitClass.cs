@@ -80,7 +80,7 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     {
         InitUnit();
 
-        if(currentState == null)
+        if (currentState == null)
         {
             ChangeState(new IdleState());
         }
@@ -104,7 +104,7 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
 
     void OnDestroy()
     {
-        
+
     }
     #endregion MONO
     #region INTERFACE

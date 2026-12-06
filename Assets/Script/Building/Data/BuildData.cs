@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "BuildData", menuName = "Scriptable Objects/BuildData")]
 public class BuildData : ScriptableObject
@@ -16,6 +15,9 @@ public class BuildData : ScriptableObject
     [Header("Build spec info")]
     [SerializeField] private int maxDurability = 100;
     [SerializeField] private int armor = 0;
+
+    [SerializeField] private float buildZoneRadius = 0;
+    [SerializeField] private bool requiresTowerZone = false;
 
     [Space(5)]
     [Header("Build production info")]
@@ -70,6 +72,16 @@ public class BuildData : ScriptableObject
         set => buildIcon = value;
     }
 
+    public float BuildZoneRadius
+    {
+        get => buildZoneRadius;
+        set => buildZoneRadius = value;
+    }
+    public bool RequiresTowerZone
+    {
+        get => requiresTowerZone;
+        set => requiresTowerZone = value;
+    }
     #endregion PROPERTIES
 
 }

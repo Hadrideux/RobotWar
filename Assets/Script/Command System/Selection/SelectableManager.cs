@@ -92,7 +92,7 @@ public class SelectableManager : Singleton<SelectableManager>
     {
         if (hit.collider.TryGetComponent(out ISelectable target))
         {
-            if(target.SelectionFaction == EFactionType.IA )
+            if (target.SelectionFaction == EFactionType.IA)
                 return;
 
             if (selectableObj.Count > 0 && target.SelectableType != selectableObj[0].SelectableType)

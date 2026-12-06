@@ -11,12 +11,12 @@ TagManager:
   - 
   - Water
   - UI
+  - Ground
   - Unit
   - Building
   - BuildZone
-  - Ground
-  - 
-  - 
+  - SpaceElevator
+  - HeadQuarter
   - 
   - 
   - 

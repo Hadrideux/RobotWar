@@ -20,7 +20,7 @@ public class GridSelectionUI : MonoBehaviour
     }
 
     #region ATTRBITUS
-    [Header("Manager")] 
+    [Header("Manager")]
     [SerializeField] private SelectableManager selectableManager = null;
     [SerializeField] private PlayerInteraction playerInteraction = null;
     [SerializeField] private BuilderSystemManager builderSystemManager = null;
@@ -38,7 +38,7 @@ public class GridSelectionUI : MonoBehaviour
     private Label pageIndex = null;
     private Button previousButton = null;
     private Button nextButton = null;
-    
+
     [Space(5)]
     [SerializeField] private int SlotsPerPage = 9;
     private List<SlotEntry> entries = new List<SlotEntry>();
@@ -93,12 +93,12 @@ public class GridSelectionUI : MonoBehaviour
     }
     #endregion MONO
     #endregion METHODES
-    
+
     private void OnBuildingSelected(ABuildClass build)
     {
-        if (build is Assembly factory) 
+        if (build is Assembly factory)
             ShowUnits(factory);
-        else 
+        else
             ShowBuildings();
     }
 
@@ -114,7 +114,7 @@ public class GridSelectionUI : MonoBehaviour
     {
         entries.Clear();
         foreach (AUnitClass unit in factory.UnitProductibleList)
-           entries.Add(new SlotEntry(unit.UnitData.UnitIcon, unit.UnitData.UnitName, () => buildingUIController.AssemblyProductionSelect(unit)));
+            entries.Add(new SlotEntry(unit.UnitData.UnitIcon, unit.UnitData.UnitName, () => buildingUIController.AssemblyProductionSelect(unit)));
         ShowPage(0);
     }
 
@@ -127,19 +127,19 @@ public class GridSelectionUI : MonoBehaviour
         for (int i = 0; i < SlotsPerPage; i++)
         {
             int index = start + i;
-            if (index < entries.Count) 
+            if (index < entries.Count)
                 AddSlot(entries[index]);
-            else 
+            else
                 AddEmptySlot();
         }
-/*
-        previousButton.SetEnabled(currentPage > 0);
-        nextButton.SetEnabled(currentPage < PageCount - 1);
-        pageIndex.text = $"{currentPage + 1}/{PageCount}";
+        /*
+                previousButton.SetEnabled(currentPage > 0);
+                nextButton.SetEnabled(currentPage < PageCount - 1);
+                pageIndex.text = $"{currentPage + 1}/{PageCount}";
 
-        // Pas de navigation s'il n'y a qu'une page
-        pageNav.style.display = PageCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
-        */
+                // Pas de navigation s'il n'y a qu'une page
+                pageNav.style.display = PageCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+                */
     }
     private void ShowPreviousPage() => ShowPage(currentPage - 1);
     private void ShowNextPage() => ShowPage(currentPage + 1);

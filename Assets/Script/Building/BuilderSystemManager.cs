@@ -7,9 +7,18 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
     [Header("Production")]
     [SerializeField] private ABuildClass selectedBuild = null;
 
+    [Header("Mask interaction")]
+    [SerializeField] private LayerMask placementmask = new LayerMask();
+    [SerializeField] private LayerMask obstacleMask = new LayerMask();
+    [SerializeField] private LayerMask specialBuild = new LayerMask();
+
     #endregion ATTRIBUTS
 
     #region PROPERTIES
+
+    public LayerMask PlacementMask => placementmask;
+    public LayerMask ObstacelMask => obstacleMask;
+
     public ABuildClass SelectedBuild
     {
         get => selectedBuild;
@@ -57,5 +66,31 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
         base.OnDestroy();
     }
     #endregion MONO
+
+    public SupplyTower FindTowerInZone(Vector3 point, EFactionType faction)
+    {
+        Collider[] col = Physics.OverlapSphere(point, 0.5f, specialBuild, QueryTriggerInteraction.Collide);
+
+        SupplyTower closestTower = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Collider c in col)
+        {
+            SupplyTower tower = c.GetComponentInParent<SupplyTower>();
+
+            if (tower == null || tower.FactionObject != faction) continue;
+
+            float distance = (tower.transform.position - point).sqrMagnitude;
+
+            if(distance < closestDistance)
+            {
+                closestTower = tower;
+                closestDistance = distance;
+            }
+
+        }
+
+        return closestTower;
+    }
     #endregion METHODES
 }

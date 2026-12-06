@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 public class Assembly : ABuildClass
 {
-#region ATTRIBUTS
+    #region ATTRIBUTS
 
     [SerializeField] protected AUnitClass unitAssembled = null;
     [SerializeField] protected AUnitClass[] unitProductibleList = null;
@@ -13,9 +13,9 @@ public class Assembly : ABuildClass
 
     [SerializeField] protected Transform spawner = null;
     [SerializeField] protected Transform unitContainer = null;
-#endregion
+    #endregion
 
-#region PROPERTY
+    #region PROPERTY
     public AUnitClass UnitAssembled
     {
         get => unitAssembled;
@@ -23,16 +23,16 @@ public class Assembly : ABuildClass
     }
 
     public AUnitClass[] UnitProductibleList => unitProductibleList;
-#endregion
+    #endregion
 
-#region METHODE
-#region MONO
+    #region METHODE
+    #region MONO
 
     void Update()
     {
-        if (isProductionEnabled)
+        if (isProductionEnabled && gameManager.CurrentGameState == EGameState.PLAY)
         {
-            if(isProductionStart == false)
+            if (isProductionStart == false)
             {
                 TryStartProduction();
             }
@@ -69,7 +69,6 @@ public class Assembly : ABuildClass
         {
             isProductionStart = true;
             requisitionFaction.RequisitionStock -= UnitAssembled.UnitData.RequisitionCost;
-            return;
         }
     }
     public void SpawnUnitProduction(AUnitClass spawnUnit)
@@ -77,8 +76,8 @@ public class Assembly : ABuildClass
         AUnitClass unit = Instantiate(spawnUnit, spawner.position, Quaternion.identity, unitContainer);
         unit.FactionObject = buildFaction;
 
-        
+
         UnitManager.Instance.UnitProduced(unit);
     }
-#endregion
+    #endregion
 }

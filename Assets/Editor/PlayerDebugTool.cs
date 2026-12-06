@@ -63,7 +63,7 @@ public class PlayerDebugTool : EditorWindow
         EditorGUILayout.LabelField("État", playerInteraction.EPlayerState.ToString());
 
         QGPlayer = (ABuildClass)EditorGUILayout.ObjectField("QG Joueur", QGPlayer, typeof(ABuildClass), true);
-        if(GUILayout.Button("Détruire le QG"))
+        if (GUILayout.Button("Détruire le QG"))
         {
             QGPlayer.ForceDestroy();
         }
@@ -73,8 +73,8 @@ public class PlayerDebugTool : EditorWindow
         EditorGUILayout.LabelField("Stock réquisition", requisitionManager.GetRequisitionData(EFactionType.ALLY).ToString());
 
         NetworkManager networkManager = NetworkManager.Instance;
-        EditorGUILayout.LabelField("Charge du réseaux", networkManager.GetNetworkData(EFactionType.ALLY).CurrentLoad.ToString()); 
-        EditorGUILayout.LabelField("Pourcentage de charge du réseaux", networkManager.GetNetworkData(EFactionType.ALLY).PercentLoad.ToString()); 
+        EditorGUILayout.LabelField("Charge du réseaux", networkManager.GetNetworkData(EFactionType.ALLY).CurrentLoad.ToString());
+        EditorGUILayout.LabelField("Pourcentage de charge du réseaux", networkManager.GetNetworkData(EFactionType.ALLY).PercentLoad.ToString());
     }
 
     private void DrawSpawnSquad()
@@ -116,7 +116,7 @@ public class PlayerDebugTool : EditorWindow
         GUILayout.Space(4);
         networkLoad = EditorGUILayout.IntSlider("Charge", networkManager.CurrentLoad, 0, networkManager.MaxLoad * 2);
         networkManager.CurrentLoad = networkLoad;
-        
+
     }
 
     private void DrawHandleArmy()

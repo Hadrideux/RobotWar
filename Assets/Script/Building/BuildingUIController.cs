@@ -43,7 +43,7 @@ public class BuildingUIController : MonoBehaviour
     #endregion MONO
 
     private void OpenBuildingUI(ABuildClass build)
-    { 
+    {
         switch (build.BuildType)
         {
             case EBuildType.ASSEMBLY:
@@ -69,8 +69,8 @@ public class BuildingUIController : MonoBehaviour
         foreach (ISelectable selectable in selectableManager.SelectableObj)
         {
             Assembly assembly = selectable as Assembly;
-            
-            if(assembly != null)
+
+            if (assembly != null)
             {
                 assembly.UnitAssembled = unit;
                 DisplayFactoryUI(assembly);
@@ -91,7 +91,7 @@ public class BuildingUIController : MonoBehaviour
         {
             buildControlUI.Q<Image>("UnitProduct").sprite = assembly.UnitAssembled.UnitData.UnitIcon;
             buildControlUI.Q<Label>("ProductTime").text = $"Duration : {assembly.UnitAssembled.UnitData.ProductionTime.ToString()}";
-            buildControlUI.Q<Label>("ProductCost").text = $"Cost : { assembly.UnitAssembled.UnitData.RequisitionCost.ToString()}";
+            buildControlUI.Q<Label>("ProductCost").text = $"Cost : {assembly.UnitAssembled.UnitData.RequisitionCost.ToString()}";
         }
         else
         {

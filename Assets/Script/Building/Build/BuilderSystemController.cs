@@ -12,14 +12,9 @@ public class BuilderSystemController : MonoBehaviour
     [SerializeField] private GameObject ghostObjecttToPlace = null;
     [SerializeField] private ABuildClass objectToPlace = null;
 
-    [Space(5)]
-    [Header("Mask interaction")]
-    [SerializeField] private LayerMask placementmask = new LayerMask();
-    [SerializeField] private LayerMask obstacleMask = new LayerMask();
     #endregion ATTRIBUTS
 
     #region PROPERTIES
-    public LayerMask PlacementMask => placementmask;
     public GameObject GhostObjecttToPlace => ghostObjecttToPlace;
     #endregion PROPERTIES
 
@@ -69,31 +64,21 @@ public class BuilderSystemController : MonoBehaviour
             ghostObjecttToPlace = null;
         }
 
-        RaycastHit hit = playerInteraction.GetMouseWorlPosition(placementmask);
+        RaycastHit hit = playerInteraction.GetMouseWorlPosition(builderManager.PlacementMask);
 
-        if (hit.collider == null)
-            return;
+        if (hit.collider == null) return;
 
         ghostObjecttToPlace = Instantiate(prefab.BuildData.GhostPrefab, hit.point, Quaternion.identity);
         objectToPlace = prefab;
     }
-    private bool CanBePlaced(GameObject placeableObject)
-    {
-        Transform pos = placeableObject.transform;
-        BoxCollider prefabColldier = objectToPlace.PlaceableComponent.BoxCollider;
-
-        return !Physics.CheckBox(pos.TransformPoint(prefabColldier.center), prefabColldier.size / 2 - Vector3.one * 0.05f, pos.rotation, obstacleMask, QueryTriggerInteraction.Ignore);
-    }
-
     public void PlaceBuilding()
     {
-        
-        if (ghostObjecttToPlace == null)
-        {
-            return;
-        }
+        if (ghostObjecttToPlace == null) return;
 
-        if (CanBePlaced(ghostObjecttToPlace))
+        bool requiresTower = objectToPlace.BuildData.RequiresTowerZone;
+        bool zoneOk = !requiresTower || builderManager.FindTowerInZone(ghostObjecttToPlace.transform.position, EFactionType.ALLY) != null;
+
+        if (CanBePlaced(ghostObjecttToPlace) && zoneOk)
         {
             ABuildClass obj = Instantiate(objectToPlace, ghostObjecttToPlace.transform.position, ghostObjecttToPlace.transform.rotation);
             obj.ObjectFaction = EFactionType.ALLY;
@@ -106,10 +91,17 @@ public class BuilderSystemController : MonoBehaviour
             playerInteraction.ChangePlayerState(EPlayerState.COMMAND);
         }
     }
+    private bool CanBePlaced(GameObject placeableObject)
+    {
+        Transform pos = placeableObject.transform;
+        BoxCollider prefabColldier = objectToPlace.PlaceableComponent.BoxCollider;
+        LayerMask obstacle = builderManager.ObstacelMask;
 
+        return !Physics.CheckBox(pos.TransformPoint(prefabColldier.center), prefabColldier.size / 2 - Vector3.one * 0.05f, pos.rotation, obstacle, QueryTriggerInteraction.Ignore);
+    }
     public void CancelBuilding()
     {
-        if(objectToPlace != null)
+        if (objectToPlace != null)
         {
             objectToPlace = null;
 

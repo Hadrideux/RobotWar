@@ -42,7 +42,7 @@ public class GameResultHUDController : MonoBehaviour
     {
         gameManager.OnGameStateChange -= GameStateAction;
     }
-    
+
     #endregion MONO
 
     private void GameStateAction(EGameState state)

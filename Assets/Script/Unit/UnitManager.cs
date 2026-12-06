@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class UnitManager : Singleton<UnitManager>
 {
@@ -89,7 +88,7 @@ public class UnitManager : Singleton<UnitManager>
             default:
                 break;
         }
-        
+
         return elligibleUnits;
     }
     public void UnitDestroyed(AUnitClass unitDestroyed)
@@ -120,13 +119,13 @@ public class UnitManager : Singleton<UnitManager>
                 playerActiveUnits.Add(unitProduced);
                 break;
             case EFactionType.IA:
-                iaActiveUnits.Add(unitProduced);                
+                iaActiveUnits.Add(unitProduced);
                 break;
             default:
                 break;
         }
     }
-    
+
     public void UnitProduced(AUnitClass unitProduced)
     {
         if (unitProduced.FactionObject != EFactionType.IA)

@@ -15,7 +15,7 @@ public class IANetworkController : MonoBehaviour
     [Space(5)]
     [Header("Effect")]
     [SerializeReference] private Dictionary<NetworkEffectData, float> effectInCooldown = new Dictionary<NetworkEffectData, float>();
-    
+
 
     #endregion ATTRIBUTS
 
@@ -105,5 +105,5 @@ public class IANetworkController : MonoBehaviour
             }
         }
     }
-#endregion METHODES
+    #endregion METHODES
 }

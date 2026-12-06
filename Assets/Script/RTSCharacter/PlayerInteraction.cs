@@ -22,7 +22,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     [Space(5)]
     [Header("Mask interaction")]
     [SerializeField] private LayerMask selectionMask = new LayerMask();
-    
+
     [SerializeField] private LayerMask orderMask = new LayerMask();
 
     [SerializeField] private bool isStartInWorld = false;
@@ -155,11 +155,11 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
         rightInteract = gameManager.GameActionMap.FindAction("RightInteract");
         leftInteract = gameManager.GameActionMap.FindAction("LeftInteract");
         shiftedAction = gameManager.GameActionMap.FindAction("ShiftedAction");
-        stopAction = gameManager.GameActionMap.FindAction("StopAction");        
+        stopAction = gameManager.GameActionMap.FindAction("StopAction");
     }
     protected override void Update()
     {
-        switch(gameManager.CurrentGameState)
+        switch (gameManager.CurrentGameState)
         {
             case EGameState.PLAY:
                 PlayerInput();
@@ -291,7 +291,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
 
         if (hit.collider != null)
         {
-            if (shiftedAction.IsPressed())  
+            if (shiftedAction.IsPressed())
             {
                 //Shift clicked
                 if (onGameObjectSelected != null)
@@ -322,8 +322,8 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     }
 
     private void HandleAvailableActionGameState(EGameState state)
-    { 
-        switch(state)
+    {
+        switch (state)
         {
             case EGameState.PAUSE:
                 if (onDragReleased != null)

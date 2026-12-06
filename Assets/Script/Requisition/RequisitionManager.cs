@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class RequisitionManager : Singleton<RequisitionManager>
@@ -6,7 +5,7 @@ public class RequisitionManager : Singleton<RequisitionManager>
     #region ATTRIBUTS
 
     [Header("Requisition Controller")]
-    [SerializeField] private RequisitionData playerRequisition = new RequisitionData();    
+    [SerializeField] private RequisitionData playerRequisition = new RequisitionData();
     [SerializeField] private RequisitionData IARequisition = new RequisitionData();
 
     #endregion  ATTRIBUTS
@@ -23,7 +22,7 @@ public class RequisitionManager : Singleton<RequisitionManager>
 
     public RequisitionData GetRequisitionData(EFactionType faction)
     {
-        switch(faction)
+        switch (faction)
         {
             case EFactionType.ALLY:
                 return playerRequisition;
@@ -33,7 +32,7 @@ public class RequisitionManager : Singleton<RequisitionManager>
                 break;
         }
 
-        return null;        
+        return null;
     }
     #endregion METHODES
 

@@ -15,7 +15,7 @@ public class NetworkController : MonoBehaviour
     [SerializeField] private EFactionType controllerFaction = EFactionType.NONE;
     [Space(5)]
     [Header("Effect")]
-    [SerializeReference] private Dictionary<NetworkEffectData, float> effectInCooldown = new Dictionary<NetworkEffectData, float>();   
+    [SerializeReference] private Dictionary<NetworkEffectData, float> effectInCooldown = new Dictionary<NetworkEffectData, float>();
     #endregion ATTRIBUTS
 
     #region METHODES
@@ -72,12 +72,12 @@ public class NetworkController : MonoBehaviour
     public void ApplyEffect(NetworkEffectData effect)
     {
         if (effectInCooldown.ContainsKey(effect))
-            return; 
+            return;
 
         if (Random.Range(0f, 1f) > effect.ProcProbability)
-            return; 
-        effectInCooldown.Add(effect, effect.Cooldown); 
-        
+            return;
+        effectInCooldown.Add(effect, effect.Cooldown);
+
         List<AUnitClass> unitEligible = unitManager.GetElligibleUnits(EFactionType.ALLY, effect.StatAffected);
         if (unitEligible.Count == 0)
             return;
@@ -91,7 +91,7 @@ public class NetworkController : MonoBehaviour
 
     private void UpdateEffectCooldown()
     {
-        foreach(NetworkEffectData effect in new List<NetworkEffectData>(effectInCooldown.Keys))
+        foreach (NetworkEffectData effect in new List<NetworkEffectData>(effectInCooldown.Keys))
         {
             effectInCooldown[effect] -= Time.deltaTime;
 

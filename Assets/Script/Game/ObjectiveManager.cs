@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class ObjectiveManager : Singleton<ObjectiveManager>
 {
     #region ATTRIBUTS

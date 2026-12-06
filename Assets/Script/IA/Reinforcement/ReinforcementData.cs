@@ -7,7 +7,7 @@ using UnityEngine;
 public class ReinforcementData : SerializedScriptableObject
 {
     [OdinSerialize] private Dictionary<AUnitClass, int> reinforcementUnit = new Dictionary<AUnitClass, int>();
-    
+
 
     [SerializeField] private float statMultiplierHealth = 0;
     [SerializeField] private float statMultiplierDamage = 0;

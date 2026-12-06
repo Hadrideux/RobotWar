@@ -30,7 +30,8 @@ Transform:
   m_LocalPosition: {x: 480.7536, y: -0, z: 397.98828}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2270949689085027147}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &278199605080476459
@@ -61,6 +62,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitDragComponent
   playerInteraction: {fileID: 0}
+  canvas: {fileID: 0}
   selectionManager: {fileID: 0}
   boxVisual: {fileID: 0}
   selectionBox:
@@ -71,3 +73,34 @@ MonoBehaviour:
     height: 0
   startPosition: {x: 0, y: 0}
   endPosition: {x: 0, y: 0}
+--- !u!1 &6573789412763802800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2270949689085027147}
+  m_Layer: 0
+  m_Name: PlayerUnitContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2270949689085027147
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6573789412763802800}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.5884705, y: 0, z: 12.87607}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4705097711315111255}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

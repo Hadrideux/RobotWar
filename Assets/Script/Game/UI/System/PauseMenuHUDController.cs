@@ -43,7 +43,7 @@ public class PauseMenuHUDController : MonoBehaviour
     {
         gameManager.OnGameStateChange -= GameStateAction;
     }
-   
+
     #endregion MONO
     private void GameStateAction(EGameState state)
     {

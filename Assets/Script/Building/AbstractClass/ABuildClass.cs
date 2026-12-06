@@ -5,6 +5,7 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     #region ATTRIBUTS
     [Header("Manager")]
     [SerializeField] protected RequisitionData requisitionFaction = null;
+    [SerializeField] protected GameManager gameManager = null;
 
     [Header("Component")]
     [SerializeField] protected PlaceableObjectComponent placeableComponent = null;
@@ -57,12 +58,19 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     #endregion PROPERTY
 
     #region METHODE
+    #region DEBUG
+    public void ForceDestroy()
+    {
+        BuildDestroyed();
+    }
+    #endregion DEBUG
     #region MONO
 
     // Start is called before the first frame update
     protected virtual void Start()
     {
         requisitionFaction = RequisitionManager.Instance.GetRequisitionData(buildFaction);
+        gameManager = GameManager.Instance;
 
         currentDurability = buildData.MaxDurability;
         currentArmor = buildData.Armor;
@@ -93,7 +101,7 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
         {
             case (EAmmoType.PHYSIQUE):
                 DurabilityUpdate(hitData.Damage);
-                
+
                 break;
 
             default:
@@ -114,11 +122,6 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
         {
             BuildDestroyed();
         }
-    }
-
-    public void ForceDestroy()
-    {
-        BuildDestroyed();
     }
 
     #endregion METHODE

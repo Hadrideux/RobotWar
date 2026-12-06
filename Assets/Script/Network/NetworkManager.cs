@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class NetworkManager : Singleton<NetworkManager>
@@ -17,7 +16,7 @@ public class NetworkManager : Singleton<NetworkManager>
     #endregion PROPERTIES
 
     #region EVENTS
-    
+
     #endregion EVENTS
 
     #region METHODES

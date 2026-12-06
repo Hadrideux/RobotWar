@@ -53,7 +53,7 @@ public class GameManager : Singleton<GameManager>
 
     private void HandleGameState(EGameState state)
     {
-        switch(state)
+        switch (state)
         {
             case EGameState.INMENU:
                 gameActionMap.Disable();
@@ -70,11 +70,11 @@ public class GameManager : Singleton<GameManager>
                 break;
 
             case EGameState.PAUSE:
-                gameActionMap.Disable();                
+                gameActionMap.Disable();
 
                 Time.timeScale = 0;
                 break;
-             
+
             case EGameState.QUIT:
                 Application.Quit();
                 break;
@@ -90,7 +90,7 @@ public class GameManager : Singleton<GameManager>
 
                 Time.timeScale = 0;
                 break;
-            
+
             default:
                 break;
         }

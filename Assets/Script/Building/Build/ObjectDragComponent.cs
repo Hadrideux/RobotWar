@@ -3,7 +3,9 @@ using UnityEngine;
 public class ObjectDragComponent : MonoBehaviour
 {
     #region ATTRIBUTS
+    [Header("Manager")]
     [SerializeField] private PlayerInteraction playerInteraction = null;
+    [SerializeField] private BuilderSystemManager builderManager = null;
 
     [SerializeField] private BuilderSystemController builderSystemController = null;
     #endregion ATTRIBUTS
@@ -13,6 +15,7 @@ public class ObjectDragComponent : MonoBehaviour
     void Start()
     {
         playerInteraction = PlayerInteraction.Instance;
+        builderManager = BuilderSystemManager.Instance;
     }
 
     void Update()
@@ -20,7 +23,7 @@ public class ObjectDragComponent : MonoBehaviour
         if (builderSystemController.GhostObjecttToPlace == null)
             return;
 
-        RaycastHit hit = playerInteraction.GetMouseWorlPosition(builderSystemController.PlacementMask);
+        RaycastHit hit = playerInteraction.GetMouseWorlPosition(builderManager.PlacementMask);
 
         if (hit.collider == null)
             return;

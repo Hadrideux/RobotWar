@@ -17,7 +17,7 @@ public class NetworkData
         set
         {
             maxLoad = value;
-            if(onLoadChange != null)
+            if (onLoadChange != null)
             {
                 onLoadChange(PercentLoad);
             }
@@ -28,13 +28,13 @@ public class NetworkData
         get => currentLoad;
         set
         {
-            if(currentLoad == value)
+            if (currentLoad == value)
             {
                 return;
             }
 
             currentLoad = Mathf.Clamp(value, 0, int.MaxValue);
-            
+
             if (onLoadChange != null)
             {
                 onLoadChange(PercentLoad);

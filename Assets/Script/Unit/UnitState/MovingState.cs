@@ -14,7 +14,7 @@ public class MovingState : AUnitState
     public override void Enter(AUnitClass unit)
     {
         if (NavMesh.SamplePosition(currentDestination, out NavMeshHit hit, 10f, NavMesh.AllAreas))
-        {            
+        {
             unit.NavMeshAgent.SetDestination(hit.position);
         }
         else

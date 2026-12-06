@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,7 +22,7 @@ public class IAManager : Singleton<IAManager>
     [Space(5)]
     [SerializeField] private int launchedAttackCount = 0;
     [SerializeField] private int attackCountAtMaxThreshold = 10;
-    [Space(5)]  
+    [Space(5)]
     [SerializeField] private ABuildClass playerHQ = null;
 
     [Header("Defense")]
@@ -33,6 +32,7 @@ public class IAManager : Singleton<IAManager>
     [SerializeField] private float calmTimer = 0f;
     [Space(5)]
     [SerializeField] private bool isBaseUnderAttack = false;
+
     #endregion ATTRIBUTS
 
     #region PROPERTY
@@ -145,7 +145,7 @@ public class IAManager : Singleton<IAManager>
                 calmTimer += Time.deltaTime;
             }
         }
-        
+
     }
 
     protected override void OnDestroy()
@@ -169,7 +169,7 @@ public class IAManager : Singleton<IAManager>
         switch (state)
         {
             case EIAState.IDLE:
-                
+
                 AttackAvailable();
                 break;
             case EIAState.ATTACKING:
@@ -199,10 +199,10 @@ public class IAManager : Singleton<IAManager>
     public void AddToAttack(AUnitClass unit)
     {
         attackUnits.Add(unit);
-        
+
         if (currentState == EIAState.ATTACKING)
         {
-            if(onUnitJoinAttack != null)
+            if (onUnitJoinAttack != null)
             {
                 onUnitJoinAttack(unit);
             }
@@ -260,7 +260,7 @@ public class IAManager : Singleton<IAManager>
 
     private void BaseUnderAttacked(ABuildClass build)
     {
-        if(build.FactionObject != EFactionType.IA)
+        if (build.FactionObject != EFactionType.IA)
         {
             return;
         }

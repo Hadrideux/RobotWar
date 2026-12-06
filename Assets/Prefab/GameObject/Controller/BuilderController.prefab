@@ -51,10 +51,10 @@ MonoBehaviour:
   objectToPlace: {fileID: 0}
   placementmask:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 64
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 3328
 --- !u!114 &3425873992319125026
 MonoBehaviour:
   m_ObjectHideFlags: 0

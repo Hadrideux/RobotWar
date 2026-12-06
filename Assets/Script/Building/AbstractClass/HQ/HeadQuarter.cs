@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class HeadQuarter : ABuildClass
@@ -23,7 +22,7 @@ public class HeadQuarter : ABuildClass
     {
         base.Start();
 
-        if(FactionObject != EFactionType.IA)
+        if (FactionObject != EFactionType.IA)
         {
             IAManager.Instance.PlayerHQ = this;
         }
@@ -37,7 +36,7 @@ public class HeadQuarter : ABuildClass
 
     private void OnDestroy()
     {
-        
+
     }
     #endregion MONO
     #region ASBTRACT

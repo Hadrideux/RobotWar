@@ -91,6 +91,59 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &6724151404104715285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5649030378528110991}
+  - component: {fileID: 6333235670159878404}
+  m_Layer: 9
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5649030378528110991
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724151404104715285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6701191765124576068}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &6333235670159878404
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724151404104715285}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6728682781132363172
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,11 +154,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6701191765124576068}
   - component: {fileID: 1138079374594126567}
-  - component: {fileID: 5946877078602879579}
   - component: {fileID: 7017607514082920913}
   - component: {fileID: 7853914075954373481}
   - component: {fileID: 2473650571436276510}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: Space Lift
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,6 +179,7 @@ Transform:
   m_Children:
   - {fileID: 5792957532178082843}
   - {fileID: 637751001583824952}
+  - {fileID: 5649030378528110991}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!208 &1138079374594126567
@@ -145,27 +198,6 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 5, z: 0}
   m_TimeToStationary: 0.5
---- !u!135 &5946877078602879579
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6728682781132363172}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Radius: 30
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7017607514082920913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,6 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARequisition
   requisitionFaction:
     requisitionStock: 0
+  gameManager: {fileID: 0}
   placeableComponent: {fileID: 7853914075954373481}
   selectionObject: {fileID: 3597321721566692933}
   buildData: {fileID: 11400000, guid: 553d52072f33f2b40b5a5e0898e85c9a, type: 2}
@@ -187,8 +220,8 @@ MonoBehaviour:
   currentArmor: 0
   isInvulnerable: 1
   isTargetable: 0
-  buildType: 3
-  buildFaction: 1
+  buildType: 4
+  buildFaction: 3
   productionTime: 2
   currentProductionTime: 10
   requisitionRate: 5
@@ -199,6 +232,7 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 64
+  colliderZone: {fileID: 6333235670159878404}
 --- !u!114 &7853914075954373481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,17 +240,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6728682781132363172}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 504cfa8a0626c0e478cb34dc2aa083a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObjectComponent
-  isPlaced: 1
-  size: {x: 0, y: 0, z: 0}
-  objectVertices: []
   boxCollider: {fileID: 2473650571436276510}
-  builderSystemController: {fileID: 0}
-  buildPleaced: {fileID: 0}
 --- !u!65 &2473650571436276510
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -301,6 +330,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: abff55350f90b114c9cefc8b3d37c6c2, type: 3}
       propertyPath: m_Name
       value: ascenseur_spatial
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: abff55350f90b114c9cefc8b3d37c6c2, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

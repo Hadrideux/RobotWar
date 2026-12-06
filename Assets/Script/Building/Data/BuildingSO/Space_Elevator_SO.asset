@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Space_Elevator_SO
   m_EditorClassIdentifier: Assembly-CSharp::BuildData
   buildName: Space Elevator
+  buildIcon: {fileID: 0}
   buildType: 4
+  ghostPrefab: {fileID: 0}
   maxDurability: 1000
   armor: 1000
+  buildZoneRadius: 30
+  requiresTowerZone: 0
   buildingTime: 0
-  buildingCost: 0
+  buildCost: 0

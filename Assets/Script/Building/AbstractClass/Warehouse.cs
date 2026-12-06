@@ -3,49 +3,39 @@
 public class Warehouse : ABuildClass
 {
     [Header("Manager")]
-    [SerializeField] private PlayerInteraction playerInteraction = null;
+    [SerializeField] private BuilderSystemManager builderManager = null;
 
     [Header("Linked Tower")]
     [SerializeField] private SupplyTower registeredTower = null;
-    [SerializeField] private LayerMask layerMask;
 
     [Header("Stat")]
     [SerializeField] private int requisitionBonus = 0;
 
     #region METHODE
+    #region DEBUG
+    #endregion DEBUG
     #region MONO
 
     protected override void Start()
     {
         base.Start();
 
-        playerInteraction = PlayerInteraction.Instance;
+        builderManager = BuilderSystemManager.Instance;
 
-        playerInteraction.OnConfirmPlacement += FindAndRegisterTower;
         FindAndRegisterTower();
 
     }
 
     private void OnApplicationQuit()
     {
-        playerInteraction.OnConfirmPlacement -= FindAndRegisterTower;
     }
 
     private void OnDestroy()
     {
-        playerInteraction.OnConfirmPlacement -= FindAndRegisterTower;
-
         if (registeredTower != null)
             registeredTower.RemoveWarehouseBonus(requisitionBonus);
     }
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        // Check that it is being run in Play Mode, so it doesn't try to draw this in Editor mode
-        if (Application.isPlaying)
-            // Draw a sphere where the OverlapBox is (positioned where your GameObject is as well as a size)
-            Gizmos.DrawWireSphere(transform.position, 0.5f);
-    }
+
 
     #endregion MONO
     #region ABSTRACT
@@ -57,21 +47,10 @@ public class Warehouse : ABuildClass
 
     private void FindAndRegisterTower()
     {
-        Collider[] zoneColliders = Physics.OverlapSphere(transform.position, 0.5f, layerMask);
+        registeredTower = builderManager.FindTowerInZone(transform.position, ObjectFaction);
 
-        foreach (Collider col in zoneColliders)
-        {
-            SupplyTower tower = col.GetComponent<SupplyTower>();
-
-            if (tower != null)
-            {
-                registeredTower = tower;
-                registeredTower.AddWarehouseBonus(requisitionBonus);
-
-                playerInteraction.OnConfirmPlacement -= FindAndRegisterTower;
-                return;
-            }
-        }
+        if(registeredTower != null)
+            registeredTower.AddWarehouseBonus(requisitionBonus);
     }
 
 

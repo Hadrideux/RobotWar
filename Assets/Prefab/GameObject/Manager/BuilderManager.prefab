@@ -58,3 +58,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuilderSystemManager
   selectedBuild: {fileID: 0}
+  placementmask:
+    serializedVersion: 2
+    m_Bits: 64
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 3328
+  specialBuild:
+    serializedVersion: 2
+    m_Bits: 512

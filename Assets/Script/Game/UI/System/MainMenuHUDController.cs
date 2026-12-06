@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -43,7 +42,7 @@ public class MainMenuHUDController : MonoBehaviour
     {
         gameManager.OnGameStateChange -= GameStateAction;
     }
-    
+
     #endregion MONO
     private void GameStateAction(EGameState state)
     {
@@ -80,5 +79,5 @@ public class MainMenuHUDController : MonoBehaviour
     #endregion METHDOS
 
 
-    
+
 }

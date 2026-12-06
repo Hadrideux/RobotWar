@@ -5,7 +5,7 @@ public class IAReinforcementSpawner : MonoBehaviour
 {
     #region ATTRIBUTS
     [Header("Manager")]
-    [SerializeField] private IAManager IAManager = null;
+    [SerializeField] private IAManager iaManager = null;
     [SerializeField] private GameManager gameManager = null;
 
     [Space(5)]
@@ -15,8 +15,8 @@ public class IAReinforcementSpawner : MonoBehaviour
 
     [Space(5)]
     [Header("Reinforcement Spawn")]
-    [SerializeField] private Transform spawnPoint = null;
-    [SerializeField] protected Transform unitContainer = null;
+    [SerializeField] private GameObject spawnPoint = null;
+    [SerializeField] protected GameObject unitContainer = null;
 
     [Space(5)]
     [Header("Reinforcement Timer")]
@@ -38,7 +38,7 @@ public class IAReinforcementSpawner : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-        IAManager = IAManager.Instance;
+        iaManager = IAManager.Instance;
         gameManager = GameManager.Instance;
 
         reinforcementDuration = defaultReinforcementTimer;
@@ -47,7 +47,7 @@ public class IAReinforcementSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        switch(gameManager.CurrentGameState)
+        switch (gameManager.CurrentGameState)
         {
             case EGameState.PLAY:
                 ReinforcementCooldown();
@@ -63,14 +63,14 @@ public class IAReinforcementSpawner : MonoBehaviour
 
     private void HandleReinforcementDuration()
     {
-        float progress = (float)IAManager.LaunchedAttackCount / IAManager.AttackCountAtMaxThreshold;
+        float progress = (float)iaManager.LaunchedAttackCount / iaManager.AttackCountAtMaxThreshold;
         float shape = reinforcementDurationCurve.Evaluate(progress);
         reinforcementDuration = Mathf.Lerp(defaultReinforcementTimer, minReinforcementTimer, shape);
     }
 
     public void ReinforcementSpawning()
     {
-        int missing = Mathf.Max(0, IAManager.AttackThreshold - IAManager.AttackUnits.Count);
+        int missing = Mathf.Max(0, iaManager.AttackThreshold - iaManager.AttackUnits.Count);
         ReinforcementData data = reinforcementDatas[currentReinforcementIndex];
 
         for (int i = 0; i < missing; i++)
@@ -83,11 +83,11 @@ public class IAReinforcementSpawner : MonoBehaviour
             }
             else
             {
-                AUnitClass reinforcement = Instantiate(unitPrefab, spawnPoint.position, Quaternion.identity, unitContainer);
+                AUnitClass reinforcement = Instantiate(unitPrefab, spawnPoint.transform.position, Quaternion.identity, unitContainer.transform);
                 reinforcement.FactionObject = EFactionType.IA;
                 //reinforcement.CurrentHealth *= waveData[i].StatMulitiplierHealth;
                 //reinforcement. *= waveData[i].;                
-                IAManager.AddToAttack(reinforcement);
+                iaManager.AddToAttack(reinforcement);
             }
         }
 
@@ -98,7 +98,7 @@ public class IAReinforcementSpawner : MonoBehaviour
     {
         int totalweight = 0;
         int roll = 0;
-        
+
         foreach (int weight in reinforcementData.ReinforcementUnit.Values)
         {
             totalweight += weight;
@@ -110,7 +110,7 @@ public class IAReinforcementSpawner : MonoBehaviour
         {
             roll -= pair.Value;
 
-            if(roll < 0)
+            if (roll < 0)
             {
                 return pair.Key;
             }
@@ -120,7 +120,7 @@ public class IAReinforcementSpawner : MonoBehaviour
     }
     private void ReinforcementCooldown()
     {
-        if(reinforcementTimer >= reinforcementDuration)
+        if (reinforcementTimer >= reinforcementDuration)
         {
             reinforcementTimer = 0;
             ReinforcementSpawning();
