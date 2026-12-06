@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3509878902635858556}
   - component: {fileID: 7480320451387094942}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SelectionIndication
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 527413729922983344}
   - component: {fileID: 8826864793128688908}
   - component: {fileID: 3527088060281560300}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1090,7 +1090,7 @@ GameObject:
   - component: {fileID: 6709999337331185399}
   - component: {fileID: 1917079753587842855}
   - component: {fileID: 4402014342734866932}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Module IA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1165,6 +1165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AModuleIA
   requisitionFaction:
     requisitionStock: 0
+  gameManager: {fileID: 0}
   placeableComponent: {fileID: 4402014342734866932}
   selectionObject: {fileID: 4730283557811703793}
   buildData: {fileID: 11400000, guid: 1c9eb5de361e1e5408fb7826e77d2d01, type: 2}
@@ -1174,6 +1175,7 @@ MonoBehaviour:
   isTargetable: 1
   buildType: 3
   buildFaction: 3
+  networkManager: {fileID: 0}
   bonusMaxLoad: 5
 --- !u!114 &4402014342734866932
 MonoBehaviour:
@@ -1187,9 +1189,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 504cfa8a0626c0e478cb34dc2aa083a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
-  isPlaced: 1
-  size: {x: 0, y: 0, z: 0}
-  objectVertices: []
   boxCollider: {fileID: 6709999337331185399}
-  builderSystemController: {fileID: 0}
-  buildPleaced: {fileID: 0}

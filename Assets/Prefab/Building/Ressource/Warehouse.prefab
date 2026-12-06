@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7414091362396204302}
   - component: {fileID: 1378117350310566242}
   - component: {fileID: 8018100779503710612}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Warehouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Warehouse
   requisitionFaction:
     requisitionStock: 0
+  gameManager: {fileID: 0}
   placeableComponent: {fileID: 8018100779503710612}
   selectionObject: {fileID: 6380438105079026390}
   buildData: {fileID: 11400000, guid: 1f3ad12450ce46c4a92180a0b3e7cc0c, type: 2}
@@ -58,11 +59,8 @@ MonoBehaviour:
   isTargetable: 1
   buildType: 3
   buildFaction: 1
-  playerInteraction: {fileID: 0}
+  builderManager: {fileID: 0}
   registeredTower: {fileID: 0}
-  layerMask:
-    serializedVersion: 2
-    m_Bits: 256
   requisitionBonus: 5
 --- !u!114 &8018100779503710612
 MonoBehaviour:
@@ -76,9 +74,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 504cfa8a0626c0e478cb34dc2aa083a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
-  isPlaced: 0
   boxCollider: {fileID: 529731593927299422}
-  builderSystemController: {fileID: 0}
 --- !u!1 &5863152853060025203
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,7 +90,7 @@ GameObject:
   - component: {fileID: 5025380567206604101}
   - component: {fileID: 529731593927299422}
   - component: {fileID: 9146747940534565829}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -461,7 +457,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5507753478573382754}
   - component: {fileID: 446239212637909633}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: SelectionIndication
   m_TagString: Untagged
   m_Icon: {fileID: 0}

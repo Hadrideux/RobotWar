@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6367674298669894081}
   - component: {fileID: 7610851604268560764}
   - component: {fileID: 7701447213203341683}
-  m_Layer: 10
+  m_Layer: 11
   m_Name: HeadQuarter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,7 +179,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8035848334287913968}
   - component: {fileID: 4075120221234433047}
-  m_Layer: 10
+  m_Layer: 11
   m_Name: SelectionIndication
   m_TagString: Untagged
   m_Icon: {fileID: 0}

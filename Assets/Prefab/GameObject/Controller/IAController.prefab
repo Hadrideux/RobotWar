@@ -55,7 +55,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4b79d24292b52d14aa2ce1bebfcdacc6, type: 2}
   currentReinforcementIndex: 0
   spawnPoint: {fileID: 0}
-  unitContainer: {fileID: 0}
+  unitContainer: {fileID: 6038640670680854133}
   reinforcementDurationCurve:
     serializedVersion: 2
     m_Curve:
