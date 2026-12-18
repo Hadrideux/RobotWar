@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class CommandSystemController : MonoBehaviour
 {
+    #region ATTRIBUTS
+    [Header("Manager")]
     [SerializeField] private PlayerInteraction playerInteraction = null;
     [SerializeField] private SelectableManager selectionManager = null;
 
+    [Space(5), Header("Marquer")]
     [SerializeField] private GameObject groundMarker = null;
+    #endregion ATTRIBUTS
 
     #region METHODE
     #region MONO

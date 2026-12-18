@@ -11,14 +11,14 @@ public class NetworkEffectData : ScriptableObject
     [SerializeField] private float thresholdEffect = 0;
 
     [Range(0f, 2f)]
-    [SerializeField] private float statModifier = 0;
-    [SerializeField] private int duration = 0;
+    [SerializeField] private float statModifier = 1;
+    [SerializeField] private int duration = 1;
 
     [SerializeField] private Sprite imageEffect = null;
 
     [Header("Trigger Effect"), Range(0f, 1f)]
     [SerializeField] private float procProbability = 0;
-    [SerializeField] private int cooldown = 0;
+    [SerializeField] private int cooldown = 1;
 
 
     #region PROPERTIES

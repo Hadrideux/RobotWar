@@ -35,12 +35,6 @@ public class PlayerDebugTool : EditorWindow
         scrollPos = GUILayout.BeginScrollView(scrollPos);
         GUILayout.Label("Player Debug Tool", EditorStyles.largeLabel);
 
-        DrawPlayerStatus();
-        DrawNetworkLoad();
-        DrawSpawnSquad();
-        DrawDefense();
-        DrawHandleArmy();
-
         //Hors Play Mode, les singletons n'existent pas → on s'arrête là
         if (!Application.isPlaying)
         {
@@ -48,8 +42,13 @@ public class PlayerDebugTool : EditorWindow
             GUILayout.EndScrollView();
             return;
         }
-
-
+        
+        DrawPlayerStatus();
+        DrawNetworkLoad();
+        DrawSpawnSquad();
+        DrawDefense();
+        DrawHandleArmy();
+        
         GUILayout.EndScrollView();
     }
 

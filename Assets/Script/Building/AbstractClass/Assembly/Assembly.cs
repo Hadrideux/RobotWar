@@ -27,10 +27,12 @@ public class Assembly : ABuildClass
 
     #region METHODE
     #region MONO
-
     void Update()
     {
-        if (isProductionEnabled && gameManager.CurrentGameState == EGameState.PLAY)
+        if (gameManager.CurrentGameState != EGameState.PLAY)
+            return;
+
+        if (isProductionEnabled)
         {
             if (isProductionStart == false)
             {

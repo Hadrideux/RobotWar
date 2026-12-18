@@ -14,7 +14,7 @@ public class IANetworkController : MonoBehaviour
     [SerializeField] private EFactionType controllerFaction = EFactionType.NONE;
     [Space(5)]
     [Header("Effect")]
-    [SerializeReference] private Dictionary<NetworkEffectData, float> effectInCooldown = new Dictionary<NetworkEffectData, float>();
+    [ShowInInspector] private Dictionary<NetworkEffectData, float> effectInCooldown = new Dictionary<NetworkEffectData, float>();
 
 
     #endregion ATTRIBUTS

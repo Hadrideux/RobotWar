@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : Singleton<GameManager>
 {
@@ -8,6 +9,7 @@ public class GameManager : Singleton<GameManager>
     #region ATTRIBUTS
     private InputActionMap gameActionMap = null;
     private InputActionMap cameraActionMap = null;
+    private InputActionMap gameStateMap = null;
 
     [Header("GameData")]
     [SerializeField] private EGameState currentGameState = EGameState.NONE;
@@ -17,6 +19,7 @@ public class GameManager : Singleton<GameManager>
     #region PROPERTIES
     public InputActionMap GameActionMap => gameActionMap;
     public InputActionMap CameraActionMap => cameraActionMap;
+    public InputActionMap GameStateMap => gameStateMap;
     public EGameState CurrentGameState => currentGameState;
     #endregion PROPERTIES
 
@@ -43,16 +46,23 @@ public class GameManager : Singleton<GameManager>
     {
         gameActionMap = InputSystem.actions.FindActionMap("GameAction");
         cameraActionMap = InputSystem.actions.FindActionMap("CameraAction");
+        gameStateMap = InputSystem.actions.FindActionMap("GameState");
     }
     protected override void Start()
     {
         base.Start();
+
+        HandleGameState(currentGameState);
+
+        //SceneManager.LoadScene("GameScene");
     }
 
     #endregion MONO
 
-    private void HandleGameState(EGameState state)
+    public void HandleGameState(EGameState state)
     {
+        currentGameState = state;
+
         switch (state)
         {
             case EGameState.INMENU:
@@ -94,18 +104,11 @@ public class GameManager : Singleton<GameManager>
             default:
                 break;
         }
-    }
-
-    public void OnGameState(EGameState state)
-    {
-        currentGameState = state;
 
         if (onGameStateChange != null)
         {
             onGameStateChange(state);
         }
-
-        HandleGameState(state);
     }
     #endregion METHODS
 }

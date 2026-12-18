@@ -1,3 +1,4 @@
+using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +8,7 @@ public class SelectableManager : Singleton<SelectableManager>
     #region ATTRIBUTS
     [SerializeField] private PlayerInteraction playerInteraction = null;
 
-    [SerializeReference] private List<ISelectable> selectableObj = new List<ISelectable>();
+    [ShowInInspector] private List<ISelectable> selectableObj = new List<ISelectable>();
 
     #endregion
 

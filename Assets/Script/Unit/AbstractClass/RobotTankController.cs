@@ -13,9 +13,9 @@ public class RobotTankController : AUnitClass
         switch (hitData.AmmoType)
         {
             case (EAmmoType.PHYSIQUE):
-                HealthUpdate(hitData.Damage);
+                healthComponent.CurrentHealth -= hitData.Damage;
 
-                if (currentHealth <= 0)
+                if (healthComponent.CurrentHealth <= 0)
                 {
                     UnitKilled();
                 }

@@ -73,3 +73,10 @@ crashlytics-build.properties
 
 # Solution IDE (nouveau format)
 *.slnx
+
+# Démos Odin Inspector (réimportées par les mises à jour d'Odin)
+/[Aa]ssets/[Pp]lugins/[Ss]irenix/[Dd]emos/
+
+# Dossier Resources vide (à retirer d'ici si le projet utilise Resources.Load)
+/[Aa]ssets/[Rr]esources/
+/[Aa]ssets/[Rr]esources.meta

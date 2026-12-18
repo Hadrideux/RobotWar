@@ -8,11 +8,11 @@ public class SupplyTower : ABuildClass
     [SerializeField] private int requisitionRate = 0;
 
     [Header("Capture")]
+    [SerializeField] private LayerMask layerMask = 0;
     [SerializeField] private float captureDistance = 0;
     [SerializeField] private float captureDuration = 0;
     [SerializeField] private float currentCaptureProgression = 0;
     [SerializeField] private float captureMultiplier = 0;
-    [SerializeField] private LayerMask layerMask = 0;
 
     [SerializeField] private SphereCollider colliderZone = null;
 
@@ -37,6 +37,9 @@ public class SupplyTower : ABuildClass
     // Update is called once per frame
     void Update()
     {
+        if (gameManager.CurrentGameState != EGameState.PLAY)
+            return;
+
         ProductionTimer();
         ScanForCapture();
         CaptureTimer();

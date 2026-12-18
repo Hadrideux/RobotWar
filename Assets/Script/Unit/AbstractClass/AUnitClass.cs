@@ -4,51 +4,38 @@ using UnityEngine.AI;
 public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, ITargetableObject
 {
     #region ATTRIBUTS
-    [Header("Body")]
+    [SerializeField] protected EFactionType unitFaction = EFactionType.NONE;
     [SerializeField] protected NavMeshAgent navMeshAgent = null;
-
-    [SerializeField] protected GameObject turretBody = null;
-    [SerializeField] protected Transform spawnShellPoint = null;
-
     [SerializeField] protected GameObject selectionObject = null;
 
-    [Header("Statistique")]
-    [SerializeField] protected UnitData unitData = null;
+    [Space(5), Header("Manager")]
+    [SerializeField] protected UnitManager unitManager = null;
 
-    [SerializeField] protected float currentHealth = 0;
+    [Space(5), Header("Statistique")]
+    [SerializeField] protected UnitData unitData = null;
     [SerializeField] protected int currentArmor = 0;
     [SerializeField] protected float currentSpeed = 0;
 
-    [SerializeField] protected EFactionType unitFaction = EFactionType.NONE;
+    [Space(5), Header("Component")]
+    [SerializeField] protected EffectComponent effectComponent = null;
+    [SerializeField] protected ScanningComponent scanningComponent = null;
+    [SerializeField] protected HealthComponnent healthComponent = null;
+    [SerializeField] protected TurretComponent turretComponent = null;
 
-    [Header("Order Data")]
+    [Space(5), Header("Order Data")]
     [SerializeReference] protected OrderData currentOrder = null;
     [SerializeReference] protected AUnitState currentState = null;
 
-    [Header("Ammo")]
-    [SerializeField] protected ShellController shellController = null;
-    [SerializeField] protected float reloading = 0f;
-
-    [Header("Component")]
-    [SerializeField] protected EffectComponent effectComponent = null;
-    [SerializeField] protected ScanningComponent scanningComponent = null;
-
-    [Header("Unit Debug")]
+    [Space(5), Header("Unit Debug")]
     [SerializeField] protected bool isFreezeUnit = false;
     #endregion ATTRIBUTS
 
     #region PROPERTIES
     public UnitData UnitData => unitData;
-    public ShellController ShellController => shellController;
+    
     public NavMeshAgent NavMeshAgent => navMeshAgent;
     public EffectComponent EffectComponent => effectComponent;
     public ScanningComponent ScanningComponent => scanningComponent;
-
-    public float CurrentHealth
-    {
-        get => currentHealth;
-        set => currentHealth = Mathf.Clamp(value, 0, unitData.MaxHealth);
-    }
 
     public ESelectableType SelectableType => ESelectableType.UNIT;
     public EFactionType FactionObject
@@ -70,15 +57,19 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     }
 
     public bool IsTargetable => true;
-
-
     #endregion PROPERTIES
 
     #region METHODE
     #region MONO
-    void Start()
+    void Awake()
     {
         InitUnit();
+        healthComponent.InitCompo(unitData);
+    }
+    void Start()
+    {
+        unitManager = UnitManager.Instance;
+        unitManager.UnitRegistering(this);
 
         if (currentState == null)
         {
@@ -91,20 +82,10 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
         if (isFreezeUnit)
             return;
 
-        if (reloading > 0)
-        {
-            reloading -= Time.deltaTime;
-        }
-
         if (currentState != null)
         {
             currentState.Update(this);
         }
-    }
-
-    void OnDestroy()
-    {
-
     }
     #endregion MONO
     #region INTERFACE
@@ -112,7 +93,6 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     {
         selectionObject.SetActive(true);
     }
-
     public void Deselect()
     {
         selectionObject.SetActive(false);
@@ -152,59 +132,24 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     //Gestion dégat reçu par l'unité
     abstract public void TakeDamage(AmmoData hitData);
     #endregion ABSTRACT METHODE
-    public void HealthUpdate(float damage)
-    {
-        currentHealth -= Mathf.Clamp(damage, 0, unitData.MaxHealth);
-    }
 
     public void InitUnit()
     {
         navMeshAgent.speed = unitData.MaxSpeed;
-        currentHealth = unitData.MaxHealth;
-        currentArmor = unitData.Armor;
-
-        UnitManager.Instance.UnitRegistering(this);
+        turretComponent.Unit = this;
     }
 
     public void UnitKilled()
     {
-        UnitManager.Instance.UnitDestroyed(this);
+        unitManager.UnitDestroyed(this);
         Destroy(gameObject);
     }
 
     public void TargetUnit(GameObject target)
     {
-        TurnTurret(target);
+        turretComponent.AimAndFire(target);
     }
-    public void TurnTurret(GameObject target)
-    {
-        Vector3 dirTarget = target.transform.position;
-
-        Vector3 facingTarget = turretBody.transform.forward;
-        Vector3 toTarget = (dirTarget - turretBody.transform.position).normalized;
-
-        float dot = Vector3.Dot(facingTarget, toTarget);
-        float angle = Mathf.Acos(dot) * Mathf.Rad2Deg;
-
-        turretBody.transform.rotation = Quaternion.RotateTowards(turretBody.transform.rotation, Quaternion.LookRotation(toTarget), 90 * Time.deltaTime);
-
-        if (angle <= 0.25)
-        {
-            Fire(target);
-        }
-    }
-    public void Fire(GameObject target)
-    {
-        if (reloading <= 0)
-        {
-            ShellController shell = Instantiate(shellController, spawnShellPoint.position, Quaternion.identity);
-            shell.SetDirection(target.transform.position);
-            shell.ShellFaction = unitFaction;
-
-            reloading = ShellController.AmmoData.ReloadTime;
-        }
-    }
-
+    
     public void ChangeState(AUnitState newState)
     {
         if (currentState != null)

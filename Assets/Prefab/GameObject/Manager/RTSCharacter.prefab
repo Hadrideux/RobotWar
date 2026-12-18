@@ -140,7 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   gameManager: {fileID: 0}
   speedMovement: 100
-  speedRotation: 150
+  speedRotation: 125
   zoomSpeed: 100
   maxHeight: 15
   minHeight: 5

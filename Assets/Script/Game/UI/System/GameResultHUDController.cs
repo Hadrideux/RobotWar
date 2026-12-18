@@ -75,13 +75,13 @@ public class GameResultHUDController : MonoBehaviour
     private void OnRestartclicked()
     {
         Debug.Log("Start");
-        gameManager.OnGameState(EGameState.PLAY);
+        gameManager.HandleGameState(EGameState.PLAY);
     }
 
     private void OnQuitClicked()
     {
         Debug.Log("Quit");
-        gameManager.OnGameState(EGameState.QUIT);
+        gameManager.HandleGameState(EGameState.QUIT);
     }
     #endregion METHDOS
 

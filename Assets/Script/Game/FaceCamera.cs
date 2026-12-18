@@ -5,8 +5,7 @@ public class FaceCamera : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (this.enabled)
-            FocusEffectUIToCamera();
+        FocusEffectUIToCamera();
     }
 
     public void FocusEffectUIToCamera()

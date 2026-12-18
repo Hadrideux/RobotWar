@@ -193,10 +193,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 228252518883032320, guid: b0aa1e993bb5dce47a17a197010a6704, type: 3}
-      propertyPath: speedRotation
-      value: 125
-      objectReference: {fileID: 0}
     - target: {fileID: 5088122458605404496, guid: b0aa1e993bb5dce47a17a197010a6704, type: 3}
       propertyPath: m_Name
       value: RTSCharacter
@@ -309,6 +305,10 @@ PrefabInstance:
     - target: {fileID: 3934509984729634170, guid: eb07f3ca5398dd84d8e879ebd4304727, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6569372183836996253, guid: eb07f3ca5398dd84d8e879ebd4304727, type: 3}
+      propertyPath: currentGameState
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

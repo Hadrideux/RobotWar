@@ -35,14 +35,6 @@ public class IADebugTool : EditorWindow
         scrollPos = GUILayout.BeginScrollView(scrollPos);
         GUILayout.Label("IA Debug Tool", EditorStyles.largeLabel);
 
-        DrawIAStatus();
-        DrawNetworkLoad();
-        DrawReinforcement();
-        DrawSpawnSquad();
-        DrawAttack();
-        DrawDefense();
-        DrawTime();
-
         // ② Hors Play Mode, les singletons n'existent pas → on s'arrête là
         if (!Application.isPlaying)
         {
@@ -50,6 +42,14 @@ public class IADebugTool : EditorWindow
             GUILayout.EndScrollView();
             return;
         }
+        
+        DrawIAStatus();
+        DrawNetworkLoad();
+        DrawReinforcement();
+        DrawSpawnSquad();
+        DrawAttack();
+        DrawDefense();
+        DrawTime();
 
         GUILayout.EndScrollView();
     }

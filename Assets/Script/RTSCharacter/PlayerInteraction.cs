@@ -11,6 +11,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
     private InputAction shiftedAction = null;
     private InputAction stopAction = null;
     private InputAction cancelAction = null;
+    private InputAction pauseAction = null;
 
     [Header("Manager")]
     [SerializeField] private GameManager gameManager = null;
@@ -144,9 +145,7 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
         gameManager = GameManager.Instance;
         gameManager.OnGameStateChange += HandleAvailableActionGameState;
 
-        builderSystemManager = BuilderSystemManager.Instance;
-
-        cancelAction = InputSystem.actions.FindAction("GameState/CancelAction");
+        builderSystemManager = BuilderSystemManager.Instance;        
     }
     protected override void Start()
     {
@@ -156,6 +155,9 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
         leftInteract = gameManager.GameActionMap.FindAction("LeftInteract");
         shiftedAction = gameManager.GameActionMap.FindAction("ShiftedAction");
         stopAction = gameManager.GameActionMap.FindAction("StopAction");
+
+        cancelAction = gameManager.GameStateMap.FindAction("CancelAction");
+        pauseAction = gameManager.GameStateMap.FindAction("Pause");
     }
     protected override void Update()
     {
@@ -180,7 +182,6 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
         gameManager.OnGameStateChange -= HandleAvailableActionGameState;
     }
     #endregion MONO
-
 
     public void ChangePlayerState(EPlayerState newState)
     {
@@ -256,6 +257,11 @@ public class PlayerInteraction : Singleton<PlayerInteraction>
         if (cancelAction.WasPressedThisFrame())
         {
             CancelPlayerAction();
+        }
+
+        if (pauseAction.WasPressedThisFrame())
+        {
+            gameManager.HandleGameState(EGameState.PAUSE);
         }
     }
 

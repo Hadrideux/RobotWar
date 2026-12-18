@@ -2,15 +2,22 @@ using UnityEngine;
 
 public class UnitDragComponent : MonoBehaviour
 {
+    #region ATTRIBUTS
+    [Header("Manager")]
     [SerializeField] private PlayerInteraction playerInteraction = null;
-    [SerializeField] private Canvas canvas = null;
     [SerializeField] private SelectableManager selectionManager = null;
 
+    [Space(5), Header("Box Selection")]
+    [SerializeField] private Canvas canvas = null;
     [SerializeField] private RectTransform boxVisual = null;
-
     [SerializeField] private Rect selectionBox = new Rect();
     [SerializeField] private Vector2 startPosition = Vector2.zero;
     [SerializeField] private Vector2 endPosition = Vector2.zero;
+    
+
+    #endregion ATTRIBUTS
+
+
 
     #region METHODE
     #region MONO

@@ -69,12 +69,12 @@ public class MainMenuHUDController : MonoBehaviour
 
     private void OnStartclicked()
     {
-        gameManager.OnGameState(EGameState.PLAY);
+        gameManager.HandleGameState(EGameState.PLAY);
     }
 
     private void OnQuitClicked()
     {
-        gameManager.OnGameState(EGameState.QUIT);
+        gameManager.HandleGameState(EGameState.QUIT);
     }
     #endregion METHDOS
 

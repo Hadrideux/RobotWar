@@ -1,3 +1,4 @@
+using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,7 @@ public class ScanningComponent : MonoBehaviour
     [SerializeField] private AUnitClass unit = null;
     [SerializeField] private LayerMask layerMask = 0;
 
-    [SerializeReference] private List<ITargetableObject> targetedObject = new List<ITargetableObject>();
+    [ShowInInspector] private List<ITargetableObject> targetedObject = new List<ITargetableObject>();
 
     [Header("Unit Debug")]
     [SerializeField] protected bool isPeacfully = false;

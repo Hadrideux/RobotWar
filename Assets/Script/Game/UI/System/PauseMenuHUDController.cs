@@ -71,13 +71,13 @@ public class PauseMenuHUDController : MonoBehaviour
     private void OnStartclicked()
     {
         Debug.Log("Start");
-        gameManager.OnGameState(EGameState.PLAY);
+        gameManager.HandleGameState(EGameState.PLAY);
     }
 
     private void OnQuitClicked()
     {
         Debug.Log("Quit");
-        gameManager.OnGameState(EGameState.QUIT);
+        gameManager.HandleGameState(EGameState.QUIT);
     }
 
     #endregion METHODS

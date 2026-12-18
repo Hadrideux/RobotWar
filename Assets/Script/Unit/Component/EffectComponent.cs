@@ -7,10 +7,11 @@ public class EffectComponent : MonoBehaviour
     #region ATTRIBUTS
     [SerializeField] private AUnitClass unit = null;
 
+    [Header("Effect Icon")]
+    [SerializeField] private NetworkEffectData currentEffect = null;
     [SerializeField] private Image imageEffect = null;
-    [SerializeField] private GameObject panelEffect = null;
 
-    [SerializeField] private Coroutine currentEffect = null;
+    [SerializeField] private Coroutine coroutineEffect = null;
     #endregion
 
     #region PROPERTIES
@@ -18,12 +19,19 @@ public class EffectComponent : MonoBehaviour
 
     #region METHODE
     #region MONO
+    void Awake()
+    {
+        HideEffect();
+    }
     #endregion MONO
-
     public void ApplyIAEffect(NetworkEffectData effect)
     {
-        if (currentEffect == null)
-            currentEffect = StartCoroutine(ApplyTemporaryEffect(effect));
+        if (coroutineEffect == null)
+        {
+            coroutineEffect = StartCoroutine(ApplyTemporaryEffect(effect));
+            currentEffect = effect;
+        }
+
     }
 
     private IEnumerator ApplyTemporaryEffect(NetworkEffectData effect)
@@ -32,22 +40,22 @@ public class EffectComponent : MonoBehaviour
         ModifyStat(effect.StatAffected, effect.StatModifier);
 
         //Affichage de l'UI de l'effet en cours sur l'unité
-        imageEffect.sprite = effect.ImageEffect;
-        panelEffect.SetActive(true);
+        ShowEffect(effect);        
 
         if (effect.EffectDuration > 0)
         {
             yield return new WaitForSeconds(effect.EffectDuration);
             ModifyStat(effect.StatAffected, 1);  //Annule l'effet
 
-            imageEffect.sprite = effect.ImageEffect;
-            panelEffect.SetActive(false);
-            currentEffect = null;
+            HideEffect();
         }
     }
 
     public bool IsEligibleFor(EStatEffectedType effectType)
     {
+        if (coroutineEffect != null)
+            return false;
+
         switch (effectType)
         {
             case EStatEffectedType.SPEED:
@@ -70,6 +78,20 @@ public class EffectComponent : MonoBehaviour
         }
     }
 
+    public void ShowEffect(NetworkEffectData effect)
+    {
+        imageEffect.sprite = effect.ImageEffect;
+        imageEffect.enabled = true;
+    }
+
+    public void HideEffect()
+    {
+        imageEffect.sprite = null;
+        imageEffect.enabled = false;
+
+        coroutineEffect = null;
+        currentEffect = null;
+    }
     #endregion METHODE
 
 
