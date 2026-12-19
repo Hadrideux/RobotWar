@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7414091362396204302}
   - component: {fileID: 1378117350310566242}
+  - component: {fileID: -6660074350900452834}
   - component: {fileID: 8018100779503710612}
   m_Layer: 8
   m_Name: Warehouse
@@ -47,21 +48,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 178d7813e94f5ac48b83f15a7d2d0cc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Warehouse
+  selectionObject: {fileID: 6380438105079026390}
+  isInvulnerable: 0
+  isTargetable: 1
   requisitionFaction:
     requisitionStock: 0
   gameManager: {fileID: 0}
   placeableComponent: {fileID: 8018100779503710612}
-  selectionObject: {fileID: 6380438105079026390}
+  healthComponent: {fileID: -6660074350900452834}
   buildData: {fileID: 11400000, guid: 1f3ad12450ce46c4a92180a0b3e7cc0c, type: 2}
-  currentDurability: 0
-  currentArmor: 0
-  isInvulnerable: 0
-  isTargetable: 1
   buildType: 3
   buildFaction: 1
   builderManager: {fileID: 0}
   registeredTower: {fileID: 0}
   requisitionBonus: 5
+--- !u!114 &-6660074350900452834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2492073201315819740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78071f0115a2824fa9302d1c0065aa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponnent
+  healthBar: {fileID: 0}
+  healthText: {fileID: 0}
+  maxHealth: 100
+  currentHealth: 0
+  maxArmor: 100
+  currentArmor: 0
 --- !u!114 &8018100779503710612
 MonoBehaviour:
   m_ObjectHideFlags: 0

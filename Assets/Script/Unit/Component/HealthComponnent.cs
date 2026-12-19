@@ -35,17 +35,20 @@ public class HealthComponnent : MonoBehaviour
     #region MONO
     #endregion MONO
 
-    public void InitCompo(UnitData data)
+    public void InitCompo(float health, int armor)
     {
-        maxHealth = data.MaxHealth;
+        maxHealth = health;
         CurrentHealth = maxHealth;
         
-        maxArmor = data.Armor;
-        currentArmor = data.Armor;
+        maxArmor = armor;
+        currentArmor = maxArmor;
     }
 
     private void HealthUpdate()
     {
+        if (healthBar == null || healthText == null)
+            return;
+
         healthText.text = currentHealth.ToString("0");
         healthBar.fillAmount = currentHealth / maxHealth;
     }

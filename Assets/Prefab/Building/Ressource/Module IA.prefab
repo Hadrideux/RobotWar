@@ -988,7 +988,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1819
+  m_VersionIndex: 1822
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1089,6 +1089,7 @@ GameObject:
   - component: {fileID: 3949569041400609448}
   - component: {fileID: 6709999337331185399}
   - component: {fileID: 1917079753587842855}
+  - component: {fileID: 3361538448225210622}
   - component: {fileID: 4402014342734866932}
   m_Layer: 8
   m_Name: Module IA
@@ -1163,20 +1164,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9f0f6cebfc1c241b59d95871693a43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AModuleIA
+  selectionObject: {fileID: 4730283557811703793}
+  isInvulnerable: 0
+  isTargetable: 1
+  gameManager: {fileID: 0}
+  buildManager: {fileID: 0}
+  requisitionManager: {fileID: 0}
+  placeableComponent: {fileID: 4402014342734866932}
+  healthComponent: {fileID: 3361538448225210622}
+  buildData: {fileID: 11400000, guid: 1c9eb5de361e1e5408fb7826e77d2d01, type: 2}
   requisitionFaction:
     requisitionStock: 0
-  gameManager: {fileID: 0}
-  placeableComponent: {fileID: 4402014342734866932}
-  selectionObject: {fileID: 4730283557811703793}
-  buildData: {fileID: 11400000, guid: 1c9eb5de361e1e5408fb7826e77d2d01, type: 2}
-  currentDurability: 0
-  currentArmor: 0
-  isInvulnerable: 1
-  isTargetable: 1
   buildType: 3
-  buildFaction: 3
+  buildFaction: 1
   networkManager: {fileID: 0}
-  bonusMaxLoad: 5
+  bonusMaxLoad: 10
+--- !u!114 &3361538448225210622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8296739828509557223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78071f0115a2824fa9302d1c0065aa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponnent
+  healthBar: {fileID: 0}
+  healthText: {fileID: 0}
+  maxHealth: 100
+  currentHealth: 0
+  maxArmor: 100
+  currentArmor: 0
 --- !u!114 &4402014342734866932
 MonoBehaviour:
   m_ObjectHideFlags: 0

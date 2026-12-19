@@ -60,6 +60,7 @@ public class Assembly : ABuildClass
     #region ABSTRACT
     protected override void BuildDestroyed()
     {
+        Destroy(gameObject);
     }
     #endregion ABSTRACT
     private void TryStartProduction()

@@ -84,7 +84,7 @@ public class BuildingUIController : MonoBehaviour
         Assembly assembly = build as Assembly;
 
         buildControlUI.Q<Label>("BuildName").text = assembly.BuildData.BuildName;
-        buildControlUI.Q<Label>("BuildDurability").text = $"Durability : {assembly.CurrentDurability}";
+        buildControlUI.Q<Label>("BuildDurability").text = $"Durability : {assembly.HealthComponnent.CurrentHealth}";
         buildControlUI.Q<Label>("BuildArmor").text = $"Armor : {assembly.BuildData.Armor}";
 
         if (assembly.UnitAssembled != null)

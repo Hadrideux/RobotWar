@@ -25,9 +25,8 @@ public class GridSelectionUI : MonoBehaviour
     [SerializeField] private PlayerInteraction playerInteraction = null;
     [SerializeField] private BuilderSystemManager builderSystemManager = null;
 
-    [Space(5)]
+
     [SerializeField] private BuildingUIController buildingUIController = null;
-    [Space(5)]
     [SerializeField] private ABuildClass[] prefabArray = null;
     [Space(5)]
     [Header("HUD")]
@@ -56,8 +55,8 @@ public class GridSelectionUI : MonoBehaviour
         previousButton = HUDInterface.rootVisualElement.Q<Button>("PreviousPage");
         nextButton = HUDInterface.rootVisualElement.Q<Button>("NextPage");
 
-        //previousButton.clicked += ShowPreviousPage;
-        //nextButton.clicked += ShowNextPage;
+        previousButton.clicked += ShowPreviousPage;
+        nextButton.clicked += ShowNextPage;
 
         ShowBuildings();
     }
@@ -75,8 +74,8 @@ public class GridSelectionUI : MonoBehaviour
 
     private void OnDisable()
     {
-        //previousButton.clicked -= ShowPreviousPage;
-        //nextButton.clicked -= ShowNextPage;
+        previousButton.clicked -= ShowPreviousPage;
+        nextButton.clicked -= ShowNextPage;
     }
 
     private void OnDestroy()
@@ -132,14 +131,12 @@ public class GridSelectionUI : MonoBehaviour
             else
                 AddEmptySlot();
         }
-        /*
-                previousButton.SetEnabled(currentPage > 0);
-                nextButton.SetEnabled(currentPage < PageCount - 1);
-                pageIndex.text = $"{currentPage + 1}/{PageCount}";
+        previousButton.SetEnabled(currentPage > 0);
+        nextButton.SetEnabled(currentPage < PageCount - 1);
+        pageIndex.text = $"{currentPage + 1}/{PageCount}";
 
-                // Pas de navigation s'il n'y a qu'une page
-                pageNav.style.display = PageCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
-                */
+        // Pas de navigation s'il n'y a qu'une page
+        //pageNav.style.display = PageCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
     }
     private void ShowPreviousPage() => ShowPage(currentPage - 1);
     private void ShowNextPage() => ShowPage(currentPage + 1);

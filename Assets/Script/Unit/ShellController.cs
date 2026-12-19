@@ -23,6 +23,7 @@ public class ShellController : MonoBehaviour
     }
     #endregion PROPERTIES
 
+    #region METHODS
     #region MONO
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,34 +40,20 @@ public class ShellController : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         ITargetableObject target = other.GetComponentInParent<ITargetableObject>();
+        IDamageable damageable = other.GetComponentInParent<IDamageable>();
 
         if (target != null)
         {
             if (target.FactionObject == shellFaction)
-            {
                 return;
-            }
 
-            if (target as AUnitClass)
-            {
-                AUnitClass unit = target as AUnitClass;
-
-                unit.TakeDamage(ammoData);
-                Destroy(gameObject);
-            }
-            else if (target as ABuildClass)
-            {
-                ABuildClass build = target as ABuildClass;
-
-                build.TakeDamage(ammoData);
-                Destroy(gameObject);
-            }
+            damageable.TakeDamage(ammoData);
+            Destroy(gameObject);
         }
     }
 
     #endregion MONO
-
-    #region METHODE
+    
     private void Moving()
     {
         rb.linearVelocity = shellDir * ammoData.Speed;
@@ -78,6 +65,5 @@ public class ShellController : MonoBehaviour
         transform.LookAt(direction);
     }
 
-    #endregion METHODE
+    #endregion METHODS
 }
-//

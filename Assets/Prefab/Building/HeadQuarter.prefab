@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8043966147541910136}
   - component: {fileID: 6367674298669894081}
   - component: {fileID: 7610851604268560764}
+  - component: {fileID: 4897895927879645737}
   - component: {fileID: 7701447213203341683}
   m_Layer: 11
   m_Name: HeadQuarter
@@ -148,14 +149,31 @@ MonoBehaviour:
     requisitionStock: 0
   gameManager: {fileID: 0}
   placeableComponent: {fileID: 7701447213203341683}
+  healthComponent: {fileID: 4897895927879645737}
   selectionObject: {fileID: 3260037675789912567}
   buildData: {fileID: 11400000, guid: 551856e3b868e6c47b54caa0bf2ad147, type: 2}
-  currentDurability: 0
-  currentArmor: 0
   isInvulnerable: 1
   isTargetable: 1
   buildType: 1
   buildFaction: 3
+--- !u!114 &4897895927879645737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890800422485861574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78071f0115a2824fa9302d1c0065aa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponnent
+  healthBar: {fileID: 0}
+  healthText: {fileID: 0}
+  maxHealth: 100
+  currentHealth: 0
+  maxArmor: 100
+  currentArmor: 0
 --- !u!114 &7701447213203341683
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,24 +1,27 @@
 using UnityEngine;
 
-public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObject
+public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObject, IDamageable
 {
     #region ATTRIBUTS
+    [SerializeField] protected GameObject selectionObject = null;
+
+    [Space(5), Header("Debug")]
+    [SerializeField] protected bool isInvulnerable = false;
+    [SerializeField] protected bool isTargetable = true;
+
     [Header("Manager")]
-    [SerializeField] protected RequisitionData requisitionFaction = null;
     [SerializeField] protected GameManager gameManager = null;
+    [SerializeField] protected BuildManager buildManager = null;
+    [SerializeField] protected RequisitionManager requisitionManager = null;
 
     [Header("Component")]
     [SerializeField] protected PlaceableObjectComponent placeableComponent = null;
+    [SerializeField] protected HealthComponnent healthComponent = null;
 
-    [SerializeField] protected GameObject selectionObject = null;
 
     [Header("Statistique")]
     [SerializeField] protected BuildData buildData = null;
-
-    [SerializeField] protected float currentDurability = 0;
-    [SerializeField] protected int currentArmor = 0;
-    [SerializeField] protected bool isInvulnerable = false;
-    [SerializeField] protected bool isTargetable = true;
+    [SerializeField] protected RequisitionData requisitionFaction = null;
 
     [Header("Buildding Type")]
     [SerializeField] protected EBuildType buildType = EBuildType.NONE;
@@ -36,6 +39,12 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     public EFactionType SelectionFaction => buildFaction;
 
     public bool IsTargetable => isTargetable;
+    public EFactionType FactionObject
+    {
+        get => buildFaction;
+        set => buildFaction = value;
+    }
+    public GameObject TargetObject => gameObject;
 
     #endregion INTERFACE
 
@@ -44,17 +53,7 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
 
     public BuildData BuildData => buildData;
     public PlaceableObjectComponent PlaceableComponent => placeableComponent;
-    public float CurrentDurability => currentDurability;
-
-    public EFactionType FactionObject
-    {
-        get => buildFaction;
-        set => buildFaction = value;
-    }
-
-    public GameObject TargetObject => gameObject;
-
-
+    public HealthComponnent HealthComponnent => healthComponent;
     #endregion PROPERTY
 
     #region METHODE
@@ -66,16 +65,20 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     #endregion DEBUG
     #region MONO
 
+    protected virtual void Awake()
+    {
+        healthComponent.InitCompo(buildData.MaxDurability, buildData.Armor);
+
+        buildType = buildData.BuildType;
+    }
     // Start is called before the first frame update
     protected virtual void Start()
     {
-        requisitionFaction = RequisitionManager.Instance.GetRequisitionData(buildFaction);
+        requisitionManager = RequisitionManager.Instance;
         gameManager = GameManager.Instance;
+        buildManager = BuildManager.Instance;
 
-        currentDurability = buildData.MaxDurability;
-        currentArmor = buildData.Armor;
-
-        buildType = buildData.BuildType;
+        requisitionFaction = requisitionManager.GetRequisitionData(buildFaction);
     }
 
 
@@ -95,12 +98,21 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
     }
     #endregion
 
-    public void TakeDamage(AmmoData hitData)
+    public void TakeDamage(AmmoData data)
     {
-        switch (hitData.AmmoType)
+        if (isInvulnerable)
+            return;
+
+        switch (data.AmmoType)
         {
             case (EAmmoType.PHYSIQUE):
-                DurabilityUpdate(hitData.Damage);
+                healthComponent.CurrentHealth -= data.Damage;
+
+                if (healthComponent.CurrentHealth <= 0)
+                {
+                    BuildDestroyed();
+                    return;
+                }
 
                 break;
 
@@ -108,23 +120,8 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
                 break;
         }
 
-        BuildManager.Instance.BuildignAttacked(this);
-    }
-
-    protected void DurabilityUpdate(float damage)
-    {
-        if (isInvulnerable)
-            return;
-
-        currentDurability -= Mathf.Clamp(damage, 0, buildData.MaxDurability);
-
-        if (currentDurability <= 0)
-        {
-            BuildDestroyed();
-        }
+        buildManager.BuildignAttacked(this);
     }
 
     #endregion METHODE
-
-
 }

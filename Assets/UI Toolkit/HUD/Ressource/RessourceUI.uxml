@@ -4,6 +4,8 @@
             <ui:Image source="project://database/Assets/Asset/Icon/A%20lot%20of%20useful%20icons_03/png/icon_white/88.png?fileID=2800000&amp;guid=a8a82349c75c06144ac35098e7de4f36&amp;type=3#88" name="NetworkIcon" picking-mode="Ignore"/>
             <RadialProgress track-color="rgb(255, 255, 255)" progress="0.5" name="NetworkLoad" picking-mode="Ignore" style="height: 75px; width: 75px; align-items: center; align-self: center; align-content: center; justify-content: center;">
                 <ui:Label text="0" name="NetworkPercent" picking-mode="Ignore" style="color: rgb(255, 255, 255);"/>
+                <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=4456449167576933126&amp;guid=acba1faeea1aa6542a013faf41b590b7&amp;type=3#console.erroricon" name="NetworkDanger" picking-mode="Ignore" style="width: 32px; height: 32px; position: absolute; top: auto; left: auto; right: 0; bottom: 0;"/>
+                <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=8228938214290033325&amp;guid=acba1faeea1aa6542a013faf41b590b7&amp;type=3#console.warnicon" name="NetworkWarning" picking-mode="Ignore" style="width: 32px; height: 32px; position: absolute; top: auto; left: auto; right: 0; bottom: 0;"/>
             </RadialProgress>
         </ui:VisualElement>
         <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; background-color: rgb(14, 121, 236);"/>
@@ -12,6 +14,4 @@
             <ui:Label text="0" name="RequisitionQuantity" picking-mode="Ignore" style="color: rgb(238, 224, 224); -unity-text-align: middle-center;"/>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=4456449167576933126&amp;guid=acba1faeea1aa6542a013faf41b590b7&amp;type=3#console.erroricon" name="NetworkDanger" picking-mode="Ignore" style="width: 32px; height: 32px; position: absolute; top: 48px; left: 168px;"/>
-    <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=8228938214290033325&amp;guid=acba1faeea1aa6542a013faf41b590b7&amp;type=3#console.warnicon" name="NetworkWarning" picking-mode="Ignore" style="width: 32px; height: 32px; position: absolute; top: 48px; left: 168px;"/>
 </ui:UXML>

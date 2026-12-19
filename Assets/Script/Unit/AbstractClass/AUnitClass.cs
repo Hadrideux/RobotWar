@@ -1,19 +1,21 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, ITargetableObject
+public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, ITargetableObject, IDamageable
 {
     #region ATTRIBUTS
     [SerializeField] protected EFactionType unitFaction = EFactionType.NONE;
     [SerializeField] protected NavMeshAgent navMeshAgent = null;
     [SerializeField] protected GameObject selectionObject = null;
 
+    [Space(5), Header("Unit Debug")]
+    [SerializeField] protected bool isFreezeUnit = false;
+
     [Space(5), Header("Manager")]
     [SerializeField] protected UnitManager unitManager = null;
 
     [Space(5), Header("Statistique")]
     [SerializeField] protected UnitData unitData = null;
-    [SerializeField] protected int currentArmor = 0;
     [SerializeField] protected float currentSpeed = 0;
 
     [Space(5), Header("Component")]
@@ -25,9 +27,6 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     [Space(5), Header("Order Data")]
     [SerializeReference] protected OrderData currentOrder = null;
     [SerializeReference] protected AUnitState currentState = null;
-
-    [Space(5), Header("Unit Debug")]
-    [SerializeField] protected bool isFreezeUnit = false;
     #endregion ATTRIBUTS
 
     #region PROPERTIES
@@ -64,7 +63,7 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     void Awake()
     {
         InitUnit();
-        healthComponent.InitCompo(unitData);
+        healthComponent.InitCompo(unitData.MaxHealth, unitData.Armor);
     }
     void Start()
     {
@@ -127,10 +126,26 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
                 break;
         }
     }
+
+    public void TakeDamage(AmmoData data)
+    {
+        switch (data.AmmoType)
+        {
+            case (EAmmoType.PHYSIQUE):
+                healthComponent.CurrentHealth -= data.Damage;
+
+                if (healthComponent.CurrentHealth <= 0)
+                {
+                    UnitKilled();
+                }
+                break;
+
+            default:
+                break;
+        }
+    }
     #endregion
     #region ABSTRACT METHODE
-    //Gestion dégat reçu par l'unité
-    abstract public void TakeDamage(AmmoData hitData);
     #endregion ABSTRACT METHODE
 
     public void InitUnit()

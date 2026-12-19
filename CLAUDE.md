@@ -22,7 +22,8 @@ Prototype de RTS solo sous **Unity 6.4**, développé pour démontrer des compé
 - Stats vs State : `UnitData` (SO) / `AUnitClass` (runtime). `AUnitClass.UnitKilled()` retire l'unité de `UnitManager` (`UnitDestroyed`) puis fait `Destroy(gameObject)` ; tout autre `Destroy` d'une unité doit passer par lui. `OnDestroy()` ne garde que le nettoyage (désabonnements).
 - Destruction d'un bâtiment : chaque bâtiment décide dans son **`BuildDestroyed()`** (qui finit par `Destroy(gameObject)`) ; `ABuildClass.ForceDestroy()` l'appelle pour le debug. Jamais de logique de jeu (défaite, victoire) dans `OnDestroy()`.
 - Singletons (`Singleton<T>`) : `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy` sont `virtual` → l'enfant écrit `protected override` et appelle `base.X()`.
-- Scènes de test : `IATestScene` (aussi Build, Effect, Network, Unit). Outil éditeur `Tools/IA Debug`.
+- Unités : `AUnitClass` choisit et transmet (ordres, états, cible) ; ses composants font le travail. `HealthComponnent` (vie, armure, barre de vie), `TurretComponent` (visée, tir, recharge : la tourelle tire, l'unité choisit la cible), `EffectComponent` (effets réseau et leur icône), `ScanningComponent`. `AUnitClass.Awake` les initialise ; une donnée posée par le créateur (faction) est lue au moment de l'usage.
+- Scènes : le build lance `PersistentScene` (managers seuls), qui charge `GameScene` en additif. Scènes de test : `TestScene`, `UnitTestScene`. Outils éditeur `Tools/IA Debug` et `Tools/Player Debug Tool`.
 
 ## Autres sources
 

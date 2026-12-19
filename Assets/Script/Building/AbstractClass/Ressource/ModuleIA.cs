@@ -28,7 +28,7 @@ public class ModuleIA : ABuildClass
     #region ABSTRACT
     protected override void BuildDestroyed()
     {
-        NetworkManager.Instance.GetNetworkData(FactionObject).MaxLoad -= bonusMaxLoad;
+        networkManager.GetNetworkData(FactionObject).MaxLoad -= bonusMaxLoad;
 
         Destroy(gameObject);
     }

@@ -1,9 +1,13 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class HeadQuarter : ABuildClass
 {
     #region ATTRIBUTS
-
+    [Header("Manager")]
+    [SerializeField] private ObjectiveManager objectiveManager = null;
+    [SerializeField] private IAManager iaManager = null;
     #endregion ATTRIBUTS
 
     #region PROPERTY
@@ -17,6 +21,14 @@ public class HeadQuarter : ABuildClass
 
     #region METHODES
     #region MONO
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        objectiveManager = ObjectiveManager.Instance;
+        iaManager = IAManager.Instance;
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
@@ -24,7 +36,7 @@ public class HeadQuarter : ABuildClass
 
         if (FactionObject != EFactionType.IA)
         {
-            IAManager.Instance.PlayerHQ = this;
+            iaManager.PlayerHQ = this;
         }
     }
 
@@ -43,7 +55,7 @@ public class HeadQuarter : ABuildClass
     protected override void BuildDestroyed()
     {
         Debug.Log("Destroyed : " + this.name);
-        ObjectiveManager.Instance.HQDestroyed(buildFaction);
+        objectiveManager.HQDestroyed(buildFaction);
 
         Destroy(gameObject);
 
