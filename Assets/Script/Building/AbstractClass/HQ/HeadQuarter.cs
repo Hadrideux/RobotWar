@@ -21,34 +21,18 @@ public class HeadQuarter : ABuildClass
 
     #region METHODES
     #region MONO
-
-    protected override void Awake()
-    {
-        base.Awake();
-
-        objectiveManager = ObjectiveManager.Instance;
-        iaManager = IAManager.Instance;
-    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
         base.Start();
 
+        objectiveManager = ObjectiveManager.Instance;
+        iaManager = IAManager.Instance;
+
         if (FactionObject != EFactionType.IA)
         {
             iaManager.PlayerHQ = this;
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-    private void OnDestroy()
-    {
-
     }
     #endregion MONO
     #region ASBTRACT

@@ -15,27 +15,38 @@ public class BuildingUIController : MonoBehaviour
     #endregion ATTRIBUTS
 
     #region MONO
+    private void Awake()
+    {
+        buildControlUI = HUDInterface.rootVisualElement.Q("BuildingControlUI");
+
+        CloseBuildingUI();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         selectableManager = SelectableManager.Instance;
 
+        buildControlUI.Q<Button>("CloseButton").clicked += selectableManager.DeselectAll;
+
         selectableManager.OnBuildingSelected += OpenBuildingUI;
         selectableManager.OnSelectionCleared += CloseBuildingUI;
-        selectableManager.OnUnitSelected += CloseBuildingUI;
-
-        buildControlUI = HUDInterface.rootVisualElement.Q("BuildingControlUI");
-        CloseBuildingUI();
+        selectableManager.OnUnitSelected += CloseBuildingUI;        
     }
 
     private void OnDestroy()
     {
+        buildControlUI.Q<Button>("CloseButton").clicked -= selectableManager.DeselectAll;
+
         selectableManager.OnBuildingSelected -= OpenBuildingUI;
         selectableManager.OnSelectionCleared -= CloseBuildingUI;
         selectableManager.OnUnitSelected -= CloseBuildingUI;
+
+
     }
     private void OnApplicationQuit()
     {
+        buildControlUI.Q<Button>("CloseButton").clicked -= selectableManager.DeselectAll;
+
         selectableManager.OnBuildingSelected -= OpenBuildingUI;
         selectableManager.OnSelectionCleared -= CloseBuildingUI;
         selectableManager.OnUnitSelected -= CloseBuildingUI;
@@ -84,20 +95,16 @@ public class BuildingUIController : MonoBehaviour
         Assembly assembly = build as Assembly;
 
         buildControlUI.Q<Label>("BuildName").text = assembly.BuildData.BuildName;
-        buildControlUI.Q<Label>("BuildDurability").text = $"Durability : {assembly.HealthComponnent.CurrentHealth}";
-        buildControlUI.Q<Label>("BuildArmor").text = $"Armor : {assembly.BuildData.Armor}";
 
         if (assembly.UnitAssembled != null)
         {
             buildControlUI.Q<Image>("UnitProduct").sprite = assembly.UnitAssembled.UnitData.UnitIcon;
-            buildControlUI.Q<Label>("ProductTime").text = $"Duration : {assembly.UnitAssembled.UnitData.ProductionTime.ToString()}";
-            buildControlUI.Q<Label>("ProductCost").text = $"Cost : {assembly.UnitAssembled.UnitData.RequisitionCost.ToString()}";
         }
         else
         {
             buildControlUI.Q<Image>("UnitProduct").sprite = null;
-            buildControlUI.Q<Label>("ProductTime").text = "Duration :";
-            buildControlUI.Q<Label>("ProductCost").text = "Cost :";
+            buildControlUI.Q<Label>("ProductTime").text = "Duration : 0";
+            buildControlUI.Q<Label>("ProductCost").text = "Cost : 0";
         }
         //root.Q<ProgressBar>("TimeRemaining");
     }

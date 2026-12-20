@@ -2,6 +2,7 @@ using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class SelectableManager : Singleton<SelectableManager>
 {
@@ -103,6 +104,7 @@ public class SelectableManager : Singleton<SelectableManager>
             }
             else if (isShifted && (selectableObj.Count == 0 || target.SelectableType == selectableObj[0].SelectableType))
             {
+
                 ShiftClickSelect(target);
             }
             else
@@ -128,6 +130,12 @@ public class SelectableManager : Singleton<SelectableManager>
 
     public void DargSelect(ISelectable selectionToAdd)
     {
+        if (selectableObj.Count > 0 && selectionToAdd.SelectableType != selectableObj[0].SelectableType)
+        {
+            DeselectAll();
+            SwitchSelectableObjList(selectionToAdd);
+        }
+
         if (!selectableObj.Contains(selectionToAdd))
         {
             SwitchSelectableObjList(selectionToAdd);

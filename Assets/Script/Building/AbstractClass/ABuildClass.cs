@@ -45,10 +45,9 @@ public abstract class ABuildClass : MonoBehaviour, ISelectable, ITargetableObjec
         set => buildFaction = value;
     }
     public GameObject TargetObject => gameObject;
-
+    public ESelectableType SelectableType => ESelectableType.BUILDING;
     #endregion INTERFACE
 
-    public ESelectableType SelectableType => ESelectableType.BUILDING;
     public EBuildType BuildType => buildType;
 
     public BuildData BuildData => buildData;

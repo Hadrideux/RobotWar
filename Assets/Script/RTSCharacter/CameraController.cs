@@ -24,12 +24,9 @@ public class CameraController : MonoBehaviour
 
     #region METHODS
     #region MONO
-    void Awake()
-    {
-        gameManager = GameManager.Instance;
-    }
     void Start()
     {
+        gameManager = GameManager.Instance;
 
         moveCamera = gameManager.CameraActionMap.FindAction("Move");
         zoomCamera = gameManager.CameraActionMap.FindAction("Zoom");

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public interface Interface1
+public interface IDamageable
 {
     public void TakeDamage(AmmoData data);
 }

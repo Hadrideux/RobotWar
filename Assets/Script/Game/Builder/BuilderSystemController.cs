@@ -7,6 +7,7 @@ public class BuilderSystemController : MonoBehaviour
     [Header("Manager")]
     [SerializeField] private PlayerInteraction playerInteraction = null;
     [SerializeField] private BuilderSystemManager builderManager = null;
+    [SerializeField] private RequisitionManager requisitionManager= null;
 
     [Header("Prafeb Build")]
     [SerializeField] private GameObject ghostObjecttToPlace = null;
@@ -25,6 +26,7 @@ public class BuilderSystemController : MonoBehaviour
     {
         playerInteraction = PlayerInteraction.Instance;
         builderManager = BuilderSystemManager.Instance;
+        requisitionManager = RequisitionManager.Instance;
 
         builderManager.OnBuildSelected += InitializeWithObject;
         playerInteraction.OnConfirmPlacement += PlaceBuilding;
@@ -52,7 +54,7 @@ public class BuilderSystemController : MonoBehaviour
         {
             // Draw a sphere where the OverlapBox is (positioned where your GameObject is as well as a size)
             BoxCollider prefabColldier = objectToPlace.PlaceableComponent.BoxCollider;
-            Gizmos.DrawWireCube(ghostObjecttToPlace.transform.TransformPoint(prefabColldier.center), prefabColldier.size / 2 - Vector3.one * 0.05f);
+            Gizmos.DrawWireCube(ghostObjecttToPlace.transform.TransformPoint(prefabColldier.center), prefabColldier.size);
         }
     }
     #endregion
@@ -66,7 +68,7 @@ public class BuilderSystemController : MonoBehaviour
 
         RaycastHit hit = playerInteraction.GetMouseWorlPosition(builderManager.PlacementMask);
 
-        if (hit.collider == null) return;
+        if (hit.collider == null) hit = new RaycastHit();
 
         ghostObjecttToPlace = Instantiate(prefab.BuildData.GhostPrefab, hit.point, Quaternion.identity);
         objectToPlace = prefab;
@@ -82,9 +84,9 @@ public class BuilderSystemController : MonoBehaviour
         {
             ABuildClass obj = Instantiate(objectToPlace, ghostObjecttToPlace.transform.position, ghostObjecttToPlace.transform.rotation);
             obj.ObjectFaction = EFactionType.ALLY;
+            requisitionManager.GetRequisitionData(EFactionType.ALLY).RequisitionStock -= obj.BuildData.BuildingCost;
 
             objectToPlace = null;
-
             Destroy(ghostObjecttToPlace.gameObject);
             ghostObjecttToPlace = null;
 
@@ -95,9 +97,15 @@ public class BuilderSystemController : MonoBehaviour
     {
         Transform pos = placeableObject.transform;
         BoxCollider prefabColldier = objectToPlace.PlaceableComponent.BoxCollider;
+        
+        Vector3 halfExtents = prefabColldier.size / 2 - Vector3.one * 0.05f;
+        Vector3 center = pos.TransformPoint(prefabColldier.center);
         LayerMask obstacle = builderManager.ObstacelMask;
 
-        return !Physics.CheckBox(pos.TransformPoint(prefabColldier.center), prefabColldier.size / 2 - Vector3.one * 0.05f, pos.rotation, obstacle, QueryTriggerInteraction.Ignore);
+        bool placeFree = !Physics.CheckBox(center, halfExtents, pos.rotation, obstacle, QueryTriggerInteraction.Ignore);        
+        bool enoughRequisition = requisitionManager.GetRequisitionData(EFactionType.ALLY).RequisitionStock >= objectToPlace.BuildData.BuildingCost;
+        
+        return placeFree && enoughRequisition;
     }
     public void CancelBuilding()
     {

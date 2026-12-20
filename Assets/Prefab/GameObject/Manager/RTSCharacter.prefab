@@ -141,8 +141,8 @@ MonoBehaviour:
   gameManager: {fileID: 0}
   speedMovement: 100
   speedRotation: 125
-  zoomSpeed: 100
-  maxHeight: 15
+  zoomSpeed: 2.5
+  maxHeight: 30
   minHeight: 5
 --- !u!114 &5471424452030018049
 MonoBehaviour:

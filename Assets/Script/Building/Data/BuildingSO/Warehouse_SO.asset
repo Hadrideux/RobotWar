@@ -21,4 +21,4 @@ MonoBehaviour:
   buildZoneRadius: 0
   requiresTowerZone: 1
   buildingTime: 0
-  buildCost: 0
+  buildCost: 20

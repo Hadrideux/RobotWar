@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7414091362396204302}
+  - component: {fileID: 1574619480419137983}
+  - component: {fileID: 359774501450060158}
   - component: {fileID: 1378117350310566242}
   - component: {fileID: -6660074350900452834}
   - component: {fileID: 8018100779503710612}
@@ -36,6 +38,43 @@ Transform:
   - {fileID: 5507753478573382754}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1574619480419137983
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2492073201315819740}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.5, y: 1.25, z: 5}
+  m_Center: {x: 0, y: 0.75, z: 0}
+--- !u!208 &359774501450060158
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2492073201315819740}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.25, y: 0.625, z: 2.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.75, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!114 &1378117350310566242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51,12 +90,14 @@ MonoBehaviour:
   selectionObject: {fileID: 6380438105079026390}
   isInvulnerable: 0
   isTargetable: 1
-  requisitionFaction:
-    requisitionStock: 0
   gameManager: {fileID: 0}
+  buildManager: {fileID: 0}
+  requisitionManager: {fileID: 0}
   placeableComponent: {fileID: 8018100779503710612}
   healthComponent: {fileID: -6660074350900452834}
   buildData: {fileID: 11400000, guid: 1f3ad12450ce46c4a92180a0b3e7cc0c, type: 2}
+  requisitionFaction:
+    requisitionStock: 0
   buildType: 3
   buildFaction: 1
   builderManager: {fileID: 0}
@@ -92,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 504cfa8a0626c0e478cb34dc2aa083a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
-  boxCollider: {fileID: 529731593927299422}
+  boxCollider: {fileID: 1574619480419137983}
 --- !u!1 &5863152853060025203
 GameObject:
   m_ObjectHideFlags: 0
@@ -106,7 +147,6 @@ GameObject:
   - component: {fileID: 8471430036130757011}
   - component: {fileID: 3866310710126044792}
   - component: {fileID: 5025380567206604101}
-  - component: {fileID: 529731593927299422}
   - component: {fileID: 9146747940534565829}
   m_Layer: 8
   m_Name: Cube
@@ -342,7 +382,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 4434
+  m_VersionIndex: 4440
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -428,27 +468,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5863152853060025203}
   m_Mesh: {fileID: 0}
---- !u!65 &529731593927299422
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5863152853060025203}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.51, y: 1.251, z: 5.1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!208 &9146747940534565829
 NavMeshObstacle:
   m_ObjectHideFlags: 0

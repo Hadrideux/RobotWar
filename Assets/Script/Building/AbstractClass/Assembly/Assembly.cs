@@ -2,14 +2,20 @@
 public class Assembly : ABuildClass
 {
     #region ATTRIBUTS
+    [Header("Debug")]
+    [SerializeField] protected bool isProductionEnabled = false;
 
+    [Space(5), Header("Component")]
+    [SerializeField] private ProductionComponent productionComponent = null;
+
+    [Space(5), Header("Unit Production")]
     [SerializeField] protected AUnitClass unitAssembled = null;
+    [Space(2)]
     [SerializeField] protected AUnitClass[] unitProductibleList = null;
 
-    [SerializeField] protected float productionTime = 0f;
-
-    [SerializeField] protected bool isProductionEnabled = false;
+    [Space(5), Header("Production Status")]
     [SerializeField] protected bool isProductionStart = false;
+    [SerializeField] protected float productionTime = 0f; 
 
     [SerializeField] protected Transform spawner = null;
     [SerializeField] protected Transform unitContainer = null;
@@ -19,7 +25,11 @@ public class Assembly : ABuildClass
     public AUnitClass UnitAssembled
     {
         get => unitAssembled;
-        set => unitAssembled = value;
+        set
+        {
+            unitAssembled = value;
+            productionComponent.InitCompo(value.UnitData.ProductionTime);
+        }
     }
 
     public AUnitClass[] UnitProductibleList => unitProductibleList;
@@ -43,14 +53,14 @@ public class Assembly : ABuildClass
             {
                 if (productionTime >= UnitAssembled.UnitData.ProductionTime)
                 {
-                    productionTime = 0;
+                    productionComponent.ProductionUpdate(productionTime = 0);                    
                     isProductionStart = false;
 
                     SpawnUnitProduction(unitAssembled);
                 }
                 else
                 {
-                    productionTime += Time.deltaTime;
+                    productionComponent.ProductionUpdate(productionTime += Time.deltaTime);
                 }
             }
         }

@@ -153,11 +153,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6701191765124576068}
+  - component: {fileID: 2473650571436276510}
   - component: {fileID: 1138079374594126567}
   - component: {fileID: 7017607514082920913}
   - component: {fileID: -4539227533672382718}
   - component: {fileID: 7853914075954373481}
-  - component: {fileID: 2473650571436276510}
   m_Layer: 10
   m_Name: Space Lift
   m_TagString: Untagged
@@ -183,6 +183,27 @@ Transform:
   - {fileID: 5649030378528110991}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2473650571436276510
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728682781132363172}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!208 &1138079374594126567
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -266,27 +287,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableObjectComponent
   boxCollider: {fileID: 2473650571436276510}
---- !u!65 &2473650571436276510
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6728682781132363172}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &6336003184415771632
 PrefabInstance:
   m_ObjectHideFlags: 0

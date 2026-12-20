@@ -16,10 +16,10 @@ MonoBehaviour:
   unitType: 2
   unitIcon: {fileID: 21300000, guid: 5e8e9c42202f0604d9fa59f2efc9c386, type: 3}
   maxHealth: 115
-  armor: 1
+  armor: 5
   maxSpeed: 5
   attackRange: 40
-  viewDistance: 20
-  productionTime: 5
+  viewDistance: 30
+  productionTime: 10
   requisitionCost: 10
   networkCost: 5
