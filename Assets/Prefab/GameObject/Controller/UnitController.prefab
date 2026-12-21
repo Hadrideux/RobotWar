@@ -51,6 +51,7 @@ MonoBehaviour:
   playerInteraction: {fileID: 0}
   selectionManager: {fileID: 0}
   groundMarker: {fileID: 8946908980917706627}
+  spacingUnit: 4
 --- !u!114 &163877438832396995
 MonoBehaviour:
   m_ObjectHideFlags: 0

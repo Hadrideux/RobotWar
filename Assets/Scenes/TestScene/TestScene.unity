@@ -11844,7 +11844,7 @@ PrefabInstance:
       objectReference: {fileID: 2094662495}
     - target: {fileID: 4077847766732099842, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_VersionIndex
-      value: 1797
+      value: 1803
       objectReference: {fileID: 0}
     - target: {fileID: 7157940501366938990, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_Mesh
@@ -11872,7 +11872,7 @@ PrefabInstance:
       objectReference: {fileID: 35697248}
     - target: {fileID: 8492937469200017096, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_VersionIndex
-      value: 1694
+      value: 1700
       objectReference: {fileID: 0}
     - target: {fileID: 8578265839380161648, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_AnchorMax.y
@@ -43906,7 +43906,7 @@ PrefabInstance:
       objectReference: {fileID: 648555786}
     - target: {fileID: 4077847766732099842, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_VersionIndex
-      value: 1803
+      value: 1809
       objectReference: {fileID: 0}
     - target: {fileID: 7157940501366938990, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_Mesh
@@ -43934,7 +43934,7 @@ PrefabInstance:
       objectReference: {fileID: 475379299}
     - target: {fileID: 8492937469200017096, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_VersionIndex
-      value: 1700
+      value: 1706
       objectReference: {fileID: 0}
     - target: {fileID: 8578265839380161648, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_AnchorMax.y
@@ -45099,7 +45099,7 @@ PrefabInstance:
       objectReference: {fileID: 1829213945}
     - target: {fileID: 4077847766732099842, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_VersionIndex
-      value: 1797
+      value: 1803
       objectReference: {fileID: 0}
     - target: {fileID: 7157940501366938990, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_Mesh
@@ -45127,7 +45127,7 @@ PrefabInstance:
       objectReference: {fileID: 869734017}
     - target: {fileID: 8492937469200017096, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_VersionIndex
-      value: 1694
+      value: 1700
       objectReference: {fileID: 0}
     - target: {fileID: 8578265839380161648, guid: 9057f96dec998ad44975611f85fee537, type: 3}
       propertyPath: m_AnchorMax.y
@@ -65393,6 +65393,22 @@ PrefabInstance:
     - target: {fileID: 4705097711315111255, guid: b7ecacf3497ffa74ba1491a7f216338b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7186065152474345421, guid: b7ecacf3497ffa74ba1491a7f216338b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7186065152474345421, guid: b7ecacf3497ffa74ba1491a7f216338b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7186065152474345421, guid: b7ecacf3497ffa74ba1491a7f216338b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7186065152474345421, guid: b7ecacf3497ffa74ba1491a7f216338b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

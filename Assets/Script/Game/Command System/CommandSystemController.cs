@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CommandSystemController : MonoBehaviour
@@ -9,6 +11,7 @@ public class CommandSystemController : MonoBehaviour
 
     [Space(5), Header("Marquer")]
     [SerializeField] private GameObject groundMarker = null;
+    [SerializeField] private float spacingUnit = 0;
     #endregion ATTRIBUTS
 
     #region METHODE
@@ -52,11 +55,14 @@ public class CommandSystemController : MonoBehaviour
             orderData = new OrderData(EOrderType.ATTACK, target);
             markerPos = target.TargetObject.transform.position;
         }
-        else
+        else 
         {
-            orderData = new OrderData(EOrderType.MOVETO, hit.point);
-            markerPos = hit.point;
-
+            if(PushMoveOrder(hit.point))
+            {
+                groundMarker.transform.position = hit.point;
+            }
+            
+            return;
         }
 
         if (PushOrder(orderData) && orderData.OrderType != EOrderType.STOP)
@@ -79,6 +85,35 @@ public class CommandSystemController : MonoBehaviour
             }
         }
         return received;
+    }
+
+    private bool PushMoveOrder(Vector3 destination)
+    {
+        List<IOrderReceiver> receiver = new List<IOrderReceiver>();
+
+        foreach (ISelectable obj in selectionManager.SelectableObj)
+        {
+            if (obj as IOrderReceiver != null)
+            {
+                receiver.Add(obj as IOrderReceiver);
+            }            
+        }
+
+        List<Vector3> unitPoint = Library.UnitRepartitionPoint(destination, receiver.Count, spacingUnit);
+
+        for (int i = 0; i < receiver.Count; i++)
+        {
+            if (i < unitPoint.Count)
+            {
+                receiver[i].ReceiveOrder(new OrderData(EOrderType.MOVETO, unitPoint[i]));
+            }
+            else
+            {
+                receiver[i].ReceiveOrder(new OrderData(EOrderType.MOVETO, destination));
+            }
+        }
+
+        return receiver.Count > 0;
     }
     #endregion
 

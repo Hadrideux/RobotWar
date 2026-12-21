@@ -540,7 +540,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 5
+  m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -563,9 +563,9 @@ MonoBehaviour:
   unitFaction: 1
   navMeshAgent: {fileID: -5891987566183585568}
   selectionObject: {fileID: 5048181015689725671}
+  isFreezeUnit: 0
   unitManager: {fileID: 0}
   unitData: {fileID: 11400000, guid: 345f455a280356946b0e9cad563d2500, type: 2}
-  currentArmor: 0
   currentSpeed: 0
   effectComponent: {fileID: 1372065401535349876}
   scanningComponent: {fileID: 1003550187004552700}
@@ -575,7 +575,6 @@ MonoBehaviour:
     rid: -2
   currentState:
     rid: -2
-  isFreezeUnit: 0
   references:
     version: 2
     RefIds:
@@ -625,10 +624,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c78071f0115a2824fa9302d1c0065aa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponnent
-  maxHealth: 100
-  currentHealth: 0
   healthBar: {fileID: 4213960008456344053}
   healthText: {fileID: 8317062093406627337}
+  maxHealth: 100
+  currentHealth: 0
   maxArmor: 100
   currentArmor: 0
 --- !u!114 &7033538675309301695
