@@ -1,5 +1,10 @@
 ﻿public class IdleState : AUnitState
 {
+    #region ATTRIBUTS
+    
+    #endregion ATTRIBUTS
+
+    #region METHODS
     public override void Enter(AUnitClass unit)
     {
         unit.NavMeshAgent.ResetPath();
@@ -16,4 +21,6 @@
     public override void Exit(AUnitClass unit)
     {
     }
+
+    #endregion METHODS
 }

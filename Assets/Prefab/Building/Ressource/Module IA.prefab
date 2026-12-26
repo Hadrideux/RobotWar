@@ -1178,7 +1178,7 @@ MonoBehaviour:
   buildType: 3
   buildFaction: 1
   networkManager: {fileID: 0}
-  bonusMaxLoad: 10
+  bonusMaxLoad: 20
 --- !u!114 &3361538448225210622
 MonoBehaviour:
   m_ObjectHideFlags: 0

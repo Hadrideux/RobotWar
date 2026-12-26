@@ -5,8 +5,10 @@ using UnityEngine;
 public class UnitManager : Singleton<UnitManager>
 {
     #region ATTRIBUTS
+    [Header("Manager")]
+    [SerializeField] private NetworkManager networkManager = null;
 
-    [Header("Active Unit")]
+    [Space(5), Header("Active Unit")]
     [SerializeField] private List<AUnitClass> playerActiveUnits = new List<AUnitClass>();
     [Space(2)]
     [SerializeField] private List<AUnitClass> iaActiveUnits = new List<AUnitClass>();
@@ -60,6 +62,12 @@ public class UnitManager : Singleton<UnitManager>
     #endregion EVENTS
 
     #region METHODES
+    protected override void Start()
+    {
+        base.Start();
+
+        networkManager = NetworkManager.Instance;
+    }
     public List<AUnitClass> GetElligibleUnits(EFactionType factionAffected, EStatEffectedType effectType)
     {
         List<AUnitClass> elligibleUnits = new List<AUnitClass>();

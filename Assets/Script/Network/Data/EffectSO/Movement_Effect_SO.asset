@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6830ae605ba03b543b2af9dee4517b88, type: 3}
   m_Name: Movement_Effect_SO
   m_EditorClassIdentifier: Assembly-CSharp::NetworkEffectData
-  effectName: Movement Effect
+  effectName: Slowdown Effect
   statAffected: 3
   categoryEffect: 2
   thresholdEffect: 0.75

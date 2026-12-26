@@ -46,9 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NetworkManager
   networkEffect:
   - {fileID: 11400000, guid: 0f2677b7a6cb45e47bdcb9fbc1b9f660, type: 2}
+  - {fileID: 11400000, guid: 16554d8fe07b0524fb060fa87a2a21ed, type: 2}
   playerNetwork:
     maxLoad: 100
     currentLoad: 0
   IANetwork:
     maxLoad: 100
     currentLoad: 0
+  procInterval: 0.25

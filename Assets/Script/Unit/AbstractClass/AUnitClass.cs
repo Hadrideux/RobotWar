@@ -27,6 +27,8 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     [Space(5), Header("Order Data")]
     [SerializeReference] protected OrderData currentOrder = null;
     [SerializeReference] protected AUnitState currentState = null;
+    [Space(2)]
+    [SerializeField] private GameObject firstScannedTarget = null;
     #endregion ATTRIBUTS
 
     #region PROPERTIES
@@ -161,8 +163,17 @@ public abstract class AUnitClass : MonoBehaviour, ISelectable, IOrderReceiver, I
     }
 
     public void TargetUnit(GameObject target)
-    {
+    {       
         turretComponent.AimAndFire(target);
+    }
+    public void TargetOnMove()
+    {
+        firstScannedTarget = scanningComponent.GetFirstTarget();
+
+        if (firstScannedTarget != null)
+        {
+            TargetUnit(firstScannedTarget);
+        }
     }
     
     public void ChangeState(AUnitState newState)

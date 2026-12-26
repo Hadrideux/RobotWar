@@ -12,10 +12,7 @@ public class ScanningComponent : MonoBehaviour
     [Header("Unit Debug")]
     [SerializeField] protected bool isPeacfully = false;
 
-    public List<ITargetableObject> TargetedObject
-    {
-        get => targetedObject;
-    }
+    public List<ITargetableObject> TargetedObject => targetedObject;
 
     #region METHODE
     #region MONO
@@ -90,5 +87,17 @@ public class ScanningComponent : MonoBehaviour
         }
     }
 
+    public GameObject GetFirstTarget()
+    {
+        for(int i = 0; i < targetedObject.Count; i++)
+        {
+            if(targetedObject[i] as MonoBehaviour != null)
+            {
+                return targetedObject[i].TargetObject;
+            }
+        }
+
+        return null;
+    }
     #endregion
 }

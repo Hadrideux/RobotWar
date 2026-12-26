@@ -93,9 +93,11 @@ public class CommandSystemController : MonoBehaviour
 
         foreach (ISelectable obj in selectionManager.SelectableObj)
         {
-            if (obj as IOrderReceiver != null)
+            IOrderReceiver listener = obj as IOrderReceiver;
+
+            if (listener != null)
             {
-                receiver.Add(obj as IOrderReceiver);
+                receiver.Add(listener);
             }            
         }
 

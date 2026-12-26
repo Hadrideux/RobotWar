@@ -3,6 +3,7 @@
 public class AttackState : AUnitState
 {
     [SerializeField] private GameObject currentTarget = null;
+    
 
     public AttackState(GameObject target)
     {
@@ -36,6 +37,8 @@ public class AttackState : AUnitState
             else
             {
                 unit.NavMeshAgent.SetDestination(currentTarget.transform.position);
+
+                unit.TargetOnMove();
             }
         }
     }

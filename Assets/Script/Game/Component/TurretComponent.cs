@@ -52,7 +52,7 @@ public class TurretComponent : MonoBehaviour
 
         turretBody.transform.rotation = Quaternion.RotateTowards(turretBody.transform.rotation, Quaternion.LookRotation(toTarget), 90 * Time.deltaTime);
 
-        if (angle <= 0.25 && reloading <= 0)
+        if (angle <= 1 && reloading <= 0)
         {
             Fire(target);
         }
