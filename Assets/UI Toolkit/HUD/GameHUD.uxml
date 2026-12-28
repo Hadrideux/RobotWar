@@ -1,8 +1,16 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="BuildingControlUI" src="project://database/Assets/UI%20Toolkit/HUD/Building%20UI/BuildingControlUI.uxml?fileID=9197481963319205126&amp;guid=85f0c0208effbbd4db068cf483650930&amp;type=3#BuildingControlUI"/>
+    <ui:Template name="BuildingControlUI" src="project://database/Assets/UI%20Toolkit/HUD/Building%20UI/AssemblyUI.uxml?fileID=9197481963319205126&amp;guid=85f0c0208effbbd4db068cf483650930&amp;type=3#AssemblyUI"/>
+    <ui:Template name="ModuleIAUI" src="project://database/Assets/UI%20Toolkit/HUD/Building%20UI/ModuleIAUI.uxml?fileID=9197481963319205126&amp;guid=115dc8dd313e5dd4d9c01aceafdcf964&amp;type=3#ModuleIAUI"/>
     <ui:Template name="PrefabGridListUI" src="project://database/Assets/UI%20Toolkit/HUD/SelectionGrid/PrefabGridListUI.uxml?fileID=9197481963319205126&amp;guid=f6bf71b081e32aa4cbc0eab28fe3bc20&amp;type=3#PrefabGridListUI"/>
+    <ui:Template name="QGUI" src="project://database/Assets/UI%20Toolkit/HUD/Building%20UI/QGUI.uxml?fileID=9197481963319205126&amp;guid=508f4dd5b60094d4284273898ad66350&amp;type=3#QGUI"/>
     <ui:Template name="RessourceUI" src="project://database/Assets/UI%20Toolkit/HUD/Ressource/RessourceUI.uxml?fileID=9197481963319205126&amp;guid=ee2c2fb63ac3dec4299a24877c46e39d&amp;type=3#RessourceUI"/>
-    <ui:Instance template="BuildingControlUI" name="BuildingControlUI" style="width: auto; height: auto; right: auto; position: absolute; top: 25%; left: auto; bottom: auto; align-self: center; aspect-ratio: 1.777778; align-content: center;"/>
+    <ui:Template name="WarehouseUI" src="project://database/Assets/UI%20Toolkit/HUD/Building%20UI/WarehouseUI.uxml?fileID=9197481963319205126&amp;guid=19fa758d4c58b1c4a9d41f92aa722355&amp;type=3#WarehouseUI"/>
+    <ui:VisualElement name="BuildUI" picking-mode="Ignore" style="flex-grow: 0; top: 25%; position: absolute; height: 260px; width: 420px; left: auto; right: auto; bottom: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; align-self: center; align-content: center;">
+        <ui:Instance template="BuildingControlUI" name="AssemblyUI" style="right: auto; position: absolute; top: auto; left: auto; bottom: auto; align-self: center; align-content: center; align-items: stretch;"/>
+        <ui:Instance template="ModuleIAUI" name="ModuleIAUI" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"/>
+        <ui:Instance template="QGUI" name="QGUI" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"/>
+        <ui:Instance template="WarehouseUI" name="WarehouseUI" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"/>
+    </ui:VisualElement>
     <ui:VisualElement name="GridBackground" style="flex-grow: 0; background-color: rgb(22, 182, 224); bottom: 0; left: 0; justify-content: flex-end; align-items: stretch; background-size: 100% 100%; width: 325px; position: absolute; height: 350px;">
         <ui:Instance template="PrefabGridListUI" name="PrefabGridList" style="bottom: 0; align-self: flex-start; left: auto; position: absolute; align-items: stretch; aspect-ratio: auto; flex-direction: column; width: 100%; height: 100%;"/>
     </ui:VisualElement>

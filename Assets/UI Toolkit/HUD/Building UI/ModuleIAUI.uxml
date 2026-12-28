@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="ControlPanel" style="flex-grow: 1; background-color: rgb(65, 117, 204);">
+        <ui:VisualElement name="Header" style="flex-grow: 1; align-items: center; justify-content: flex-start; flex-direction: row; -unity-text-align: middle-left;">
+            <ui:Label text="Label" name="BuildName" style="background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); flex-direction: column; justify-content: center; -unity-text-align: lower-center; height: 32px; margin-left: 0; padding-left: 0; padding-right: 0; margin-right: 0; width: 359px; right: 0; bottom: 0; left: 0; top: 0;"/>
+            <ui:Button text="" name="CloseButton" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=5866165431930342980&amp;guid=acba1faeea1aa6542a013faf41b590b7&amp;type=3#Remove@2x&quot;); width: 32px; height: 32px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Statistique" style="flex-grow: 1; flex-direction: column; align-self: auto; align-content: auto; -unity-text-align: middle-center;">
+            <ui:Label text="Label" name="NetworkAugment"/>
+            <ui:ProgressBar value="32.5" title="Network Charge" name="NetworkCharge"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

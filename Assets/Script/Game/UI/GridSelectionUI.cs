@@ -20,16 +20,16 @@ public class GridSelectionUI : MonoBehaviour
     }
 
     #region ATTRBITUS
-    [Header("Manager")]
+    [Space(5), Header("Manager")]
     [SerializeField] private SelectableManager selectableManager = null;
     [SerializeField] private PlayerInteraction playerInteraction = null;
     [SerializeField] private BuilderSystemManager builderSystemManager = null;
 
 
-    [SerializeField] private BuildingUIController buildingUIController = null;
+    [SerializeField] private AssemblyUIController buildingUIController = null;
     [SerializeField] private ABuildClass[] prefabArray = null;
-    [Space(5)]
-    [Header("HUD")]
+
+    [Space(5), Header("HUD")]
     [SerializeField] private UIDocument HUDInterface = null;
     [SerializeField] private VisualTreeAsset buildSlot = null;
     private VisualElement gridCell = null;
@@ -69,7 +69,6 @@ public class GridSelectionUI : MonoBehaviour
         selectableManager.OnBuildingSelected += OnBuildingSelected;
         selectableManager.OnSelectionCleared += ShowBuildings;
         selectableManager.OnUnitSelected += ShowBuildings;
-
     }
 
     private void OnDisable()
@@ -91,8 +90,7 @@ public class GridSelectionUI : MonoBehaviour
         selectableManager.OnUnitSelected -= ShowBuildings;
     }
     #endregion MONO
-    #endregion METHODES
-
+    
     private void OnBuildingSelected(ABuildClass build)
     {
         if (build is Assembly factory)
@@ -162,4 +160,6 @@ public class GridSelectionUI : MonoBehaviour
         playerInteraction.ChangePlayerState(EPlayerState.CONSTURCTION);
         builderSystemManager.SelectedBuild = prefab;
     }
+    #endregion METHODES
+
 }

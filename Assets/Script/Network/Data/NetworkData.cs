@@ -59,4 +59,7 @@ public class NetworkData
         }
     }
     #endregion EVENTS    
+
+    #region METHODS
+    #endregion METHODS
 }

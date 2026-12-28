@@ -60,6 +60,9 @@ public class BuilderSystemController : MonoBehaviour
     #endregion
     public void InitializeWithObject(ABuildClass prefab)
     {
+        if (prefab == null)
+            return;
+
         if (ghostObjecttToPlace != null)
         {
             Destroy(ghostObjecttToPlace);

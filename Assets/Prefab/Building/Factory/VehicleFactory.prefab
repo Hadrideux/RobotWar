@@ -1136,7 +1136,6 @@ MonoBehaviour:
   unitAssembled: {fileID: 0}
   unitProductibleList:
   - {fileID: 3321667494560252547, guid: 9057f96dec998ad44975611f85fee537, type: 3}
-  isProductionStart: 0
   productionTime: 0
   spawner: {fileID: 624219483408809137}
   unitContainer: {fileID: 0}
@@ -1154,7 +1153,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProductionComponent
   productionBar: {fileID: 2823709853183675526}
   productionText: {fileID: 672656252618733223}
-  productionTime: 1
+  isProductionStart: 0
+  productionDuration: 1
+  currentProductionTime: 0
 --- !u!114 &7642305754116968136
 MonoBehaviour:
   m_ObjectHideFlags: 0

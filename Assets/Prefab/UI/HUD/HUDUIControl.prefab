@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 6918370450184594879}
   - component: {fileID: 3200916701562011038}
   - component: {fileID: 2245278616986724678}
+  - component: {fileID: 1113555691262389886}
+  - component: {fileID: 2667701690730883217}
+  - component: {fileID: 1498369244937172698}
   m_Layer: 5
   m_Name: HUDUIControl
   m_TagString: Untagged
@@ -31,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.27708334, y: 0.27708334, z: 0.27708334}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -72,6 +75,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIController
   selectableManager: {fileID: 0}
+  playerInteraction: {fileID: 0}
+  builderSystemManager: {fileID: 0}
   buildingUIController: {fileID: 6918370450184594879}
   prefabArray:
   - {fileID: 5065092751962126212, guid: dfe2a3aed1525144aaf6bfbad1a3c789, type: 3}
@@ -79,6 +84,7 @@ MonoBehaviour:
   - {fileID: 1917079753587842855, guid: bc42c91cf87f30744a7d40e8f8a8bdb8, type: 3}
   HUDInterface: {fileID: 2134018502159225377}
   buildSlot: {fileID: 9197481963319205126, guid: d71568e63f0c66d429b773813acf3fe4, type: 3}
+  SlotsPerPage: 9
 --- !u!114 &6918370450184594879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93,6 +99,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingUIController
   selectableManager: {fileID: 0}
   HUDInterface: {fileID: 2134018502159225377}
+  panelName: AssemblyUI
 --- !u!114 &3200916701562011038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,3 +128,49 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NetworkUIController
   networkManager: {fileID: 0}
   HUDInterface: {fileID: 2134018502159225377}
+--- !u!114 &1113555691262389886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7548702831957356010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46b2f57f4915baa4eacfd30a45a18325, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModuleIAUIController
+  selectableManager: {fileID: 0}
+  HUDInterface: {fileID: 2134018502159225377}
+  panelName: ModuleIAUI
+  networkManager: {fileID: 0}
+--- !u!114 &2667701690730883217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7548702831957356010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 623810c7444006d46a4cc818255ff0af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeadQuarterUIControl
+  selectableManager: {fileID: 0}
+  HUDInterface: {fileID: 2134018502159225377}
+  panelName: HeadQuarterUI
+--- !u!114 &1498369244937172698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7548702831957356010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21355fac81a1c34ab26f46c3144ce97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarehouseUIControl
+  selectableManager: {fileID: 0}
+  HUDInterface: {fileID: 2134018502159225377}
+  panelName: WarehouseUI

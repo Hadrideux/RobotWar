@@ -6,7 +6,7 @@ public class Warehouse : ABuildClass
     [SerializeField] private BuilderSystemManager builderManager = null;
 
     [Header("Linked Tower")]
-    [SerializeField] private SupplyTower registeredTower = null;
+    [SerializeField] private SpaceLift registeredTower = null;
 
     [Header("Stat")]
     [SerializeField] private int requisitionBonus = 0;

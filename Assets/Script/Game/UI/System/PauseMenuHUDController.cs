@@ -22,7 +22,6 @@ public class PauseMenuHUDController : MonoBehaviour
     }
     void OnEnable()
     {
-
         pauseMenuPanel = systemHUD.rootVisualElement.Q("PauseMenuPanel");
 
         pauseMenuPanel.Q<Button>("ResumeGame").clicked += OnStartclicked;
@@ -30,7 +29,6 @@ public class PauseMenuHUDController : MonoBehaviour
     }
     void OnDisable()
     {
-
         pauseMenuPanel.Q<Button>("ResumeGame").clicked -= OnStartclicked;
         pauseMenuPanel.Q<Button>("QuitGame").clicked -= OnQuitClicked;
     }

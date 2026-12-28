@@ -1,13 +1,16 @@
 using UnityEngine;
 
-public class SupplyTower : ABuildClass
+public class SpaceLift : ABuildClass
 {
-    [Header("Ressource")]
+    #region ATTRIBUTS
+    [Header("Component")]
+    [SerializeField] private ProductionComponent productionComponent = null;
+
+    [Space(5), Header("Ressource")]
     [SerializeField] private float productionTime = 0;
-    [SerializeField] private float currentProductionTime = 0;
     [SerializeField] private int requisitionRate = 0;
 
-    [Header("Capture")]
+    [Space(5), Header("Capture")]
     [SerializeField] private LayerMask layerMask = 0;
     [SerializeField] private float captureDistance = 0;
     [SerializeField] private float captureDuration = 0;
@@ -15,7 +18,7 @@ public class SupplyTower : ABuildClass
     [SerializeField] private float captureMultiplier = 0;
 
     [SerializeField] private SphereCollider colliderZone = null;
-
+    #endregion ATTRIBUTS
 
     #region METHODE
     #region MONO
@@ -28,6 +31,12 @@ public class SupplyTower : ABuildClass
             Gizmos.DrawWireSphere(transform.position, colliderZone.radius);
     }
 
+    protected override void Awake()
+    {
+        base.Awake();
+
+        productionComponent.InitCompo(productionTime);
+    }
     protected override void Start()
     {
         base.Start();
@@ -40,9 +49,12 @@ public class SupplyTower : ABuildClass
         if (gameManager.CurrentGameState != EGameState.PLAY)
             return;
 
-        ProductionTimer();
-        ScanForCapture();
-        CaptureTimer();
+        if(productionComponent.ProductionTimer())
+        {
+            ProduceRequisition();
+        }
+        //ScanForCapture();
+        //CaptureTimer();
     }
 
     #endregion MONO
@@ -53,20 +65,6 @@ public class SupplyTower : ABuildClass
     }
 
     #endregion ABSTRACT
-
-    private void ProductionTimer()
-    {
-        if (currentProductionTime >= productionTime)
-        {
-            ProduceRequisition();
-            currentProductionTime = 0;
-        }
-        else
-        {
-            currentProductionTime += Time.deltaTime;
-        }
-    }
-
     private void ProduceRequisition()
     {
         requisitionFaction.RequisitionStock += requisitionRate;

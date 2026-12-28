@@ -8,7 +8,7 @@
         <ui:VisualElement name="ProductionPanel" picking-mode="Ignore" style="flex-direction: row; justify-content: flex-start; align-items: center; background-color: rgba(238, 0, 0, 0); transform-origin: top; border-top-width: 1px; border-bottom-width: 1px; height: 160px;">
             <ui:Image name="UnitProduct" source="project://database/Assets/Asset/Icon/usine2.png?fileID=1467771301&amp;guid=c11ee8f21771b6741927e3515229e7ee&amp;type=3#usine2_0" picking-mode="Ignore" scale-mode="ScaleToFit" class="slot-icon" style="justify-content: center; background-color: rgba(0, 0, 0, 0.8); width: 160px; border-left-width: 1px; border-right-width: 1px; height: 100%; align-self: stretch;"/>
             <ui:VisualElement name="ProductionStat" picking-mode="Ignore" style="align-items: center; justify-content: space-around; flex-grow: 1; align-self: auto; border-left-width: 1px; border-right-width: 1px;">
-                <ui:Label text="ProductionTime" name="ProductTime" picking-mode="Ignore"/>
+                <ui:Label text="ProductionTime" name="ProductDuration" picking-mode="Ignore"/>
                 <ui:Label text="ProductionCost" name="ProductCost" picking-mode="Ignore"/>
             </ui:VisualElement>
         </ui:VisualElement>

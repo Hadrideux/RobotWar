@@ -28,7 +28,7 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
 
             if (onBuildSelected != null)
             {
-                onBuildSelected(value);
+                onBuildSelected(selectedBuild);
             }
         }
     }
@@ -67,16 +67,16 @@ public class BuilderSystemManager : Singleton<BuilderSystemManager>
     }
     #endregion MONO
 
-    public SupplyTower FindTowerInZone(Vector3 point, EFactionType faction)
+    public SpaceLift FindTowerInZone(Vector3 point, EFactionType faction)
     {
         Collider[] col = Physics.OverlapSphere(point, 0.5f, specialBuild, QueryTriggerInteraction.Collide);
 
-        SupplyTower closestTower = null;
+        SpaceLift closestTower = null;
         float closestDistance = float.MaxValue;
 
         foreach (Collider c in col)
         {
-            SupplyTower tower = c.GetComponentInParent<SupplyTower>();
+            SpaceLift tower = c.GetComponentInParent<SpaceLift>();
 
             if (tower == null || tower.FactionObject != faction) continue;
 

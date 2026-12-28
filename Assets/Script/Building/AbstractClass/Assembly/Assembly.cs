@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Rendering;
 public class Assembly : ABuildClass
 {
     #region ATTRIBUTS
@@ -14,7 +15,6 @@ public class Assembly : ABuildClass
     [SerializeField] protected AUnitClass[] unitProductibleList = null;
 
     [Space(5), Header("Production Status")]
-    [SerializeField] protected bool isProductionStart = false;
     [SerializeField] protected float productionTime = 0f; 
 
     [SerializeField] protected Transform spawner = null;
@@ -37,6 +37,13 @@ public class Assembly : ABuildClass
 
     #region METHODE
     #region MONO
+    protected override void Start()
+    {
+        base.Start();
+
+        if (unitAssembled != null)
+            productionComponent.InitCompo(unitAssembled.UnitData.ProductionTime);
+    }
     void Update()
     {
         if (gameManager.CurrentGameState != EGameState.PLAY)
@@ -44,24 +51,16 @@ public class Assembly : ABuildClass
 
         if (isProductionEnabled)
         {
-            if (isProductionStart == false)
+            if (productionComponent.IsProductionStart == false)
             {
                 TryStartProduction();
             }
 
-            if (isProductionStart)
+            if (productionComponent.IsProductionStart && productionComponent.ProductionTimer())
             {
-                if (productionTime >= UnitAssembled.UnitData.ProductionTime)
-                {
-                    productionComponent.ProductionUpdate(productionTime = 0);                    
-                    isProductionStart = false;
+                productionComponent.IsProductionStart = false;
 
-                    SpawnUnitProduction(unitAssembled);
-                }
-                else
-                {
-                    productionComponent.ProductionUpdate(productionTime += Time.deltaTime);
-                }
+                SpawnUnitProduction(unitAssembled);
             }
         }
     }
@@ -80,7 +79,7 @@ public class Assembly : ABuildClass
 
         if (UnitAssembled.UnitData.RequisitionCost <= requisitionFaction.RequisitionStock)
         {
-            isProductionStart = true;
+            productionComponent.IsProductionStart = true;
             requisitionFaction.RequisitionStock -= UnitAssembled.UnitData.RequisitionCost;
         }
     }
@@ -88,7 +87,6 @@ public class Assembly : ABuildClass
     {
         AUnitClass unit = Instantiate(spawnUnit, spawner.position, Quaternion.identity, unitContainer);
         unit.FactionObject = buildFaction;
-
 
         UnitManager.Instance.UnitProduced(unit);
     }
